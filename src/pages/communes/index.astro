@@ -1,0 +1,26 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import { activeCommunes, garagesInCommune, plural } from '../../lib/garages';
+---
+
+<BaseLayout title="Garages par commune dans l'Aude" description="Parcourez les garages de l'Aude commune par commune : Carcassonne, Narbonne, Castelnaudary, Limoux et plus.">
+  <Breadcrumbs items={[{ label: 'Communes' }]} />
+  <div class="container-page pb-4 pt-4">
+    <h1 class="text-4xl font-bold">Garages par commune</h1>
+    <p class="mt-3 max-w-2xl text-ink-soft">Seules les communes qui comptent au moins un garage dans l'annuaire sont listées.</p>
+    <ul class="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      {
+        activeCommunes.map((c) => (
+          <li>
+            <a href={`/communes/${c.slug}/`} class="block h-full rounded-2xl bg-white p-5 ring-1 ring-ink/10 hover:ring-2 hover:ring-brand">
+              <span class="font-display text-xl font-bold">{c.name}</span>
+              <span class="mt-1 block text-sm text-ink-soft">{c.tagline}</span>
+              <span class="mt-3 block text-sm font-semibold text-brand">{plural(garagesInCommune(c.slug).length, 'garage', 'garages')}</span>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</BaseLayout>

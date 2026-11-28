@@ -1,0 +1,53 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+
+const tiers = [
+  { name: 'Fiche gratuite', tag: 'Gratuit', items: ['Nom, adresse, commune, services', 'Téléphone et site web si vous le souhaitez', 'Source et date de vérification affichées'] },
+  { name: 'Fiche enrichie', tag: 'Mise en avant', items: ['Fiche mise en avant, signalée « Mise en avant »', 'Description et informations complémentaires validées avec vous', 'Visible parmi les résultats, sans masquer les autres garages'] },
+  { name: 'Emplacement sponsorisé', tag: 'Sponsorisé', items: ['Emplacement affiché en tête de liste, signalé « Sponsorisé »', 'Distinct des résultats naturels, jamais présenté comme un avis', 'Pages commune ou service ciblées, selon disponibilité'] },
+];
+---
+
+<BaseLayout title="Publicité et partenaires" description="Offres pour les garages de l'Aude : fiche gratuite, fiche enrichie, emplacement sponsorisé, et contenus de communication rédigés avec l'aide de l'IA.">
+  <Breadcrumbs items={[{ label: 'Publicité et partenaires' }]} />
+  <div class="container-page pb-4 pt-4">
+    <h1 class="text-4xl font-bold">Garagistes : soyez visibles, en toute transparence</h1>
+    <p class="prose-fr mt-3">Garage Aude est un annuaire utile avant d'être un support publicitaire. L'inscription de base reste gratuite ; des options payantes sont à l'étude pour financer le site. Elles seront toujours signalées aux visiteurs.</p>
+
+    <ul class="mt-8 grid gap-4 md:grid-cols-3">
+      {
+        tiers.map((t) => (
+          <li class="rounded-2xl bg-white p-6 ring-1 ring-ink/10">
+            <p class="text-xs font-bold uppercase tracking-wider text-brand">{t.tag}</p>
+            <h2 class="mt-1 text-2xl font-bold">{t.name}</h2>
+            <ul class="mt-4 list-disc space-y-2 pl-5 text-sm text-ink-soft">{t.items.map((i) => <li>{i}</li>)}</ul>
+          </li>
+        ))
+      }
+    </ul>
+    <p class="mt-4 text-sm text-ink-soft"><strong>Tarifs :</strong> pas encore publiés — présentés sur demande, avant tout engagement. Aucun paiement n'est collecté sur ce site. Nous ne promettons ni trafic, ni appels, ni classement particulier dans les moteurs de recherche.</p>
+
+    <section class="mt-14 grid gap-8 lg:grid-cols-2" aria-labelledby="ia-h">
+      <div>
+        <h2 id="ia-h" class="text-3xl font-bold">Contenus de communication pour votre garage</h2>
+        <p class="prose-fr mt-3">En complément, nous préparons un service distinct de l'annuaire : des contenus rédigés avec l'aide de l'IA pour votre communication — publications pour les réseaux sociaux, annonces d'offres de saison, bannières, textes ou mini-site.</p>
+      </div>
+      <ul class="space-y-3 rounded-2xl bg-sand/60 p-6 text-sm">
+        <li><strong>Vos faits, pas les nôtres :</strong> uniquement les informations et offres que vous nous confirmez.</li>
+        <li><strong>Rien d'inventé :</strong> pas de fausse promotion, de faux avis ni de promesse non vérifiée.</li>
+        <li><strong>Vous validez :</strong> chaque contenu est une proposition, publiée seulement avec votre accord.</li>
+        <li><strong>Sans lien obligatoire</strong> avec votre fiche dans l'annuaire.</li>
+      </ul>
+    </section>
+
+    <section class="mt-14 rounded-2xl bg-ink p-8 text-paper" aria-labelledby="cta-h">
+      <h2 id="cta-h" class="text-2xl font-bold">Parlons de votre garage</h2>
+      <p class="mt-2 max-w-prose text-paper/80">Écrivez-nous pour connaître les offres disponibles. Nous ne démarchons pas par envoi automatisé.</p>
+      <div class="mt-5 flex flex-wrap gap-3">
+        <a class="btn-primary" href="/contact/">Nous contacter</a>
+        <a class="btn bg-paper text-ink hover:bg-sand" href="/ajouter-un-garage/">Ajouter ma fiche gratuite</a>
+      </div>
+    </section>
+  </div>
+</BaseLayout>

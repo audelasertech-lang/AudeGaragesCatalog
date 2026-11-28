@@ -1,0 +1,42 @@
+---
+import { SITE } from '../config/site';
+import { activeCommunes, activeServices } from '../lib/garages';
+---
+
+<footer class="mt-16 bg-ink text-paper">
+  <div class="container-page grid gap-10 py-12 md:grid-cols-4">
+    <div class="md:col-span-1">
+      <p class="font-display text-xl font-bold">Garage Aude</p>
+      <p class="mt-2 text-sm text-paper/75">
+        Annuaire indépendant des garages et services auto du département de l'Aude ({SITE.department.code}), en {SITE.department.region}.
+      </p>
+    </div>
+    <nav aria-label="Communes">
+      <h2 class="font-sans text-sm font-semibold uppercase tracking-wider text-paper/60">Communes</h2>
+      <ul class="mt-3 space-y-1 text-sm">
+        {activeCommunes.map((c) => <li><a class="inline-block py-1 hover:underline" href={`/communes/${c.slug}/`}>{c.name}</a></li>)}
+      </ul>
+    </nav>
+    <nav aria-label="Services">
+      <h2 class="font-sans text-sm font-semibold uppercase tracking-wider text-paper/60">Services</h2>
+      <ul class="mt-3 space-y-1 text-sm">
+        {activeServices.map((s) => <li><a class="inline-block py-1 hover:underline" href={`/services/${s.slug}/`}>{s.name}</a></li>)}
+      </ul>
+    </nav>
+    <nav aria-label="Informations">
+      <h2 class="font-sans text-sm font-semibold uppercase tracking-wider text-paper/60">Informations</h2>
+      <ul class="mt-3 space-y-1 text-sm">
+        <li><a class="inline-block py-1 hover:underline" href="/ajouter-un-garage/">Ajouter ou corriger un garage</a></li>
+        <li><a class="inline-block py-1 hover:underline" href="/publicite/">Publicité et partenaires</a></li>
+        <li><a class="inline-block py-1 hover:underline" href="/contact/">Contact</a></li>
+        <li><a class="inline-block py-1 hover:underline" href="/mentions-legales/">Mentions légales</a></li>
+        <li><a class="inline-block py-1 hover:underline" href="/politique-de-confidentialite/">Politique de confidentialité</a></li>
+      </ul>
+    </nav>
+  </div>
+  <div class="border-t border-paper/15">
+    <p class="container-page py-4 text-xs text-paper/70">
+      © {new Date().getFullYear()} Garage Aude. Les emplacements « Sponsorisé » et « Mise en avant » sont toujours signalés ; ils ne constituent pas une recommandation.
+    </p>
+  </div>
+</footer>

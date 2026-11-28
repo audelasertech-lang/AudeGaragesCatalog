@@ -1,0 +1,41 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import GarageCard from '../../components/GarageCard.astro';
+import { activeCommunes, garagesInCommune, activeServices, plural } from '../../lib/garages';
+import type { Commune } from '../../types/garage';
+
+export function getStaticPaths() {
+  return activeCommunes.map((c) => ({ params: { commune: c.slug }, props: { commune: c } }));
+}
+const { commune } = Astro.props as { commune: Commune };
+const list = garagesInCommune(commune.slug);
+const svc = activeServices
+  .map((s) => ({ s, n: list.filter((g) => g.services.includes(s.slug)).length }))
+  .filter((x) => x.n > 0);
+const nearby = activeCommunes.filter((c) => c.slug !== commune.slug);
+---
+
+<BaseLayout
+  title={`Garages à ${commune.name} (${commune.postalCodes[0]})`}
+  description={`${plural(list.length, 'garage', 'garages')} à ${commune.name} dans l'Aude : services, adresses et contacts. ${commune.tagline}.`}
+>
+  <Breadcrumbs items={[{ label: 'Communes', href: '/communes/' }, { label: commune.name }]} />
+  <div class="container-page pb-4 pt-4">
+    <h1 class="text-4xl font-bold">Garages à {commune.name}</h1>
+    <p class="mt-2 text-sm font-semibold text-brand">{commune.tagline}</p>
+    <p class="prose-fr mt-4">{commune.intro}</p>
+
+    <h2 class="mt-10 text-2xl font-bold">{plural(list.length, 'garage répertorié', 'garages répertoriés')}</h2>
+    <ul class="mt-4 grid gap-4 md:grid-cols-2">{list.map((g) => <GarageCard garage={g} />)}</ul>
+
+    <h2 class="mt-12 text-2xl font-bold">Services disponibles à {commune.name}</h2>
+    <ul class="mt-4 flex flex-wrap gap-3">
+      {svc.map(({ s, n }) => <li><a class="btn-secondary" href={`/garages/?commune=${commune.slug}&service=${s.slug}`}>{s.name} <span class="text-ink-soft">({n})</span></a></li>)}
+    </ul>
+
+    <h2 class="mt-12 text-2xl font-bold">Autres communes</h2>
+    <ul class="mt-4 flex flex-wrap gap-3">{nearby.map((c) => <li><a class="btn-secondary" href={`/communes/${c.slug}/`}>{c.name}</a></li>)}</ul>
+    <p class="mt-10 text-sm text-ink-soft">Un garage de {commune.name} manque à l'appel ? <a class="text-brand underline" href="/ajouter-un-garage/">Proposez-le</a>.</p>
+  </div>
+</BaseLayout>

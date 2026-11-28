@@ -1,0 +1,32 @@
+---
+import { activeCommunes, activeServices } from '../lib/garages';
+
+interface Props {
+  /** Sur /garages/, le filtrage est instantané et le formulaire n'a pas besoin d'être soumis. */
+  live?: boolean;
+  id?: string;
+}
+const { live = false, id = 'search' } = Astro.props;
+---
+
+<form action="/garages/" method="get" role="search" aria-label="Rechercher un garage" data-garage-filter-form={live ? '' : undefined} id={id} class="grid gap-3 rounded-2xl bg-white p-4 shadow-sm ring-1 ring-ink/10 sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_auto] lg:items-end">
+  <div>
+    <label class="label" for={`${id}-q`}>Nom du garage</label>
+    <input class="field" type="search" id={`${id}-q`} name="q" placeholder="Ex. nom de l'atelier" autocomplete="off" />
+  </div>
+  <div>
+    <label class="label" for={`${id}-commune`}>Commune</label>
+    <select class="field" id={`${id}-commune`} name="commune">
+      <option value="">Toutes les communes</option>
+      {activeCommunes.map((c) => <option value={c.slug}>{c.name}</option>)}
+    </select>
+  </div>
+  <div>
+    <label class="label" for={`${id}-service`}>Service</label>
+    <select class="field" id={`${id}-service`} name="service">
+      <option value="">Tous les services</option>
+      {activeServices.map((s) => <option value={s.slug}>{s.name}</option>)}
+    </select>
+  </div>
+  {!live && <button type="submit" class="btn-primary sm:col-span-2 lg:col-span-1">Rechercher</button>}
+</form>

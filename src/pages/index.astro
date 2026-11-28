@@ -1,0 +1,86 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SearchForm from '../components/SearchForm.astro';
+import GarageCard from '../components/GarageCard.astro';
+import AdSlot from '../components/AdSlot.astro';
+import CrenelBand from '../components/CrenelBand.astro';
+import { SITE } from '../config/site';
+import { garages, activeCommunes, activeServices, garagesInCommune, garagesWithService, plural } from '../lib/garages';
+
+const highlighted = garages.slice(0, 3);
+---
+
+<BaseLayout title={SITE.name} description={SITE.description}>
+  <section class="bg-paper">
+    <div class="container-page pb-10 pt-12 sm:pt-16 lg:pt-20">
+      <p class="text-sm font-semibold uppercase tracking-widest text-brand">Aude · Occitanie</p>
+      <h1 class="mt-3 max-w-3xl text-4xl font-bold leading-tight sm:text-5xl lg:text-6xl">
+        Trouvez le bon garage, près de chez vous, dans l'Aude.
+      </h1>
+      <p class="mt-5 max-w-2xl text-lg text-ink-soft">
+        Un annuaire local des garages et services auto : cherchez par commune, par service ou par nom, puis appelez directement l'atelier. Pas de formulaire de mise en relation, pas de détour.
+      </p>
+      <div class="mt-8"><SearchForm id="home-search" /></div>
+    </div>
+    <CrenelBand />
+  </section>
+
+  <section class="container-page mt-14" aria-labelledby="communes-h">
+    <div class="flex flex-wrap items-end justify-between gap-2">
+      <h2 id="communes-h" class="text-3xl font-bold">Parcourir par commune</h2>
+      <a class="font-semibold text-brand underline" href="/communes/">Toutes les communes</a>
+    </div>
+    <ul class="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      {
+        activeCommunes.map((c) => (
+          <li>
+            <a href={`/communes/${c.slug}/`} class="block h-full rounded-2xl bg-white p-5 ring-1 ring-ink/10 transition hover:ring-2 hover:ring-brand">
+              <span class="font-display text-xl font-bold">{c.name}</span>
+              <span class="mt-1 block text-sm text-ink-soft">{c.tagline}</span>
+              <span class="mt-3 block text-sm font-semibold text-brand">{plural(garagesInCommune(c.slug).length, 'garage', 'garages')}</span>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+
+  <section class="container-page mt-14" aria-labelledby="services-h">
+    <h2 id="services-h" class="text-3xl font-bold">Parcourir par service</h2>
+    <ul class="mt-6 flex flex-wrap gap-3">
+      {
+        activeServices.map((s) => (
+          <li>
+            <a href={`/services/${s.slug}/`} class="btn-secondary">{s.name} <span class="text-ink-soft">({garagesWithService(s.slug).length})</span></a>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+
+  {
+    highlighted.length > 0 && (
+      <section class="container-page mt-14" aria-labelledby="une-h">
+        <h2 id="une-h" class="text-3xl font-bold">Dans l'annuaire</h2>
+        <p class="mt-2 text-sm text-ink-soft">Les fiches « Sponsorisé » et « Mise en avant » sont signalées ; l'ordre ne reflète pas une recommandation.</p>
+        <ul class="mt-6 grid gap-4 md:grid-cols-3">{highlighted.map((g) => <GarageCard garage={g} />)}</ul>
+        <p class="mt-6"><a class="btn-ink" href="/garages/">Voir tous les garages</a></p>
+      </section>
+    )
+  }
+
+  <section class="container-page mt-14 grid gap-8 lg:grid-cols-2" aria-labelledby="engagement-h">
+    <div>
+      <h2 id="engagement-h" class="text-3xl font-bold">Un annuaire honnête</h2>
+      <ul class="prose-fr mt-4 list-disc pl-5">
+        <li>Aucun avis ni note inventés : nous n'affichons que des informations de contact et de services.</li>
+        <li>Chaque fiche indique sa source et sa date de dernière vérification.</li>
+        <li>Les emplacements payants sont toujours signalés et distincts des résultats naturels.</li>
+        <li>Vous êtes garagiste ? <a href="/ajouter-un-garage/">Ajoutez ou corrigez votre fiche</a>, gratuitement.</li>
+      </ul>
+    </div>
+    <AdSlot href="/publicite/" cta="Découvrir les offres pour professionnels">
+      Votre garage ici : fiche enrichie ou emplacement sponsorisé, clairement signalé.
+    </AdSlot>
+  </section>
+</BaseLayout>

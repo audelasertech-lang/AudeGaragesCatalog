@@ -1,0 +1,34 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import { SITE } from '../config/site';
+const todo = (s: string) => `[À compléter : ${s}]`;
+---
+
+<BaseLayout title="Mentions légales" description="Mentions légales du site Garage Aude." noindex>
+  <Breadcrumbs items={[{ label: 'Mentions légales' }]} />
+  <div class="container-page pb-4 pt-4">
+    <h1 class="text-4xl font-bold">Mentions légales</h1>
+    <p class="mt-4 max-w-prose rounded-lg border-2 border-brand bg-brand/10 p-4 text-sm" role="note">
+      <strong>Page à compléter avant la mise en ligne.</strong> Les informations légales ne sont pas inventées : elles doivent être fournies par l'éditeur du site. Les mentions exigées dépendent de son statut (particulier, entreprise individuelle, société) ; en cas de doute, faites-vous conseiller.
+    </p>
+    <div class="prose-fr mt-6">
+      <h2>Éditeur du site</h2>
+      <ul class="list-disc pl-5">
+        <li>Nom ou dénomination sociale : {SITE.publisher.name}</li>
+        <li>Statut / forme juridique : {SITE.publisher.status}</li>
+        <li>Adresse : {todo('adresse postale, ou mention du seul hébergeur si l\'éditeur est un particulier non professionnel — à valider')}</li>
+        <li>Courriel de contact : {SITE.contactEmail}</li>
+        <li>Numéro d'immatriculation (SIREN/SIRET), le cas échéant : {todo('numéro')}</li>
+      </ul>
+      <h2>Directeur de la publication</h2>
+      <p>{SITE.publisher.name}</p>
+      <h2>Hébergeur</h2>
+      <p>Cloudflare, Inc. (Cloudflare Pages) — {todo('adresse et coordonnées officielles de l\'hébergeur, à reprendre depuis son site')}</p>
+      <h2>Propriété intellectuelle</h2>
+      <p>{todo('conditions de réutilisation des contenus du site')}</p>
+      <h2>Responsabilité sur le contenu des fiches</h2>
+      <p>Les informations des fiches sont fournies par les garages ou issues de sources publiques indiquées sur chaque fiche. {todo('formulation validée par l\'éditeur')}</p>
+    </div>
+  </div>
+</BaseLayout>

@@ -1,0 +1,28 @@
+---
+interface Props {
+  id: string;
+  name: string;
+  label: string;
+  type?: 'text' | 'email' | 'tel' | 'url';
+  required?: boolean;
+  hint?: string;
+  autocomplete?: string;
+  rows?: number;
+  inputmode?: 'tel' | 'email' | 'text' | 'url';
+}
+const { id, name, label, type = 'text', required = false, hint, autocomplete, rows, inputmode } = Astro.props;
+const describedby = [hint ? `${id}-hint` : '', required ? `${id}-err` : ''].filter(Boolean).join(' ') || undefined;
+---
+
+<div>
+  <label class="label" for={id}>{label}{required ? <span aria-hidden="true"> *</span> : <span class="font-normal text-ink-soft"> (facultatif)</span>}</label>
+  {hint && <p id={`${id}-hint`} class="mb-1 text-sm text-ink-soft">{hint}</p>}
+  {
+    rows ? (
+      <textarea class="field" id={id} name={name} rows={rows} required={required} aria-describedby={describedby} />
+    ) : (
+      <input class="field" id={id} name={name} type={type} required={required} autocomplete={autocomplete} inputmode={inputmode} aria-describedby={describedby} />
+    )
+  }
+  {required && <p id={`${id}-err`} class="mt-1 text-sm font-semibold text-brand-dark" hidden></p>}
+</div>

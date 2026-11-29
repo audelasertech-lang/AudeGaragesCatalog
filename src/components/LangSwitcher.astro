@@ -1,0 +1,36 @@
+---
+import { LOCALES, LOCALE_META, localizedPath, type Locale } from '../i18n/config';
+import { createT } from '../i18n';
+
+interface Props { locale: Locale; path: string }
+const { locale, path } = Astro.props;
+const t = createT(locale);
+---
+
+<!-- <details> : fonctionne même sans JavaScript ; le script ajoute fermeture au clavier (Échap) et mémorisation du choix. -->
+<details class="relative" data-lang-switcher>
+  <summary class="tool-btn" aria-label={t('navigation.language')}>
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18" /></svg>
+    <span class="hidden uppercase sm:inline" aria-hidden="true">{locale}</span>
+  </summary>
+  <ul class="absolute end-0 z-50 mt-2 w-48 rounded-xl bg-white p-1.5 text-sm shadow-xl ring-1 ring-ink/15">
+    {
+      LOCALES.map((l) => (
+        <li>
+          <a
+            href={localizedPath(l, path)}
+            lang={l}
+            hreflang={l}
+            dir={LOCALE_META[l].dir}
+            data-lang={l}
+            aria-current={l === locale ? 'true' : undefined}
+            class="flex min-h-11 items-center justify-between gap-2 rounded-lg px-3 hover:bg-sand aria-[current=true]:bg-sand aria-[current=true]:font-bold"
+          >
+            <span>{LOCALE_META[l].label}</span>
+            {l === locale && <span aria-hidden="true">✓</span>}
+          </a>
+        </li>
+      ))
+    }
+  </ul>
+</details>

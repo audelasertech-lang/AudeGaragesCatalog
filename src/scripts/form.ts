@@ -7,13 +7,15 @@ export function initForm(form: HTMLFormElement) {
   const status = form.querySelector<HTMLElement>('[data-status]')!;
   const endpoint = form.dataset.endpoint ?? '';
   const email = form.dataset.email ?? '';
-  const subject = form.dataset.subject ?? 'Message depuis Garage Aude';
+  const subject = form.dataset.subject ?? 'Garage Aude';
+  // Messages traduits, fournis par la page (dictionnaire « forms »).
+  const m = JSON.parse(form.dataset.msgs ?? '{}') as Record<string, string>;
 
   const show = (kind: 'ok' | 'error' | 'info', html: string) => {
     status.hidden = false;
     status.className =
       'rounded-lg p-4 text-sm ' + (kind === 'ok' ? 'bg-vine/15 text-ink' : kind === 'error' ? 'bg-brand/15 text-ink' : 'bg-sand text-ink');
-    status.innerHTML = html;
+    status.textContent = html; // texte brut : aucune injection possible
     status.focus();
   };
 
@@ -30,12 +32,12 @@ export function initForm(form: HTMLFormElement) {
       el.setAttribute('aria-invalid', String(bad));
       if (err) {
         err.hidden = !bad;
-        err.textContent = bad ? (el.validity.typeMismatch ? 'Format invalide.' : 'Ce champ est obligatoire.') : '';
+        err.textContent = bad ? (el.validity.typeMismatch ? m.errFormat : m.errRequired) : '';
       }
       if (bad) invalid.push(el.id);
     });
     if (invalid.length) {
-      show('error', 'Merci de corriger les champs signalés avant d\'envoyer.');
+      show('error', m.fixErrors);
       form.querySelector<HTMLElement>(`#${invalid[0]}`)?.focus();
       return;
     }
@@ -49,15 +51,15 @@ export function initForm(form: HTMLFormElement) {
         const res = await fetch(endpoint, { method: 'POST', body: data, headers: { Accept: 'application/json' } });
         if (!res.ok) throw new Error(String(res.status));
         form.reset();
-        show('ok', '<strong>Merci, votre message a bien été transmis.</strong>');
+        show("ok", m.sentOk);
       } else if (email) {
         location.href = `mailto:${email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(lines.join('\n'))}`;
-        show('ok', 'Votre application de messagerie s\'ouvre avec le message prérempli : <strong>vérifiez-le puis envoyez-le</strong>.');
+        show('ok', m.mailto);
       } else {
-        show('info', '<strong>Formulaire non connecté (version de démonstration).</strong> Vos informations n\'ont pas été envoyées.');
+        show('info', m.notConnected);
       }
     } catch {
-      show('error', 'L\'envoi a échoué. Réessayez dans un instant.');
+      show('error', m.failed);
     }
   });
 }

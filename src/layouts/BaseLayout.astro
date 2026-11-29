@@ -3,60 +3,96 @@ import '../styles/global.css';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import { SITE } from '../config/site';
+import { LOCALES, LOCALE_META, DEFAULT_LOCALE, localizedPath, type Locale } from '../i18n/config';
+import { createT } from '../i18n';
 import { hasDemoData } from '../lib/garages';
 
 interface Props {
-  title: string;
+  locale: Locale;
+  /** Chemin neutre (sans préfixe de langue), ex. « /garages/ ». Sert aux liens de langue, canonical et hreflang. */
+  path: string;
+  title?: string;
   description?: string;
   /** Force noindex (pages juridiques incomplètes, etc.). */
   noindex?: boolean;
 }
 
-const { title, description = SITE.description, noindex = false } = Astro.props;
-const fullTitle = title === SITE.name ? `${SITE.name} — ${SITE.tagline}` : `${title} | ${SITE.name}`;
-const canonical = SITE.url ? new URL(Astro.url.pathname, SITE.url).href : undefined;
+const { locale, path, title, description, noindex = false } = Astro.props;
+const t = createT(locale);
+const meta = LOCALE_META[locale];
+const fullTitle = title ? `${title} | ${SITE.name}` : `${SITE.name} — ${t('common.tagline')}`;
+const desc = description ?? t('common.description');
+const abs = (p: string) => new URL(p, SITE.url + '/').href;
+const canonical = abs(localizedPath(locale, path));
 // Tant que l'annuaire contient des données fictives, on empêche l'indexation.
 const robots = noindex || hasDemoData ? 'noindex, nofollow' : 'index, follow';
 ---
 
 <!doctype html>
-<html lang="fr">
+<html lang={locale} dir={meta.dir}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{fullTitle}</title>
-    <meta name="description" content={description} />
+    <meta name="description" content={desc} />
     <meta name="robots" content={robots} />
-    {canonical && <link rel="canonical" href={canonical} />}
+    <link rel="canonical" href={canonical} />
+    {LOCALES.map((l) => <link rel="alternate" hreflang={l} href={abs(localizedPath(l, path))} />)}
+    <link rel="alternate" hreflang="x-default" href={abs(localizedPath(DEFAULT_LOCALE, path))} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <meta name="theme-color" content="#1b2430" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#172b3a" />
     <meta property="og:type" content="website" />
-    <meta property="og:locale" content={SITE.locale} />
+    <meta property="og:locale" content={meta.og} />
+    {LOCALES.filter((l) => l !== locale).map((l) => <meta property="og:locale:alternate" content={LOCALE_META[l].og} />)}
     <meta property="og:site_name" content={SITE.name} />
     <meta property="og:title" content={fullTitle} />
-    <meta property="og:description" content={description} />
-    {canonical && <meta property="og:url" content={canonical} />}
+    <meta property="og:description" content={desc} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={abs('/img/og.jpg')} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <!-- Thème et langue mémorisés : appliqués avant le premier affichage pour éviter tout flash. -->
+    <script is:inline>
+      (function () {
+        var r = document.documentElement;
+        r.classList.add('js');
+        try {
+          var th = localStorage.getItem('ga:theme');
+          var dark = th ? th === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
+          r.classList.toggle('dark', dark);
+          // Page d'accueil française uniquement : on ramène le visiteur à la langue qu'il a choisie.
+          var lang = localStorage.getItem('ga:lang');
+          if (lang && lang !== 'fr' && location.pathname === '/' && /^[a-z]{2}$/.test(lang)) location.replace('/' + lang + '/' + location.search);
+        } catch (e) {}
+      })();
+    </script>
   </head>
   <body class="flex min-h-screen flex-col">
     <a
       href="#contenu"
-      class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded focus:bg-ink focus:px-4 focus:py-2 focus:text-paper"
+      class="sr-only focus:not-sr-only focus:fixed focus:start-4 focus:top-4 focus:z-50 focus:rounded focus:bg-navy focus:px-4 focus:py-2 focus:text-ivory"
     >
-      Aller au contenu
+      {t('common.skip')}
     </a>
     {
       hasDemoData && (
-        <div class="bg-ink text-center text-xs text-paper" role="note">
+        <div class="bg-navy text-center text-xs text-ivory" role="note">
           <p class="container-page py-2">
-            <strong>Version de démonstration :</strong> les garages affichés sont fictifs et ne correspondent à aucune entreprise réelle.
+            <strong>{t('common.demoStrong')}</strong> {t('common.demoText')}
           </p>
         </div>
       )
     }
-    <Header />
+    <Header locale={locale} path={path} />
     <main id="contenu" class="flex-1">
       <slot />
     </main>
-    <Footer />
+    <Footer locale={locale} />
+    <script>
+      import '../scripts/ui';
+    </script>
   </body>
 </html>

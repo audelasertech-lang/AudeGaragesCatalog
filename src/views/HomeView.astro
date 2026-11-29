@@ -1,0 +1,128 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SearchForm from '../components/SearchForm.astro';
+import GarageCard from '../components/GarageCard.astro';
+import AdSlot from '../components/AdSlot.astro';
+import CrenelBand from '../components/CrenelBand.astro';
+import { createT } from '../i18n';
+import { localizedPath, type Locale } from '../i18n/config';
+import { garages, activeCommunes, activeServices, garagesInCommune, garagesWithService } from '../lib/garages';
+import { communeView, serviceLabel } from '../lib/content';
+
+interface Props { locale: Locale; path: string }
+const { locale, path } = Astro.props;
+const t = createT(locale);
+const p = (x: string) => localizedPath(locale, x);
+// Bloc existant « Dans l'annuaire » : les trois premières fiches (sponsorisées, puis mises en avant, puis ordre alphabétique).
+const highlighted = garages.slice(0, 3);
+---
+
+<BaseLayout locale={locale} path={path} description={t('homepage.subtitle')}>
+  <section class="relative isolate overflow-hidden" aria-labelledby="hero-h">
+    <div class="container-page relative z-10 pb-4 pt-10 sm:pt-14 lg:flex lg:min-h-[36rem] lg:items-center lg:py-24">
+      <div class="w-full max-w-xl lg:max-w-[40rem]">
+        <p class="text-sm font-bold uppercase tracking-widest text-brand">{t('homepage.kicker')}</p>
+        <h1 id="hero-h" class="mt-3 text-4xl font-bold leading-[1.08] sm:text-5xl lg:text-6xl">{t('homepage.title')}</h1>
+        <p class="mt-5 max-w-xl text-lg text-ink-soft">{t('homepage.subtitle')}</p>
+        <div class="mt-8"><SearchForm locale={locale} id="home-search" stacked /></div>
+      </div>
+    </div>
+
+    <!-- Même photo dans les deux thèmes. Mobile : sous le formulaire, fondue vers le fond de page. Bureau : plein cadre, voile lisible. -->
+    <div class="hero-shade absolute inset-0 -z-10 hidden lg:block" aria-hidden="true"></div>
+    <picture class="relative block lg:absolute lg:inset-0 lg:-z-20">
+      <source media="(min-width: 1024px)" type="image/webp" srcset="/img/hero-1280.webp 1280w, /img/hero-1920.webp 1920w" sizes="100vw" />
+      <img
+        src="/img/hero-mobile.webp"
+        width="800"
+        height="549"
+        alt=""
+        fetchpriority="high"
+        decoding="async"
+        class="hero-img block h-auto w-full select-none [mask-image:linear-gradient(to_bottom,transparent,#000_42%)] lg:h-full lg:object-cover lg:object-[75%_50%] lg:[mask-image:none]"
+      />
+    </picture>
+    <div class="absolute inset-x-0 bottom-0 z-10"><CrenelBand /></div>
+  </section>
+
+  <section class="container-page mt-14" aria-labelledby="communes-h">
+    <div class="flex flex-wrap items-end justify-between gap-2">
+      <h2 id="communes-h" class="text-3xl font-bold">{t('homepage.communesTitle')}</h2>
+      <a class="font-semibold text-brand underline hover:no-underline" href={p('/communes/')}>{t('homepage.communesAll')}</a>
+    </div>
+    <ul class="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      {
+        activeCommunes.map((c) => {
+          const v = communeView(t, c.slug);
+          return (
+            <li>
+              <a href={p(`/communes/${c.slug}/`)} class="card block h-full p-5 transition hover:ring-2 hover:ring-brand">
+                <span class="font-display text-xl font-bold">{v.name}</span>
+                <span class="mt-1 block text-sm text-ink-soft">{v.tagline}</span>
+                <span class="mt-3 block text-sm font-semibold text-brand">{t.plural('common.garageCount', garagesInCommune(c.slug).length)}</span>
+              </a>
+            </li>
+          );
+        })
+      }
+    </ul>
+  </section>
+
+  <section class="container-page mt-14" aria-labelledby="services-h">
+    <h2 id="services-h" class="text-3xl font-bold">{t('homepage.servicesTitle')}</h2>
+    <ul class="mt-6 flex flex-wrap gap-3">
+      {
+        activeServices.map((s) => (
+          <li>
+            <a href={p(`/services/${s.slug}/`)} class="btn-secondary">{serviceLabel(t, s.slug)} <span class="text-ink-soft">({garagesWithService(s.slug).length})</span></a>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+
+  <!-- Récemment consultés : masqué tant que l'historique (local au navigateur) est vide. Mêmes cartes que le reste du site. -->
+  <section id="recent" class="container-page mt-14" aria-labelledby="recent-h" hidden>
+    <div class="flex flex-wrap items-end justify-between gap-x-4 gap-y-1">
+      <div>
+        <h2 id="recent-h" class="text-3xl font-bold">{t('homepage.recentTitle')}</h2>
+        <p class="mt-1 text-sm text-ink-soft">{t('homepage.recentHint')}</p>
+      </div>
+      <button type="button" data-recent-clear class="min-h-11 text-sm font-semibold text-brand underline hover:no-underline">{t('homepage.recentClear')}</button>
+    </div>
+    <ul class="rail -mx-4 mt-6 flex snap-x snap-mandatory gap-4 overflow-x-auto px-4 pb-3 sm:mx-0 sm:px-0"></ul>
+    <template id="all-cards">
+      {garages.map((g) => <GarageCard garage={g} locale={locale} />)}
+    </template>
+  </section>
+
+  {
+    highlighted.length > 0 && (
+      <section class="mt-14 bg-sand/60 py-12" aria-labelledby="une-h">
+        <div class="container-page">
+          <h2 id="une-h" class="text-3xl font-bold">{t('homepage.recommendedTitle')}</h2>
+          <p class="mt-2 text-sm text-ink-soft">{t('homepage.recommendedNote')}</p>
+          <ul class="mt-6 grid gap-5 md:grid-cols-3">{highlighted.map((g) => <GarageCard garage={g} locale={locale} />)}</ul>
+          <p class="mt-8"><a class="btn-ink" href={p('/garages/')}>{t('homepage.seeAll')}</a></p>
+        </div>
+      </section>
+    )
+  }
+
+  <section class="container-page mt-14 grid gap-8 lg:grid-cols-2" aria-labelledby="engagement-h">
+    <div>
+      <h2 id="engagement-h" class="text-3xl font-bold">{t('homepage.honestTitle')}</h2>
+      <ul class="prose-fr mt-4 list-disc ps-5">
+        <li>{t('homepage.honest1')}</li>
+        <li>{t('homepage.honest2')}</li>
+        <li>{t('homepage.honest3')}</li>
+        <li set:html={t.rich('homepage.honest4', {}, [p('/ajouter-un-garage/')])} />
+      </ul>
+    </div>
+    <AdSlot locale={locale} cta={t('homepage.adCta')}>{t('homepage.adText')}</AdSlot>
+  </section>
+</BaseLayout>
+
+<script>
+  import '../scripts/recent';
+</script>

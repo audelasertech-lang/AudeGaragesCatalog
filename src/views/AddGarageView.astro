@@ -1,0 +1,85 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import FormField from '../components/FormField.astro';
+import { SITE } from '../config/site';
+import { createT } from '../i18n';
+import { localizedPath, type Locale } from '../i18n/config';
+import { communes } from '../data/communes';
+import { services } from '../data/services';
+import { communeLabel, serviceLabel } from '../lib/content';
+
+interface Props { locale: Locale; path: string }
+const { locale, path } = Astro.props;
+const t = createT(locale);
+const opt = t('forms.optional');
+const msgs = Object.fromEntries(['errRequired', 'errFormat', 'fixErrors', 'sentOk', 'mailto', 'notConnected', 'failed'].map((k) => [k, t(`forms.${k}`)]));
+---
+
+<BaseLayout locale={locale} path={path} title={t('forms.addTitle')} description={t('forms.addMeta')}>
+  <Breadcrumbs locale={locale} items={[{ label: t('navigation.addGarage') }]} />
+  <div class="container-page pb-4 pt-4">
+    <h1 class="text-4xl font-bold">{t('forms.addTitle')}</h1>
+    <p class="prose-fr mt-3">{t('forms.addIntro')}</p>
+
+    <form id="add-form" novalidate class="mt-8 max-w-2xl space-y-5" data-endpoint={SITE.formEndpoint} data-email={SITE.contactEmail} data-subject={t('forms.subjectAdd')} data-msgs={JSON.stringify(msgs)}>
+      <fieldset class="space-y-2">
+        <legend class="label">{t('forms.request')} *</legend>
+        <label class="flex min-h-11 items-center gap-2"><input type="radio" name="demande" value="ajout" checked class="size-5 accent-terracotta" /> {t('forms.requestAdd')}</label>
+        <label class="flex min-h-11 items-center gap-2"><input type="radio" name="demande" value="correction" class="size-5 accent-terracotta" /> {t('forms.requestFix')}</label>
+      </fieldset>
+
+      <FormField optional={opt} id="f-nom" name="nom_garage" label={t('forms.garageName')} required />
+      <FormField optional={opt} id="f-adresse" name="adresse" label={t('forms.address')} autocomplete="street-address" required />
+      <div class="grid gap-5 sm:grid-cols-2">
+        <div>
+          <label class="label" for="f-commune">{t('forms.commune')} <span aria-hidden="true">*</span></label>
+          <select class="field" id="f-commune" name="commune" required aria-describedby="f-commune-err">
+            <option value="">{t('forms.choose')}</option>
+            {communes.map((c) => <option value={c.name}>{communeLabel(t, c.slug)}</option>)}
+            <option value="Autre commune de l'Aude">{t('forms.otherCommune')}</option>
+          </select>
+          <p id="f-commune-err" class="mt-1 text-sm font-semibold text-brand" hidden></p>
+        </div>
+        <FormField optional={opt} id="f-cp" name="code_postal" label={t('forms.postal')} required inputmode="text" autocomplete="postal-code" />
+      </div>
+      <div class="grid gap-5 sm:grid-cols-2">
+        <FormField optional={opt} id="f-tel" name="telephone" label={t('forms.phone')} type="tel" inputmode="tel" />
+        <FormField optional={opt} id="f-site" name="site_web" label={t('forms.site')} type="url" inputmode="url" hint={t('forms.siteHint')} />
+      </div>
+
+      <fieldset>
+        <legend class="label">{t('forms.services')}</legend>
+        <div class="grid gap-x-4 sm:grid-cols-2">
+          {services.map((s) => <label class="flex min-h-11 items-center gap-2"><input type="checkbox" name="services" value={s.name} class="size-5 accent-terracotta" /> {serviceLabel(t, s.slug)}</label>)}
+        </div>
+      </fieldset>
+
+      <FormField optional={opt} id="f-msg" name="precisions" label={t('forms.notes')} rows={4} hint={t('forms.notesHint')} />
+
+      <fieldset class="space-y-5 rounded-xl bg-sand/50 p-5">
+        <legend class="px-1 font-semibold">{t('forms.replyTitle')}</legend>
+        <FormField optional={opt} id="f-contact-nom" name="contact_nom" label={t('forms.yourName')} autocomplete="name" required />
+        <FormField optional={opt} id="f-contact-mail" name="contact_email" label={t('forms.yourEmail')} type="email" autocomplete="email" inputmode="email" required />
+        <div>
+          <label class="flex items-start gap-3"><input type="checkbox" id="f-consent" name="consentement" value="oui" required class="mt-1 size-5 shrink-0 accent-terracotta" aria-describedby="f-consent-err" />
+            <span class="text-sm [&_a]:text-brand [&_a]:underline"><span set:html={t.rich('forms.consentAdd', {}, [localizedPath(locale, '/politique-de-confidentialite/')])} /> <span aria-hidden="true">*</span></span>
+          </label>
+          <p id="f-consent-err" class="mt-1 text-sm font-semibold text-brand" hidden></p>
+        </div>
+        <p class="text-xs text-ink-soft">{t('forms.noMarketing')}</p>
+      </fieldset>
+
+      <div class="hidden" aria-hidden="true"><label>{t('forms.honeypot')} <input type="text" name="website_hp" tabindex="-1" autocomplete="off" /></label></div>
+
+      <div id="add-status" data-status hidden tabindex="-1" role="status"></div>
+      <button type="submit" class="btn-primary">{t('forms.submitAdd')}</button>
+      <p class="text-sm text-ink-soft">{t('forms.requiredNote')}</p>
+    </form>
+  </div>
+</BaseLayout>
+
+<script>
+  import { initForm } from '../scripts/form';
+  initForm(document.getElementById('add-form') as HTMLFormElement);
+</script>

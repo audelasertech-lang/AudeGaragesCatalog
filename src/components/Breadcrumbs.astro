@@ -1,16 +1,20 @@
 ---
-interface Props { items: { label: string; href?: string }[] }
-const { items } = Astro.props;
+import { createT } from '../i18n';
+import { localizedPath, type Locale } from '../i18n/config';
+
+interface Props { locale: Locale; items: { label: string; href?: string }[] }
+const { locale, items } = Astro.props;
+const t = createT(locale);
 ---
 
-<nav aria-label="Fil d'Ariane" class="container-page pt-6 text-sm text-ink-soft">
+<nav aria-label={t('common.breadcrumb')} class="container-page pt-6 text-sm text-ink-soft">
   <ol class="flex flex-wrap items-center gap-x-2">
-    <li><a class="hover:underline" href="/">Accueil</a></li>
+    <li><a class="hover:underline" href={localizedPath(locale, '/')}>{t('common.home')}</a></li>
     {
       items.map((it, i) => (
         <li class="flex items-center gap-2">
-          <span aria-hidden="true">/</span>
-          {it.href && i < items.length - 1 ? <a class="hover:underline" href={it.href}>{it.label}</a> : <span aria-current="page" class="font-medium text-ink">{it.label}</span>}
+          <span aria-hidden="true" class="rtl:-scale-x-100">/</span>
+          {it.href && i < items.length - 1 ? <a class="hover:underline" href={localizedPath(locale, it.href)}>{it.label}</a> : <span aria-current="page" class="font-medium text-ink">{it.label}</span>}
         </li>
       ))
     }

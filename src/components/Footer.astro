@@ -1,42 +1,47 @@
 ---
 import { SITE } from '../config/site';
+import { createT } from '../i18n';
+import { localizedPath, type Locale } from '../i18n/config';
 import { activeCommunes, activeServices } from '../lib/garages';
+import { communeLabel, serviceLabel } from '../lib/content';
+
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+const t = createT(locale);
+const p = (path: string) => localizedPath(locale, path);
+const link = 'inline-flex min-h-9 items-center py-1 hover:underline';
 ---
 
-<footer class="mt-16 bg-ink text-paper">
+<footer class="mt-16 bg-footer text-ivory">
   <div class="container-page grid gap-10 py-12 md:grid-cols-4">
-    <div class="md:col-span-1">
+    <div>
       <p class="font-display text-xl font-bold">Garage Aude</p>
-      <p class="mt-2 text-sm text-paper/75">
-        Annuaire indépendant des garages et services auto du département de l'Aude ({SITE.department.code}), en {SITE.department.region}.
-      </p>
+      <p class="mt-2 text-sm text-ivory/75">{t('footer.about', { code: SITE.department.code, region: t('common.region') })}</p>
     </div>
-    <nav aria-label="Communes">
-      <h2 class="font-sans text-sm font-semibold uppercase tracking-wider text-paper/60">Communes</h2>
-      <ul class="mt-3 space-y-1 text-sm">
-        {activeCommunes.map((c) => <li><a class="inline-block py-1 hover:underline" href={`/communes/${c.slug}/`}>{c.name}</a></li>)}
+    <nav aria-label={t('navigation.communes')}>
+      <h2 class="font-sans text-sm font-semibold uppercase tracking-wider text-ivory/65">{t('navigation.communes')}</h2>
+      <ul class="mt-3 text-sm">
+        {activeCommunes.map((c) => <li><a class={link} href={p(`/communes/${c.slug}/`)}>{communeLabel(t, c.slug)}</a></li>)}
       </ul>
     </nav>
-    <nav aria-label="Services">
-      <h2 class="font-sans text-sm font-semibold uppercase tracking-wider text-paper/60">Services</h2>
-      <ul class="mt-3 space-y-1 text-sm">
-        {activeServices.map((s) => <li><a class="inline-block py-1 hover:underline" href={`/services/${s.slug}/`}>{s.name}</a></li>)}
+    <nav aria-label={t('navigation.services')}>
+      <h2 class="font-sans text-sm font-semibold uppercase tracking-wider text-ivory/65">{t('navigation.services')}</h2>
+      <ul class="mt-3 text-sm">
+        {activeServices.map((s) => <li><a class={link} href={p(`/services/${s.slug}/`)}>{serviceLabel(t, s.slug)}</a></li>)}
       </ul>
     </nav>
-    <nav aria-label="Informations">
-      <h2 class="font-sans text-sm font-semibold uppercase tracking-wider text-paper/60">Informations</h2>
-      <ul class="mt-3 space-y-1 text-sm">
-        <li><a class="inline-block py-1 hover:underline" href="/ajouter-un-garage/">Ajouter ou corriger un garage</a></li>
-        <li><a class="inline-block py-1 hover:underline" href="/publicite/">Publicité et partenaires</a></li>
-        <li><a class="inline-block py-1 hover:underline" href="/contact/">Contact</a></li>
-        <li><a class="inline-block py-1 hover:underline" href="/mentions-legales/">Mentions légales</a></li>
-        <li><a class="inline-block py-1 hover:underline" href="/politique-de-confidentialite/">Politique de confidentialité</a></li>
+    <nav aria-label={t('footer.info')}>
+      <h2 class="font-sans text-sm font-semibold uppercase tracking-wider text-ivory/65">{t('footer.info')}</h2>
+      <ul class="mt-3 text-sm">
+        <li><a class={link} href={p('/ajouter-un-garage/')}>{t('footer.addFix')}</a></li>
+        <li><a class={link} href={p('/publicite/')}>{t('footer.ads')}</a></li>
+        <li><a class={link} href={p('/contact/')}>{t('footer.contact')}</a></li>
+        <li><a class={link} href={p('/mentions-legales/')}>{t('footer.legal')}</a></li>
+        <li><a class={link} href={p('/politique-de-confidentialite/')}>{t('footer.privacy')}</a></li>
       </ul>
     </nav>
   </div>
-  <div class="border-t border-paper/15">
-    <p class="container-page py-4 text-xs text-paper/70">
-      © {new Date().getFullYear()} Garage Aude. Les emplacements « Sponsorisé » et « Mise en avant » sont toujours signalés ; ils ne constituent pas une recommandation.
-    </p>
+  <div class="border-t border-ivory/15">
+    <p class="container-page py-4 text-xs text-ivory/75">{t('footer.copyright', { year: new Date().getFullYear() })}</p>
   </div>
 </footer>

@@ -49,27 +49,10 @@ export const serviceName = (slug: string) => serviceBySlug(slug)?.name ?? slug;
 export const formatPhone = (p: string) => p.replace(/(\d{2})(?=\d)/g, '$1 ').trim();
 export const telHref = (p: string) => `tel:+33${p.slice(1)}`;
 
-export const formatDate = (iso: string) =>
-  new Date(`${iso}T00:00:00Z`).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
 
-export const DAYS: { key: DayKey; label: string }[] = [
-  { key: 'lun', label: 'Lundi' },
-  { key: 'mar', label: 'Mardi' },
-  { key: 'mer', label: 'Mercredi' },
-  { key: 'jeu', label: 'Jeudi' },
-  { key: 'ven', label: 'Vendredi' },
-  { key: 'sam', label: 'Samedi' },
-  { key: 'dim', label: 'Dimanche' },
-];
+export const DAYS: DayKey[] = ['lun', 'mar', 'mer', 'jeu', 'ven', 'sam', 'dim'];
 
-export const LISTING_LABEL: Record<ListingType, string | null> = {
-  free: null,
-  featured: 'Mise en avant',
-  sponsored: 'Sponsorisé',
-};
-
-export const plural = (n: number, one: string, many: string) => `${n} ${n > 1 ? many : one}`;
 
 /** Lien d'itinéraire (ouvre la carte de l'utilisateur, aucune donnée envoyée au chargement). */
-export const directionsHref = (g: Garage) =>
-  `https://www.openstreetmap.org/search?query=${encodeURIComponent(`${g.address}, ${g.postalCode} ${communeName(g.commune)}`)}`;
+export const directionsHref = (g: Garage, city = communeName(g.commune)) =>
+  `https://www.openstreetmap.org/search?query=${encodeURIComponent(`${g.address}, ${g.postalCode} ${city}`)}`;

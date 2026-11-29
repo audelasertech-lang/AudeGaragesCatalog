@@ -1,0 +1,44 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import FormField from '../components/FormField.astro';
+import { SITE } from '../config/site';
+import { createT } from '../i18n';
+import { localizedPath, type Locale } from '../i18n/config';
+
+interface Props { locale: Locale; path: string }
+const { locale, path } = Astro.props;
+const t = createT(locale);
+const opt = t('forms.optional');
+const msgs = Object.fromEntries(['errRequired', 'errFormat', 'fixErrors', 'sentOk', 'mailto', 'notConnected', 'failed'].map((k) => [k, t(`forms.${k}`)]));
+---
+
+<BaseLayout locale={locale} path={path} title={t('forms.contactTitle')} description={t('forms.contactMeta')}>
+  <Breadcrumbs locale={locale} items={[{ label: t('forms.contactTitle') }]} />
+  <div class="container-page pb-4 pt-4">
+    <h1 class="text-4xl font-bold">{t('forms.contactTitle')}</h1>
+    <p class="prose-fr mt-3" set:html={t.rich('forms.contactIntro', {}, [localizedPath(locale, '/ajouter-un-garage/')])} />
+    {SITE.contactEmail && <p class="mt-3">{t('forms.emailLabel')} <a class="text-brand underline" dir="ltr" href={`mailto:${SITE.contactEmail}`}>{SITE.contactEmail}</a></p>}
+
+    <form id="contact-form" novalidate class="mt-8 max-w-2xl space-y-5" data-endpoint={SITE.formEndpoint} data-email={SITE.contactEmail} data-subject={t('forms.subjectContact')} data-msgs={JSON.stringify(msgs)}>
+      <FormField optional={opt} id="c-nom" name="nom" label={t('forms.yourName')} autocomplete="name" required />
+      <FormField optional={opt} id="c-mail" name="email" label={t('forms.yourEmail')} type="email" autocomplete="email" inputmode="email" required />
+      <FormField optional={opt} id="c-msg" name="message" label={t('forms.message')} rows={6} required />
+      <div>
+        <label class="flex items-start gap-3"><input type="checkbox" id="c-consent" name="consentement" value="oui" required class="mt-1 size-5 shrink-0 accent-terracotta" aria-describedby="c-consent-err" />
+          <span class="text-sm [&_a]:text-brand [&_a]:underline"><span set:html={t.rich('forms.consentContact', {}, [localizedPath(locale, '/politique-de-confidentialite/')])} /> <span aria-hidden="true">*</span></span>
+        </label>
+        <p id="c-consent-err" class="mt-1 text-sm font-semibold text-brand" hidden></p>
+      </div>
+      <div class="hidden" aria-hidden="true"><label>{t('forms.honeypot')} <input type="text" name="website_hp" tabindex="-1" autocomplete="off" /></label></div>
+      <div id="contact-status" data-status hidden tabindex="-1" role="status"></div>
+      <button type="submit" class="btn-primary">{t('forms.submitContact')}</button>
+      <p class="text-sm text-ink-soft">{t('forms.requiredNote')}</p>
+    </form>
+  </div>
+</BaseLayout>
+
+<script>
+  import { initForm } from '../scripts/form';
+  initForm(document.getElementById('contact-form') as HTMLFormElement);
+</script>

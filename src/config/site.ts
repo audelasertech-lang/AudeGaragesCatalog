@@ -8,8 +8,8 @@ export const SITE = {
   description:
     "Trouvez un garage ou un service automobile dans l'Aude : filtrez par commune, par service ou par nom, et contactez directement l'atelier.",
   locale: 'fr_FR',
-  /** URL publique, ex. https://garage-aude.pages.dev — vide tant que le site n'est pas publié. */
-  url: (import.meta.env.PUBLIC_SITE_URL as string | undefined) ?? '',
+  /** URL publique (canonical, hreflang, Open Graph). À changer via PUBLIC_SITE_URL le jour où un domaine propre est branché. */
+  url: ((import.meta.env.PUBLIC_SITE_URL as string | undefined) || 'https://audegaragescatalog.audelasertech.workers.dev').replace(/\/$/, ''),
   /** Courriel de contact fourni par le propriétaire ; surchargeable via PUBLIC_CONTACT_EMAIL. */
   contactEmail: (import.meta.env.PUBLIC_CONTACT_EMAIL as string | undefined) || 'audelasertech@gmail.com',
   /** Éditeur du site (fourni par le propriétaire le 2026-11-28). Aucune société immatriculée à ce jour. */
@@ -19,9 +19,10 @@ export const SITE = {
   department: { name: 'Aude', code: '11', region: 'Occitanie' },
 } as const;
 
+/** Navigation principale : chemin neutre (sans langue) + clé de traduction. */
 export const NAV = [
-  { href: '/garages/', label: 'Garages' },
-  { href: '/communes/', label: 'Communes' },
-  { href: '/services/', label: 'Services' },
-  { href: '/publicite/', label: 'Professionnels' },
+  { href: '/garages/', key: 'navigation.garages' },
+  { href: '/communes/', key: 'navigation.communes' },
+  { href: '/services/', key: 'navigation.services' },
+  { href: '/publicite/', key: 'navigation.professionals' },
 ] as const;

@@ -1,0 +1,36 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import { createT } from '../i18n';
+import { localizedPath, type Locale } from '../i18n/config';
+import { activeServices, garagesWithService } from '../lib/garages';
+import { serviceView } from '../lib/content';
+
+interface Props { locale: Locale; path: string }
+const { locale, path } = Astro.props;
+const t = createT(locale);
+---
+
+<BaseLayout locale={locale} path={path} title={t('svc.indexTitle')} description={t('svc.indexMeta')}>
+  <Breadcrumbs locale={locale} items={[{ label: t('navigation.services') }]} />
+  <div class="container-page pb-4 pt-4">
+    <h1 class="text-4xl font-bold">{t('svc.indexH1')}</h1>
+    <p class="mt-3 max-w-2xl text-ink-soft">{t('svc.indexIntro')}</p>
+    <ul class="mt-8 grid gap-4 sm:grid-cols-2">
+      {
+        activeServices.map((s) => {
+          const v = serviceView(t, s.slug);
+          return (
+            <li>
+              <a href={localizedPath(locale, `/services/${s.slug}/`)} class="card block h-full p-5 transition hover:ring-2 hover:ring-brand">
+                <span class="font-display text-xl font-bold">{v.name}</span>
+                <span class="mt-1 block text-sm text-ink-soft">{v.short}</span>
+                <span class="mt-3 block text-sm font-semibold text-brand">{t.plural('common.garageCount', garagesWithService(s.slug).length)}</span>
+              </a>
+            </li>
+          );
+        })
+      }
+    </ul>
+  </div>
+</BaseLayout>

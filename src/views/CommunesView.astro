@@ -1,0 +1,36 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import { createT } from '../i18n';
+import { localizedPath, type Locale } from '../i18n/config';
+import { activeCommunes, garagesInCommune } from '../lib/garages';
+import { communeView } from '../lib/content';
+
+interface Props { locale: Locale; path: string }
+const { locale, path } = Astro.props;
+const t = createT(locale);
+---
+
+<BaseLayout locale={locale} path={path} title={t('communes.indexTitle')} description={t('communes.indexMeta')}>
+  <Breadcrumbs locale={locale} items={[{ label: t('navigation.communes') }]} />
+  <div class="container-page pb-4 pt-4">
+    <h1 class="text-4xl font-bold">{t('communes.indexH1')}</h1>
+    <p class="mt-3 max-w-2xl text-ink-soft">{t('communes.indexIntro')}</p>
+    <ul class="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      {
+        activeCommunes.map((c) => {
+          const v = communeView(t, c.slug);
+          return (
+            <li>
+              <a href={localizedPath(locale, `/communes/${c.slug}/`)} class="card block h-full p-5 transition hover:ring-2 hover:ring-brand">
+                <span class="font-display text-xl font-bold">{v.name}</span>
+                <span class="mt-1 block text-sm text-ink-soft">{v.tagline}</span>
+                <span class="mt-3 block text-sm font-semibold text-brand">{t.plural('common.garageCount', garagesInCommune(c.slug).length)}</span>
+              </a>
+            </li>
+          );
+        })
+      }
+    </ul>
+  </div>
+</BaseLayout>

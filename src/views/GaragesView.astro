@@ -1,0 +1,46 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import SearchForm from '../components/SearchForm.astro';
+import GarageCard from '../components/GarageCard.astro';
+import AdSlot from '../components/AdSlot.astro';
+import { createT } from '../i18n';
+import { localizedPath, LOCALE_META, type Locale } from '../i18n/config';
+import { garages } from '../lib/garages';
+
+interface Props { locale: Locale; path: string }
+const { locale, path } = Astro.props;
+const t = createT(locale);
+const p = (x: string) => localizedPath(locale, x);
+const clientCfg = { tag: LOCALE_META[locale].tag, countAll: t.raw('catalog.countAll'), countMatch: t.raw('catalog.countMatch') };
+---
+
+<BaseLayout locale={locale} path={path} title={t('catalog.metaTitle')} description={t('catalog.metaDesc')}>
+  <Breadcrumbs locale={locale} items={[{ label: t('navigation.garages') }]} />
+  <div class="container-page pb-4 pt-4">
+    <h1 class="text-4xl font-bold">{t('catalog.h1')}</h1>
+    <p class="mt-3 max-w-2xl text-ink-soft">{t('catalog.intro')}</p>
+    <div class="mt-6"><SearchForm locale={locale} live id="filter" /></div>
+
+    <p id="result-count" class="mt-6 font-semibold" role="status" aria-live="polite">{t.plural('catalog.countAll', garages.length)}</p>
+    <p id="reset-wrap" hidden class="mt-1"><button type="button" id="reset" class="min-h-11 font-semibold text-brand underline hover:no-underline">{t('catalog.reset')}</button></p>
+
+    <ul id="results" class="mt-4 grid gap-5 md:grid-cols-2 lg:grid-cols-3">{garages.map((g) => <GarageCard garage={g} locale={locale} />)}</ul>
+
+    <div id="empty" hidden class="card mt-6 p-6">
+      <h2 class="text-xl font-bold">{t('catalog.emptyTitle')}</h2>
+      <p class="mt-2 text-ink-soft [&_a]:text-brand [&_a]:underline" set:html={t.rich('catalog.emptyText', {}, [p('/ajouter-un-garage/')])} />
+    </div>
+
+    <noscript>
+      <p class="mt-6 rounded-lg bg-sand p-4 text-sm [&_a]:underline" set:html={t.rich('catalog.noscript', {}, [p('/communes/'), p('/services/')])} />
+    </noscript>
+
+    <div class="mt-10"><AdSlot locale={locale} cta={t('catalog.adCta')}>{t('catalog.adText')}</AdSlot></div>
+  </div>
+  <script type="application/json" id="filter-i18n" set:html={JSON.stringify(clientCfg)} />
+</BaseLayout>
+
+<script>
+  import '../scripts/garage-filter';
+</script>

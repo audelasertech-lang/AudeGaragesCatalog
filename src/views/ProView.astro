@@ -1,0 +1,52 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import { createT } from '../i18n';
+import { localizedPath, type Locale } from '../i18n/config';
+
+interface Props { locale: Locale; path: string }
+const { locale, path } = Astro.props;
+const t = createT(locale);
+const p = (x: string) => localizedPath(locale, x);
+const tiers = [1, 2, 3].map((n) => ({ tag: t(`pro.tier${n}Tag`), name: t(`pro.tier${n}Name`), items: t.list(`pro.tier${n}Items`) }));
+---
+
+<BaseLayout locale={locale} path={path} title={t('pro.metaTitle')} description={t('pro.metaDesc')}>
+  <Breadcrumbs locale={locale} items={[{ label: t('pro.metaTitle') }]} />
+  <div class="container-page pb-4 pt-4">
+    <h1 class="text-4xl font-bold">{t('pro.h1')}</h1>
+    <p class="prose-fr mt-3">{t('pro.intro')}</p>
+
+    <ul class="mt-8 grid gap-4 md:grid-cols-3">
+      {
+        tiers.map((tier) => (
+          <li class="card p-6">
+            <p class="text-xs font-bold uppercase tracking-wider text-brand">{tier.tag}</p>
+            <h2 class="mt-1 text-2xl font-bold">{tier.name}</h2>
+            <ul class="mt-4 list-disc space-y-2 ps-5 text-sm text-ink-soft">{tier.items.map((i) => <li>{i}</li>)}</ul>
+          </li>
+        ))
+      }
+    </ul>
+    <p class="mt-4 text-sm text-ink-soft" set:html={t.rich('pro.pricing')} />
+
+    <section class="mt-14 grid gap-8 lg:grid-cols-2" aria-labelledby="ia-h">
+      <div>
+        <h2 id="ia-h" class="text-3xl font-bold">{t('pro.aiTitle')}</h2>
+        <p class="prose-fr mt-3">{t('pro.aiText')}</p>
+      </div>
+      <ul class="space-y-3 rounded-xl bg-sand/60 p-6 text-sm">
+        {t.list('pro.aiPoints').map((x) => <li set:html={t.rich_str(x)} />)}
+      </ul>
+    </section>
+
+    <section class="mt-14 rounded-xl bg-navy p-8 text-ivory" aria-labelledby="cta-h">
+      <h2 id="cta-h" class="text-2xl font-bold">{t('pro.ctaTitle')}</h2>
+      <p class="mt-2 max-w-prose text-ivory/85">{t('pro.ctaText')}</p>
+      <div class="mt-5 flex flex-wrap gap-3">
+        <a class="btn-primary" href={p('/contact/')}>{t('pro.ctaContact')}</a>
+        <a class="btn bg-ivory text-navy hover:bg-sand-deep" href={p('/ajouter-un-garage/')}>{t('pro.ctaAdd')}</a>
+      </div>
+    </section>
+  </div>
+</BaseLayout>

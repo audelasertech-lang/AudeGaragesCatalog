@@ -1,0 +1,44 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import GarageCard from '../components/GarageCard.astro';
+import { createT } from '../i18n';
+import { localizedPath, type Locale } from '../i18n/config';
+import { activeCommunes, garagesInCommune, activeServices } from '../lib/garages';
+import { communeView, serviceLabel } from '../lib/content';
+
+interface Props { locale: Locale; path: string; slug: string }
+const { locale, path, slug } = Astro.props;
+const t = createT(locale);
+const p = (x: string) => localizedPath(locale, x);
+const commune = communeView(t, slug);
+const list = garagesInCommune(slug);
+const svc = activeServices.map((s) => ({ s, n: list.filter((g) => g.services.includes(s.slug)).length })).filter((x) => x.n > 0);
+const nearby = activeCommunes.filter((c) => c.slug !== slug);
+---
+
+<BaseLayout
+  locale={locale}
+  path={path}
+  title={t('communes.pageTitle', { name: commune.name, postal: commune.postalCodes[0] })}
+  description={t('communes.pageMeta', { count: t.plural('common.garageCount', list.length), name: commune.name, tagline: commune.tagline })}
+>
+  <Breadcrumbs locale={locale} items={[{ label: t('navigation.communes'), href: '/communes/' }, { label: commune.name }]} />
+  <div class="container-page pb-4 pt-4">
+    <h1 class="text-4xl font-bold">{t('communes.h1', { name: commune.name })}</h1>
+    <p class="mt-2 text-sm font-semibold text-brand">{commune.tagline}</p>
+    <p class="prose-fr mt-4">{commune.intro}</p>
+
+    <h2 class="mt-10 text-2xl font-bold">{t.plural('communes.listed', list.length)}</h2>
+    <ul class="mt-4 grid gap-5 md:grid-cols-2 lg:grid-cols-3">{list.map((g) => <GarageCard garage={g} locale={locale} />)}</ul>
+
+    <h2 class="mt-12 text-2xl font-bold">{t('communes.servicesIn', { name: commune.name })}</h2>
+    <ul class="mt-4 flex flex-wrap gap-3">
+      {svc.map(({ s, n }) => <li><a class="btn-secondary" href={`${p('/garages/')}?where=${encodeURIComponent(commune.name)}&service=${s.slug}`}>{serviceLabel(t, s.slug)} <span class="text-ink-soft">({n})</span></a></li>)}
+    </ul>
+
+    <h2 class="mt-12 text-2xl font-bold">{t('communes.others')}</h2>
+    <ul class="mt-4 flex flex-wrap gap-3">{nearby.map((c) => <li><a class="btn-secondary" href={p(`/communes/${c.slug}/`)}>{communeView(t, c.slug).name}</a></li>)}</ul>
+    <p class="mt-10 text-sm text-ink-soft [&_a]:text-brand [&_a]:underline" set:html={t.rich('communes.missing', { name: commune.name }, [p('/ajouter-un-garage/')])} />
+  </div>
+</BaseLayout>

@@ -1,14 +1,23 @@
 ---
 import type { ListingType } from '../types/garage';
-import { LISTING_LABEL } from '../lib/garages';
-const { type } = Astro.props as { type: ListingType };
-const label = LISTING_LABEL[type];
+import { createT } from '../i18n';
+import type { Locale } from '../i18n/config';
+
+interface Props { type: ListingType; locale: Locale; class?: string }
+const { type, locale, class: extra } = Astro.props;
+const t = createT(locale);
 ---
 
 {
-  label && (
-    <span class:list={['inline-flex items-center rounded-full px-2.5 py-1 text-xs font-bold uppercase tracking-wide', type === 'sponsored' ? 'bg-ink text-paper' : 'bg-brand/15 text-brand-dark']}>
-      {label}
+  type !== 'free' && (
+    <span
+      class:list={[
+        'inline-flex items-center rounded-full px-2.5 py-1 text-xs font-bold uppercase tracking-wide',
+        type === 'sponsored' ? 'bg-navy text-ivory ring-1 ring-ivory/30' : 'bg-terracotta text-navy',
+        extra,
+      ]}
+    >
+      {t(`listing.${type}`)}
     </span>
   )
 }

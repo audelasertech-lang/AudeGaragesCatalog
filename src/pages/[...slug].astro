@@ -1,0 +1,47 @@
+---
+import type { GetStaticPaths } from 'astro';
+import { LOCALES, localizedPath } from '../i18n/config';
+import { routes } from '../lib/routes';
+import HomeView from '../views/HomeView.astro';
+import GaragesView from '../views/GaragesView.astro';
+import GarageView from '../views/GarageView.astro';
+import CommunesView from '../views/CommunesView.astro';
+import CommuneView from '../views/CommuneView.astro';
+import ServicesView from '../views/ServicesView.astro';
+import ServiceView from '../views/ServiceView.astro';
+import AddGarageView from '../views/AddGarageView.astro';
+import ContactView from '../views/ContactView.astro';
+import ProView from '../views/ProView.astro';
+import LegalView from '../views/LegalView.astro';
+import PrivacyView from '../views/PrivacyView.astro';
+
+/** Une seule route pour tout le site : (page × langue). Le français est à la racine, les autres langues sous /<code>/. */
+export const getStaticPaths = (() =>
+  routes.flatMap((route) =>
+    LOCALES.map((locale) => {
+      const slug = localizedPath(locale, route.path).replace(/^\/|\/$/g, '');
+      return { params: { slug: slug || undefined }, props: { route, locale } };
+    }),
+  )) satisfies GetStaticPaths;
+
+const { route, locale } = Astro.props;
+const views = {
+  home: HomeView,
+  garages: GaragesView,
+  garage: GarageView,
+  communes: CommunesView,
+  commune: CommuneView,
+  services: ServicesView,
+  service: ServiceView,
+  add: AddGarageView,
+  contact: ContactView,
+  pro: ProView,
+  legal: LegalView,
+  privacy: PrivacyView,
+};
+// Toutes les vues partagent { locale, path } ; les props propres à chaque vue (garage, slug) passent par le spread.
+const View = views[route.view] as typeof HomeView;
+const extra = (route.props ?? {}) as Record<string, never>;
+---
+
+<View locale={locale} path={route.path} {...extra} />

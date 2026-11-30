@@ -82,6 +82,7 @@ const ca: Dict = {
     error: 'Un error? [[Proposeu una correcció]].',
     others: 'Altres tallers a {city}',
     cardServices: 'Serveis oferts',
+photoCredit: 'Foto: {credit}',
     days: { lun: 'Dilluns', mar: 'Dimarts', mer: 'Dimecres', jeu: 'Dijous', ven: 'Divendres', sam: 'Dissabte', dim: 'Diumenge' },
   },
   communes: {

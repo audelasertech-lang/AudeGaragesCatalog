@@ -101,6 +101,7 @@ const en: Dict = {
     error: 'Spotted a mistake? [[Suggest a correction]].',
     others: 'Other garages in {city}',
     cardServices: 'Services offered',
+photoCredit: 'Photo: {credit}',
     days: { lun: 'Monday', mar: 'Tuesday', mer: 'Wednesday', jeu: 'Thursday', ven: 'Friday', sam: 'Saturday', dim: 'Sunday' },
   },
   communes: {

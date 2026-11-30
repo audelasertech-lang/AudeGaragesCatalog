@@ -27,12 +27,16 @@ const place = normalize(`${city} ${communeBySlug(g.commune)?.name ?? ''} ${g.pos
   data-commune={g.commune}
   data-services={g.services.join(' ')}
 >
-  <!-- Aucune photo réelle n'est disponible : emplacement neutre et identique pour toutes les fiches. -->
-  <div class="relative aspect-[16/8] bg-gradient-to-br from-navy to-[#2c4a5f]" role="img" aria-label={t('common.imagePlaceholder')}>
+  <!-- Photo si disponible (public/garages/), sinon emplacement neutre identique pour toutes les fiches. -->
+  <div class="relative aspect-[16/8] bg-gradient-to-br from-navy to-[#2c4a5f]" role={g.image ? undefined : 'img'} aria-label={g.image ? undefined : t('common.imagePlaceholder')}>
+    {g.image ? (
+      <img src={g.image.src} alt={g.image.alt ?? `${g.name}, ${city}`} width="800" height="400" loading="lazy" decoding="async" class="absolute inset-0 h-full w-full object-cover" />
+    ) : (
     <svg class="absolute inset-0 m-auto h-14 w-auto text-ivory/35" viewBox="0 0 120 56" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
       <path d="M8 40h104M16 40l9-17c1-2 3-3 5-3h40c3 0 5 1 7 3l12 14h10c3 0 5 2 5 5" />
       <circle cx="34" cy="42" r="8" /><circle cx="90" cy="42" r="8" />
     </svg>
+    )}
     <div class="absolute start-3 top-3 flex flex-wrap gap-1.5">
       <ListingBadge type={g.listingType} locale={locale} />
       {g.isDemo && <span class="inline-flex items-center rounded-full bg-ivory px-2.5 py-1 text-xs font-medium text-navy">{t('common.demoChip')}</span>}

@@ -1,4 +1,5 @@
 import type { Garage } from '../types/garage';
+import realGarages from './garages.real.json';
 
 /**
  * ⚠️ DONNÉES FICTIVES DE DÉMONSTRATION.
@@ -11,7 +12,7 @@ const DEMO_DATE = '2026-11-27';
 
 const weekdays = (slots: string[]) => ({ lun: slots, mar: slots, mer: slots, jeu: slots, ven: slots });
 
-export const garages: Garage[] = [
+const demoGarages: Garage[] = [
   {
     id: 'demo-001',
     name: 'Garage Démo Alpha',
@@ -158,3 +159,6 @@ export const garages: Garage[] = [
     isDemo: true,
   },
 ];
+
+/** Fiches réelles importées (scripts/import-garages.mjs) ; tant qu'il n'y en a pas, les fiches fictives de démonstration sont utilisées. */
+export const garages: Garage[] = (realGarages as Garage[]).length > 0 ? (realGarages as Garage[]) : demoGarages;

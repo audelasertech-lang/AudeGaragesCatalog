@@ -5,6 +5,29 @@ export type DayKey = 'lun' | 'mar' | 'mer' | 'jeu' | 'ven' | 'sam' | 'dim';
 /** Créneaux d'ouverture par jour, ex. ["08:00–12:00", "14:00–18:00"]. Jour absent = information inconnue. */
 export type OpeningHours = Partial<Record<DayKey, string[] | 'ferme'>>;
 
+/** Photo affichée sur la carte et la fiche. Fichier local dans public/garages/ (voir docs/PHOTOS.md). */
+export interface GarageImage {
+  /** Chemin local, ex. /garages/mon-garage-carcassonne.webp */
+  src: string;
+  /** Texte alternatif ; à défaut : nom du garage + commune. */
+  alt?: string;
+  /** Auteur / titulaire des droits (affiché sous la photo). */
+  credit?: string;
+  /** Licence ou autorisation (ex. « CC BY-SA 4.0 », « Autorisation du garage »). */
+  license?: string;
+  /** Page d'origine de la photo, pour traçabilité. */
+  sourceUrl?: string;
+}
+
+/** Photo trouvée mais NON publiée : en attente d'autorisation ou de téléchargement. Jamais affichée. */
+export interface PhotoCandidate {
+  url: string;
+  pageUrl?: string;
+  license?: string;
+  credit?: string;
+  status: 'libre' | 'autorisation_a_demander' | 'a_verifier';
+}
+
 export interface Garage {
   /** Identifiant stable, ne jamais le réutiliser. */
   id: string;
@@ -27,6 +50,12 @@ export interface Garage {
   /** Date ISO (AAAA-MM-JJ) de la dernière vérification. */
   lastVerifiedAt: string;
   listingType: ListingType;
+  /** Photo publiée (fichier local). Détectée aussi automatiquement : public/garages/<slug>.webp|jpg|png|avif */
+  image?: GarageImage;
+  /** Photo candidate non publiée (interne). */
+  photoCandidate?: PhotoCandidate;
+  /** SIRET (identifiant public d'établissement) — interne, sert à éviter les doublons. */
+  siret?: string;
   /** true = donnée fictive de démonstration, jamais à publier comme réelle. */
   isDemo?: boolean;
 }

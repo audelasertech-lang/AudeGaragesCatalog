@@ -121,6 +121,7 @@ const ru: Dict = {
     "error": "Ошибка? [[Предложите исправление]].",
     "others": "Другие автосервисы: {city}",
     "cardServices": "Предлагаемые услуги",
+"photoCredit": "Фото: {credit}",
     "cardMore": "+{n}",
     "days": {
       "lun": "Понедельник",

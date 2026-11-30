@@ -34,6 +34,13 @@ const servicesText = g.services.slice(0, 3).map((s) => serviceLabel(t, s).toLoca
       <h1 class="mt-3 text-4xl font-bold">{g.name}</h1>
       <p class="mt-2 text-lg text-ink-soft">{g.address}, {g.postalCode} {city}</p>
 
+      {g.image && (
+        <figure class="mt-6 overflow-hidden rounded-xl">
+          <img src={g.image.src} alt={g.image.alt ?? `${g.name}, ${city}`} width="1200" height="600" decoding="async" fetchpriority="high" class="aspect-[2/1] w-full object-cover" />
+          {g.image.credit && <figcaption class="bg-sand px-3 py-1.5 text-xs text-ink-soft">{t('garage.photoCredit', { credit: g.image.credit })}</figcaption>}
+        </figure>
+      )}
+
       <div class="mt-6 flex flex-wrap gap-3">
         {g.phone && <a class="btn-primary" href={telHref(g.phone)}>{t('garage.callPhone', { phone: formatPhone(g.phone) })}</a>}
         {g.website && <a class="btn-secondary" href={g.website} rel="noopener nofollow" target="_blank">{t('common.website')}<span class="sr-only"> {t('common.newTab')}</span></a>}

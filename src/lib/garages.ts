@@ -1,3 +1,5 @@
+import { existsSync } from 'node:fs';
+import { join } from 'node:path';
 import { garages as rawGarages } from '../data/garages';
 import { communes, communeBySlug } from '../data/communes';
 import { services, serviceBySlug } from '../data/services';
@@ -25,10 +27,25 @@ function validate(list: Garage[]): Garage[] {
   return list;
 }
 
+const PHOTO_EXT = ['webp', 'jpg', 'jpeg', 'png', 'avif'];
+
+/** Associe automatiquement public/garages/<slug>.<ext> à la fiche si aucune photo n'est déclarée ; contrôle les fichiers déclarés. */
+function withImages(list: Garage[]): Garage[] {
+  return list.map((g) => {
+    if (g.image) {
+      if (!/^\/garages\/[a-z0-9-]+\.(webp|jpe?g|png|avif)$/.test(g.image.src)) throw new Error(`Garage « ${g.name} » : image.src doit être de la forme /garages/<slug>.webp`);
+      if (!existsSync(join(process.cwd(), 'public', g.image.src))) throw new Error(`Garage « ${g.name} » : fichier photo introuvable (public${g.image.src})`);
+      return g;
+    }
+    const ext = PHOTO_EXT.find((e) => existsSync(join(process.cwd(), 'public', 'garages', `${g.slug}.${e}`)));
+    return ext ? { ...g, image: { src: `/garages/${g.slug}.${ext}` } } : g;
+  });
+}
+
 const RANK: Record<ListingType, number> = { sponsored: 0, featured: 1, free: 2 };
 
 /** Tri : sponsorisés, mis en avant, puis ordre alphabétique. Le type reste affiché sur chaque carte. */
-export const garages: Garage[] = validate([...rawGarages]).sort(
+export const garages: Garage[] = withImages(validate([...rawGarages])).sort(
   (a, b) => RANK[a.listingType] - RANK[b.listingType] || a.name.localeCompare(b.name, 'fr'),
 );
 

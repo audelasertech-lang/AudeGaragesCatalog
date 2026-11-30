@@ -82,6 +82,7 @@ const de: Dict = {
     error: 'Ein Fehler? [[Korrektur vorschlagen]].',
     others: 'Weitere Werkstätten in {city}',
     cardServices: 'Angebotene Leistungen',
+photoCredit: 'Foto: {credit}',
     days: { lun: 'Montag', mar: 'Dienstag', mer: 'Mittwoch', jeu: 'Donnerstag', ven: 'Freitag', sam: 'Samstag', dim: 'Sonntag' },
   },
   communes: {

@@ -127,6 +127,7 @@ const ar: Dict = {
     "error": "خطأ؟ [[اقترحوا تصحيحًا]].",
     "others": "ورش أخرى في {city}",
     "cardServices": "الخدمات المقدَّمة",
+"photoCredit": "الصورة: {credit}",
     "cardMore": "+{n}",
     "days": {
       "lun": "الاثنين",

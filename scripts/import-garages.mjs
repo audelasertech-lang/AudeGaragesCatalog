@@ -42,13 +42,17 @@ const col = Object.fromEntries(header.map((h, i) => [h.trim(), i]));
 for (const need of ['name', 'commune_name', 'postal_code', 'address', 'services', 'source_type', 'source_url', 'last_verified_at'])
   if (!(need in col)) { console.error(`Colonne obligatoire absente : ${need}`); process.exit(1); }
 
-const out = [], rejected = [], newCommunes = new Map(), ids = new Set(), slugs = new Set(), sirets = new Set();
+const out = [], rejected = [], pending = [], newCommunes = new Map(), ids = new Set(), slugs = new Set(), sirets = new Set();
 lines.forEach((r, idx) => {
   const get = (k) => (k in col ? (r[col[k]] ?? '').trim() : '');
   const n = idx + 2; const errs = [];
   const name = get('name');
   if (!name) errs.push('nom manquant');
-  if (get('status').toLowerCase() === 'exclure') return rejected.push([n, name, 'marquée « exclure » par la collecte']);
+  const status = get('status').toLowerCase();
+  if (status === 'exclure') return rejected.push([n, name, 'marquée « exclure » par la collecte']);
+  // Seules les lignes au statut vide sont publiables. « a_verifier » reste dans le CSV (base de travail) en attendant une confirmation.
+  if (status === 'a_verifier') return pending.push([n, name]);
+  if (status) return rejected.push([n, name, `statut inconnu « ${status} »`]);
   const commune = slugify(get('commune_name'));
   if (!commune) errs.push('commune manquante');
   const postalCode = get('postal_code');
@@ -101,6 +105,7 @@ lines.forEach((r, idx) => {
 
 writeFileSync('src/data/garages.real.json', JSON.stringify(out, null, 2) + '\n');
 console.log(`✔ ${out.length} fiches importées → src/data/garages.real.json`);
+if (pending.length) console.log(`⏳ ${pending.length} lignes « a_verifier » NON publiées (à confirmer sur le site officiel / par le garage, puis vider la colonne status) : ${pending.map(([, nm]) => nm).join(', ')}`);
 if (rejected.length) { console.log(`✘ ${rejected.length} lignes rejetées :`); rejected.forEach(([n, nm, why]) => console.log(`  ligne ${n} (${nm || '—'}) : ${why}`)); }
 if (newCommunes.size) { console.log(`⚠ Communes à ajouter dans src/data/communes.ts (le build échouera sinon) :`); for (const [s, c] of newCommunes) console.log(`  ${s} — ${c.name} (${c.postalCode})`); }
 const wp = out.filter((g) => g.photoCandidate).length; console.log(`ℹ ${wp} photos candidates (non publiées : à vérifier / autoriser, puis voir docs/PHOTOS.md)`);

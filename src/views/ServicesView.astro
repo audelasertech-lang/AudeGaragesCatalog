@@ -25,7 +25,7 @@ const t = createT(locale);
               <a href={localizedPath(locale, `/services/${s.slug}/`)} class="card block h-full p-5 transition hover:ring-2 hover:ring-brand">
                 <span class="font-display text-xl font-bold">{v.name}</span>
                 <span class="mt-1 block text-sm text-ink-soft">{v.short}</span>
-                <span class="mt-3 block text-sm font-semibold text-brand">{t.plural('common.garageCount', garagesWithService(s.slug).length)}</span>
+                {garagesWithService(s.slug).length > 0 && <span class="mt-3 block text-sm font-semibold text-brand">{t.plural('common.garageCount', garagesWithService(s.slug).length)}</span>}
               </a>
             </li>
           );

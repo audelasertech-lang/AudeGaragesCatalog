@@ -39,6 +39,7 @@ const cities = activeCommunes.map((c) => ({ c, n: list.filter((g) => g.commune =
     <p class="mt-4 text-xs text-ink-soft">{t('svc.disclaimer')}</p>
 
     <h2 class="mt-12 text-2xl font-bold">{t.plural('svc.offering', list.length)}</h2>
+    {list.length === 0 && <p class="mt-4 text-ink-soft [&_a]:text-brand [&_a]:underline" set:html={t.rich('svc.noneYet', {}, [localizedPath(locale, '/garages/'), localizedPath(locale, '/ajouter-un-garage/')])} />}
     <ul class="mt-4 grid gap-5 md:grid-cols-2 lg:grid-cols-3">{list.map((g) => <GarageCard garage={g} locale={locale} />)}</ul>
 
     <h2 class="mt-12 text-2xl font-bold">{t('svc.byCommune')}</h2>

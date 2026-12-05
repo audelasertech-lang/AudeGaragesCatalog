@@ -1191,17 +1191,25 @@
   },
   {
     "id": "g-78917021400025",
-    "name": "CARROSSERIE CHASSAING",
+    "name": "Carrosserie Chassaing",
     "slug": "carrosserie-chassaing-lezignan-corbieres",
     "commune": "lezignan-corbieres",
     "address": "43 Avenue Marechal Foch",
     "postalCode": "11200",
-    "services": [],
-    "source": "Annuaire officiel des entreprises (SIRENE)",
+    "phone": "0468271753",
+    "website": "https://garage-chassaing.com/",
+    "services": [
+      "carrosserie",
+      "entretien-revision",
+      "pneumatiques",
+      "climatisation",
+      "vidange"
+    ],
+    "description": "Carrosserie, peinture, vitrage, entretien courant, pneumatiques, climatisation et vidange. Horaires différents l'été : voir le site du garage.",
+    "source": "Site officiel du garage",
     "lastVerifiedAt": "2026-12-05",
     "listingType": "free",
-    "siret": "78917021400025",
-    "unverified": true
+    "siret": "78917021400025"
   },
   {
     "id": "g-84272248000014",

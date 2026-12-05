@@ -59,7 +59,8 @@ export const garagesWithService = (slug: string) => garages.filter((g) => g.serv
 
 /** Communes/services réellement présents dans l'annuaire (évite les pages vides). */
 export const activeCommunes = communes.filter((c) => garagesInCommune(c.slug).length > 0);
-export const activeServices = services.filter((s) => garagesWithService(s.slug).length > 0);
+/** Les services restent tous visibles : leurs conseils sont utiles même quand aucun garage n'est encore vérifié pour ce service. */
+export const activeServices = services;
 
 export const communeName = (slug: string) => communeBySlug(slug)?.name ?? slug;
 export const serviceName = (slug: string) => serviceBySlug(slug)?.name ?? slug;

@@ -18,6 +18,12 @@ siret, name, commune_name, postal_code, address, naf_code (données officielles 
 4. Relève uniquement ce qui est ÉCRIT sur le site officiel du garage (ou sa page officielle Facebook / Instagram) : téléphone, site, services, horaires.
 5. Aucune réponse « de mémoire ». Rien ne s'invente. Cellule vide = information non trouvée.
 
+## Les annuaires servent à TROUVER, pas à copier
+Les annuaires (PagesJaunes, idGarages, Vroomly, allogarage…) ne sont utiles que pour découvrir le NOM DE DOMAINE ou la page Facebook officielle du garage.
+Dès que tu as trouvé le site ou la page officielle, ouvre-le et ne prends les données (téléphone, services, horaires) que là.
+Si le garage n'a ni site ni page officielle : `status=a_verifier`, notes = « aucune source officielle ». Ne remplis pas `phone` depuis l'annuaire.
+Attention aux homonymes : même nom mais autre commune/département (ex. Arques 62 ≠ Arques 11) = autre entreprise.
+
 ## Sources autorisées / interdites
 - Autorisé : site officiel du garage, ses mentions légales, sa page officielle de réseau social, son propre texte de contact.
 - Un numéro de téléphone vu seulement dans un annuaire ou une fiche cartographique : mets-le en `notes` (« tel vu sur annuaire : … »), PAS dans `phone`, et laisse `status=a_verifier`.

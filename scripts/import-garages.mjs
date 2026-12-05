@@ -7,6 +7,7 @@
  */
 import { readFileSync, writeFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
+import { parseCsv } from './csv.mjs';
 
 const file = process.argv[2] ?? 'data/garages_import.csv';
 const SERVICES = ['entretien-revision', 'vidange', 'pneumatiques', 'freinage', 'diagnostic', 'climatisation', 'carrosserie', 'distribution-embrayage', 'batterie-electricite'];
@@ -18,21 +19,6 @@ const SOURCE_LABELS = {
 };
 const DAYS = ['lun', 'mar', 'mer', 'jeu', 'ven', 'sam', 'dim'];
 const slugify = (s) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/['’]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
-
-function parseCsv(text) {
-  const rows = []; let row = [], cell = '', q = false;
-  text = text.replace(/^﻿/, '');
-  for (let i = 0; i < text.length; i++) {
-    const c = text[i];
-    if (q) { if (c === '"') { if (text[i + 1] === '"') { cell += '"'; i++; } else q = false; } else cell += c; }
-    else if (c === '"') q = true;
-    else if (c === ',') { row.push(cell); cell = ''; }
-    else if (c === '\n' || c === '\r') { if (c === '\r' && text[i + 1] === '\n') i++; row.push(cell); rows.push(row); row = []; cell = ''; }
-    else cell += c;
-  }
-  if (cell !== '' || row.length) { row.push(cell); rows.push(row); }
-  return rows.filter((r) => r.some((x) => x.trim() !== ''));
-}
 
 const communesSrc = readFileSync('src/data/communes.ts', 'utf8');
 const knownCommunes = new Set([...communesSrc.matchAll(/slug:\s*'([a-z0-9-]+)'/g)].map((m) => m[1]));
@@ -105,7 +91,7 @@ lines.forEach((r, idx) => {
 
 writeFileSync('src/data/garages.real.json', JSON.stringify(out, null, 2) + '\n');
 console.log(`✔ ${out.length} fiches importées → src/data/garages.real.json`);
-if (pending.length) console.log(`⏳ ${pending.length} lignes « a_verifier » NON publiées (à confirmer sur le site officiel / par le garage, puis vider la colonne status) : ${pending.map(([, nm]) => nm).join(', ')}`);
-if (rejected.length) { console.log(`✘ ${rejected.length} lignes rejetées :`); rejected.forEach(([n, nm, why]) => console.log(`  ligne ${n} (${nm || '—'}) : ${why}`)); }
+if (pending.length) console.log(`⏳ ${pending.length} lignes « a_verifier » NON publiées (à confirmer sur le site officiel / par le garage, puis vider la colonne status), ex. : ${pending.slice(0, 5).map(([, nm]) => nm).join(', ')}…`);
+if (rejected.length) { console.log(`✘ ${rejected.length} lignes rejetées :`); rejected.slice(0, 15).forEach(([n, nm, why]) => console.log(`  ligne ${n} (${nm || '—'}) : ${why}`)); if (rejected.length > 15) console.log(`  … et ${rejected.length - 15} autres`); }
 if (newCommunes.size) { console.log(`⚠ Communes à ajouter dans src/data/communes.ts (le build échouera sinon) :`); for (const [s, c] of newCommunes) console.log(`  ${s} — ${c.name} (${c.postalCode})`); }
 const wp = out.filter((g) => g.photoCandidate).length; console.log(`ℹ ${wp} photos candidates (non publiées : à vérifier / autoriser, puis voir docs/PHOTOS.md)`);

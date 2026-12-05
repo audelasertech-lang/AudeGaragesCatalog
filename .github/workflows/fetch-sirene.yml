@@ -1,0 +1,25 @@
+name: Exporter SIRENE (garages Aude)
+
+# Lancement manuel : onglet Actions → « Exporter SIRENE (garages Aude) » → Run workflow.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Exporter les établissements NAF 45.20A/B du département 11
+        run: node scripts/fetch-sirene.mjs
+      - name: Enregistrer le résultat
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/garages_sirene.csv data/sirene
+          if git diff --cached --quiet; then echo "Aucun changement"; else git commit -m "Export SIRENE (données ouvertes) : garages NAF 45.20A/B, Aude" && git push; fi

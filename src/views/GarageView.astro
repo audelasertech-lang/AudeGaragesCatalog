@@ -22,13 +22,14 @@ const servicesText = g.services.slice(0, 3).map((s) => serviceLabel(t, s).toLoca
   locale={locale}
   path={path}
   title={t('garage.metaTitle', { name: g.name, city })}
-  description={t('garage.metaDesc', { name: g.name, city, postal: g.postalCode, services: servicesText })}
+  description={t('garage.metaDesc', { name: g.name, city, postal: g.postalCode, services: servicesText || t('garage.servicesUnknown') })}
 >
   <Breadcrumbs locale={locale} items={[{ label: t('navigation.garages'), href: '/garages/' }, { label: city, href: `/communes/${g.commune}/` }, { label: g.name }]} />
   <div class="container-page grid gap-8 pb-8 pt-4 lg:grid-cols-[1fr_20rem]">
     <article data-record-view={g.id}>
       <div class="flex flex-wrap items-center gap-2">
         <ListingBadge type={g.listingType} locale={locale} />
+        {g.unverified && <span class="chip">{t('common.unverifiedChip')}</span>}
         {g.isDemo && <span class="chip">{t('common.demoChipLong')}</span>}
       </div>
       <h1 class="mt-3 text-4xl font-bold">{g.name}</h1>
@@ -50,11 +51,19 @@ const servicesText = g.services.slice(0, 3).map((s) => serviceLabel(t, s).toLoca
 
       {g.description && <p class="prose-fr mt-8">{g.description}</p>}
 
+      {g.unverified && (
+        <p class="mt-8 rounded-lg border border-ink/15 bg-sand px-4 py-3 text-sm text-ink-soft" role="note">{t('garage.unverifiedNote')}</p>
+      )}
+
       <section class="mt-10" aria-labelledby="serv-h">
         <h2 id="serv-h" class="text-2xl font-bold">{t('garage.servicesTitle')}</h2>
-        <ul class="mt-4 grid gap-2 sm:grid-cols-2">
-          {g.services.map((s) => <li><a class="card block px-4 py-3 hover:ring-brand" href={p(`/services/${s}/`)}>{serviceLabel(t, s)}</a></li>)}
-        </ul>
+        {g.services.length > 0 ? (
+          <ul class="mt-4 grid gap-2 sm:grid-cols-2">
+            {g.services.map((s) => <li><a class="card block px-4 py-3 hover:ring-brand" href={p(`/services/${s}/`)}>{serviceLabel(t, s)}</a></li>)}
+          </ul>
+        ) : (
+          <p class="mt-3 text-ink-soft">{t('garage.servicesUnknown')}</p>
+        )}
       </section>
 
       <section class="mt-10" aria-labelledby="hours-h">

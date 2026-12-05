@@ -1,6 +1,8 @@
 import type { Commune } from '../types/garage';
+import generated from './communes.generated.json';
 
-export const communes: Commune[] = [
+/** Communes rédigées à la main (texte éditorial). */
+const curated: Commune[] = [
   {
     slug: 'carcassonne',
     name: 'Carcassonne',
@@ -50,5 +52,13 @@ export const communes: Commune[] = [
       "Quillan est la ville principale du sud-ouest du département, dans la Haute Vallée de l'Aude. Les garages y sont moins nombreux qu'en plaine : appelez avant de vous déplacer pour confirmer la disponibilité d'une pièce ou d'un créneau.",
   },
 ];
+
+const curatedSlugs = new Set(curated.map((c) => c.slug));
+/** Communes générées depuis les données importées : nom officiel et code postal seulement, pas de texte inventé. */
+const auto: Commune[] = (generated as { slug: string; name: string; postalCodes: string[] }[])
+  .filter((c) => !curatedSlugs.has(c.slug))
+  .map((c) => ({ ...c, tagline: `Aude (11) · ${c.postalCodes.join(', ')}`, intro: '' }));
+
+export const communes: Commune[] = [...curated, ...auto];
 
 export const communeBySlug = (slug: string) => communes.find((c) => c.slug === slug);

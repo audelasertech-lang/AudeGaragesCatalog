@@ -58,6 +58,8 @@ export interface Garage {
   siret?: string;
   /** true = donnée fictive de démonstration, jamais à publier comme réelle. */
   isDemo?: boolean;
+  /** true = données administratives SIRENE seulement (nom, adresse) : activité réelle, services et contact non vérifiés. */
+  unverified?: boolean;
 }
 
 export interface Commune {
@@ -66,7 +68,7 @@ export interface Commune {
   postalCodes: string[];
   /** Repère géographique factuel, court. */
   tagline: string;
-  /** Texte utile (2–3 phrases) propre à la commune. */
+  /** Texte utile (2–3 phrases) propre à la commune ; vide pour les communes générées automatiquement. */
   intro: string;
 }
 

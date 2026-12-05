@@ -1,0 +1,926 @@
+[
+  {
+    "slug": "aigues-vives",
+    "name": "Aigues-Vives",
+    "postalCodes": [
+      "11800"
+    ]
+  },
+  {
+    "slug": "airoux",
+    "name": "Airoux",
+    "postalCodes": [
+      "11320"
+    ]
+  },
+  {
+    "slug": "alairac",
+    "name": "Alairac",
+    "postalCodes": [
+      "11290"
+    ]
+  },
+  {
+    "slug": "alzonne",
+    "name": "Alzonne",
+    "postalCodes": [
+      "11170"
+    ]
+  },
+  {
+    "slug": "aragon",
+    "name": "Aragon",
+    "postalCodes": [
+      "11600"
+    ]
+  },
+  {
+    "slug": "argeliers",
+    "name": "Argeliers",
+    "postalCodes": [
+      "11120"
+    ]
+  },
+  {
+    "slug": "arques",
+    "name": "Arques",
+    "postalCodes": [
+      "11190"
+    ]
+  },
+  {
+    "slug": "arzens",
+    "name": "Arzens",
+    "postalCodes": [
+      "11290"
+    ]
+  },
+  {
+    "slug": "auriac",
+    "name": "Auriac",
+    "postalCodes": [
+      "11330"
+    ]
+  },
+  {
+    "slug": "axat",
+    "name": "Axat",
+    "postalCodes": [
+      "11140"
+    ]
+  },
+  {
+    "slug": "azille",
+    "name": "Azille",
+    "postalCodes": [
+      "11700"
+    ]
+  },
+  {
+    "slug": "badens",
+    "name": "Badens",
+    "postalCodes": [
+      "11800"
+    ]
+  },
+  {
+    "slug": "bages",
+    "name": "Bages",
+    "postalCodes": [
+      "11100"
+    ]
+  },
+  {
+    "slug": "barbaira",
+    "name": "Barbaira",
+    "postalCodes": [
+      "11800"
+    ]
+  },
+  {
+    "slug": "belcaire",
+    "name": "Belcaire",
+    "postalCodes": [
+      "11340"
+    ]
+  },
+  {
+    "slug": "belpech",
+    "name": "Belpech",
+    "postalCodes": [
+      "11420"
+    ]
+  },
+  {
+    "slug": "bizanet",
+    "name": "Bizanet",
+    "postalCodes": [
+      "11200"
+    ]
+  },
+  {
+    "slug": "bize-minervois",
+    "name": "Bize-Minervois",
+    "postalCodes": [
+      "11120"
+    ]
+  },
+  {
+    "slug": "blomac",
+    "name": "Blomac",
+    "postalCodes": [
+      "11700"
+    ]
+  },
+  {
+    "slug": "bram",
+    "name": "Bram",
+    "postalCodes": [
+      "11150"
+    ]
+  },
+  {
+    "slug": "cailhavel",
+    "name": "Cailhavel",
+    "postalCodes": [
+      "11240"
+    ]
+  },
+  {
+    "slug": "campagne-sur-aude",
+    "name": "Campagne-sur-Aude",
+    "postalCodes": [
+      "11260"
+    ]
+  },
+  {
+    "slug": "canet",
+    "name": "Canet",
+    "postalCodes": [
+      "11200"
+    ]
+  },
+  {
+    "slug": "capendu",
+    "name": "Capendu",
+    "postalCodes": [
+      "11700"
+    ]
+  },
+  {
+    "slug": "caunes-minervois",
+    "name": "Caunes-Minervois",
+    "postalCodes": [
+      "11160"
+    ]
+  },
+  {
+    "slug": "caunettes-en-val",
+    "name": "Caunettes-en-Val",
+    "postalCodes": [
+      "11220"
+    ]
+  },
+  {
+    "slug": "cavanac",
+    "name": "Cavanac",
+    "postalCodes": [
+      "11570"
+    ]
+  },
+  {
+    "slug": "caves",
+    "name": "Caves",
+    "postalCodes": [
+      "11510"
+    ]
+  },
+  {
+    "slug": "cazilhac",
+    "name": "Cazilhac",
+    "postalCodes": [
+      "11570"
+    ]
+  },
+  {
+    "slug": "cepie",
+    "name": "Cépie",
+    "postalCodes": [
+      "11300"
+    ]
+  },
+  {
+    "slug": "conilhac-corbieres",
+    "name": "Conilhac-Corbières",
+    "postalCodes": [
+      "11200"
+    ]
+  },
+  {
+    "slug": "conques-sur-orbiel",
+    "name": "Conques-sur-Orbiel",
+    "postalCodes": [
+      "11600"
+    ]
+  },
+  {
+    "slug": "couiza",
+    "name": "Couiza",
+    "postalCodes": [
+      "11190"
+    ]
+  },
+  {
+    "slug": "coursan",
+    "name": "Coursan",
+    "postalCodes": [
+      "11110"
+    ]
+  },
+  {
+    "slug": "courtauly",
+    "name": "Courtauly",
+    "postalCodes": [
+      "11230"
+    ]
+  },
+  {
+    "slug": "cruscades",
+    "name": "Cruscades",
+    "postalCodes": [
+      "11200"
+    ]
+  },
+  {
+    "slug": "cuxac-cabardes",
+    "name": "Cuxac-Cabardès",
+    "postalCodes": [
+      "11390"
+    ]
+  },
+  {
+    "slug": "cuxac-daude",
+    "name": "Cuxac-d'Aude",
+    "postalCodes": [
+      "11590"
+    ]
+  },
+  {
+    "slug": "donazac",
+    "name": "Donazac",
+    "postalCodes": [
+      "11240"
+    ]
+  },
+  {
+    "slug": "douzens",
+    "name": "Douzens",
+    "postalCodes": [
+      "11700"
+    ]
+  },
+  {
+    "slug": "espezel",
+    "name": "Espezel",
+    "postalCodes": [
+      "11340"
+    ]
+  },
+  {
+    "slug": "fabrezan",
+    "name": "Fabrezan",
+    "postalCodes": [
+      "11200"
+    ]
+  },
+  {
+    "slug": "fendeille",
+    "name": "Fendeille",
+    "postalCodes": [
+      "11400"
+    ]
+  },
+  {
+    "slug": "ferrals-les-corbieres",
+    "name": "Ferrals-les-Corbières",
+    "postalCodes": [
+      "11200"
+    ]
+  },
+  {
+    "slug": "fitou",
+    "name": "Fitou",
+    "postalCodes": [
+      "11510"
+    ]
+  },
+  {
+    "slug": "fleury",
+    "name": "Fleury",
+    "postalCodes": [
+      "11560"
+    ]
+  },
+  {
+    "slug": "fontcouverte",
+    "name": "Fontcouverte",
+    "postalCodes": [
+      "11700"
+    ]
+  },
+  {
+    "slug": "fontjoncouse",
+    "name": "Fontjoncouse",
+    "postalCodes": [
+      "11360"
+    ]
+  },
+  {
+    "slug": "ginestas",
+    "name": "Ginestas",
+    "postalCodes": [
+      "11120"
+    ]
+  },
+  {
+    "slug": "ginoles",
+    "name": "Ginoles",
+    "postalCodes": [
+      "11500"
+    ]
+  },
+  {
+    "slug": "gruissan",
+    "name": "Gruissan",
+    "postalCodes": [
+      "11430"
+    ]
+  },
+  {
+    "slug": "homps",
+    "name": "Homps",
+    "postalCodes": [
+      "11200"
+    ]
+  },
+  {
+    "slug": "la-cassaigne",
+    "name": "La Cassaigne",
+    "postalCodes": [
+      "11270"
+    ]
+  },
+  {
+    "slug": "la-force",
+    "name": "La Force",
+    "postalCodes": [
+      "11270"
+    ]
+  },
+  {
+    "slug": "la-palme",
+    "name": "La Palme",
+    "postalCodes": [
+      "11480"
+    ]
+  },
+  {
+    "slug": "la-redorte",
+    "name": "La Redorte",
+    "postalCodes": [
+      "11700"
+    ]
+  },
+  {
+    "slug": "labastide-danjou",
+    "name": "Labastide-d'Anjou",
+    "postalCodes": [
+      "11320"
+    ]
+  },
+  {
+    "slug": "lasbordes",
+    "name": "Lasbordes",
+    "postalCodes": [
+      "11400"
+    ]
+  },
+  {
+    "slug": "lasserre-de-prouille",
+    "name": "Lasserre-de-Prouille",
+    "postalCodes": [
+      "11270"
+    ]
+  },
+  {
+    "slug": "laurabuc",
+    "name": "Laurabuc",
+    "postalCodes": [
+      "11400"
+    ]
+  },
+  {
+    "slug": "laurac",
+    "name": "Laurac",
+    "postalCodes": [
+      "11270"
+    ]
+  },
+  {
+    "slug": "lauraguel",
+    "name": "Lauraguel",
+    "postalCodes": [
+      "11300"
+    ]
+  },
+  {
+    "slug": "laure-minervois",
+    "name": "Laure-Minervois",
+    "postalCodes": [
+      "11800"
+    ]
+  },
+  {
+    "slug": "lavalette",
+    "name": "Lavalette",
+    "postalCodes": [
+      "11290"
+    ]
+  },
+  {
+    "slug": "leucate",
+    "name": "Leucate",
+    "postalCodes": [
+      "11370"
+    ]
+  },
+  {
+    "slug": "luc-sur-orbieu",
+    "name": "Luc-sur-Orbieu",
+    "postalCodes": [
+      "11200"
+    ]
+  },
+  {
+    "slug": "mailhac",
+    "name": "Mailhac",
+    "postalCodes": [
+      "11120"
+    ]
+  },
+  {
+    "slug": "malves-en-minervois",
+    "name": "Malves-en-Minervois",
+    "postalCodes": [
+      "11600"
+    ]
+  },
+  {
+    "slug": "mas-cabardes",
+    "name": "Mas-Cabardès",
+    "postalCodes": [
+      "11380"
+    ]
+  },
+  {
+    "slug": "mirepeisset",
+    "name": "Mirepeisset",
+    "postalCodes": [
+      "11120"
+    ]
+  },
+  {
+    "slug": "montferrand",
+    "name": "Montferrand",
+    "postalCodes": [
+      "11320"
+    ]
+  },
+  {
+    "slug": "montreal",
+    "name": "Montréal",
+    "postalCodes": [
+      "11290"
+    ]
+  },
+  {
+    "slug": "montredon-des-corbieres",
+    "name": "Montredon-des-Corbières",
+    "postalCodes": [
+      "11100"
+    ]
+  },
+  {
+    "slug": "montseret",
+    "name": "Montséret",
+    "postalCodes": [
+      "11200"
+    ]
+  },
+  {
+    "slug": "moussan",
+    "name": "Moussan",
+    "postalCodes": [
+      "11120"
+    ]
+  },
+  {
+    "slug": "moussoulens",
+    "name": "Moussoulens",
+    "postalCodes": [
+      "11170"
+    ]
+  },
+  {
+    "slug": "moux",
+    "name": "Moux",
+    "postalCodes": [
+      "11700"
+    ]
+  },
+  {
+    "slug": "nebias",
+    "name": "Nébias",
+    "postalCodes": [
+      "11500"
+    ]
+  },
+  {
+    "slug": "nevian",
+    "name": "Névian",
+    "postalCodes": [
+      "11200"
+    ]
+  },
+  {
+    "slug": "ornaisons",
+    "name": "Ornaisons",
+    "postalCodes": [
+      "11200"
+    ]
+  },
+  {
+    "slug": "ouveillan",
+    "name": "Ouveillan",
+    "postalCodes": [
+      "11590"
+    ]
+  },
+  {
+    "slug": "palaja",
+    "name": "Palaja",
+    "postalCodes": [
+      "11570"
+    ]
+  },
+  {
+    "slug": "pauligne",
+    "name": "Pauligne",
+    "postalCodes": [
+      "11300"
+    ]
+  },
+  {
+    "slug": "paziols",
+    "name": "Paziols",
+    "postalCodes": [
+      "11350"
+    ]
+  },
+  {
+    "slug": "pennautier",
+    "name": "Pennautier",
+    "postalCodes": [
+      "11610"
+    ]
+  },
+  {
+    "slug": "pepieux",
+    "name": "Pépieux",
+    "postalCodes": [
+      "11700"
+    ]
+  },
+  {
+    "slug": "pexiora",
+    "name": "Pexiora",
+    "postalCodes": [
+      "11150"
+    ]
+  },
+  {
+    "slug": "peyrens",
+    "name": "Peyrens",
+    "postalCodes": [
+      "11400"
+    ]
+  },
+  {
+    "slug": "peyriac-de-mer",
+    "name": "Peyriac-de-Mer",
+    "postalCodes": [
+      "11440"
+    ]
+  },
+  {
+    "slug": "peyriac-minervois",
+    "name": "Peyriac-Minervois",
+    "postalCodes": [
+      "11160"
+    ]
+  },
+  {
+    "slug": "pezens",
+    "name": "Pezens",
+    "postalCodes": [
+      "11170"
+    ]
+  },
+  {
+    "slug": "pieusse",
+    "name": "Pieusse",
+    "postalCodes": [
+      "11300"
+    ]
+  },
+  {
+    "slug": "port-la-nouvelle",
+    "name": "Port-la-Nouvelle",
+    "postalCodes": [
+      "11210"
+    ]
+  },
+  {
+    "slug": "portel-des-corbieres",
+    "name": "Portel-des-Corbières",
+    "postalCodes": [
+      "11490"
+    ]
+  },
+  {
+    "slug": "pouzols-minervois",
+    "name": "Pouzols-Minervois",
+    "postalCodes": [
+      "11120"
+    ]
+  },
+  {
+    "slug": "puicheric",
+    "name": "Puichéric",
+    "postalCodes": [
+      "11700"
+    ]
+  },
+  {
+    "slug": "rieux-minervois",
+    "name": "Rieux-Minervois",
+    "postalCodes": [
+      "11160"
+    ]
+  },
+  {
+    "slug": "roquefort-des-corbieres",
+    "name": "Roquefort-des-Corbières",
+    "postalCodes": [
+      "11540"
+    ]
+  },
+  {
+    "slug": "rouffiac-daude",
+    "name": "Rouffiac-d'Aude",
+    "postalCodes": [
+      "11250"
+    ]
+  },
+  {
+    "slug": "saint-andre-de-roquelongue",
+    "name": "Saint-André-de-Roquelongue",
+    "postalCodes": [
+      "11200"
+    ]
+  },
+  {
+    "slug": "saint-couat-daude",
+    "name": "Saint-Couat-d'Aude",
+    "postalCodes": [
+      "11700"
+    ]
+  },
+  {
+    "slug": "saint-frichoux",
+    "name": "Saint-Frichoux",
+    "postalCodes": [
+      "11800"
+    ]
+  },
+  {
+    "slug": "saint-gauderic",
+    "name": "Saint-Gaudéric",
+    "postalCodes": [
+      "11270"
+    ]
+  },
+  {
+    "slug": "saint-hilaire",
+    "name": "Saint-Hilaire",
+    "postalCodes": [
+      "11250"
+    ]
+  },
+  {
+    "slug": "saint-laurent-de-la-cabrerisse",
+    "name": "Saint-Laurent-de-la-Cabrerisse",
+    "postalCodes": [
+      "11220"
+    ]
+  },
+  {
+    "slug": "saint-marcel-sur-aude",
+    "name": "Saint-Marcel-sur-Aude",
+    "postalCodes": [
+      "11120"
+    ]
+  },
+  {
+    "slug": "saint-martin-lalande",
+    "name": "Saint-Martin-Lalande",
+    "postalCodes": [
+      "11400"
+    ]
+  },
+  {
+    "slug": "saint-nazaire-daude",
+    "name": "Saint-Nazaire-d'Aude",
+    "postalCodes": [
+      "11120"
+    ]
+  },
+  {
+    "slug": "saint-papoul",
+    "name": "Saint-Papoul",
+    "postalCodes": [
+      "11400"
+    ]
+  },
+  {
+    "slug": "sainte-camelle",
+    "name": "Sainte-Camelle",
+    "postalCodes": [
+      "11410"
+    ]
+  },
+  {
+    "slug": "saissac",
+    "name": "Saissac",
+    "postalCodes": [
+      "11310"
+    ]
+  },
+  {
+    "slug": "salleles-daude",
+    "name": "Sallèles-d'Aude",
+    "postalCodes": [
+      "11590"
+    ]
+  },
+  {
+    "slug": "salles-daude",
+    "name": "Salles-d'Aude",
+    "postalCodes": [
+      "11110"
+    ]
+  },
+  {
+    "slug": "salles-sur-lhers",
+    "name": "Salles-sur-l'Hers",
+    "postalCodes": [
+      "11410"
+    ]
+  },
+  {
+    "slug": "sigean",
+    "name": "Sigean",
+    "postalCodes": [
+      "11130"
+    ]
+  },
+  {
+    "slug": "souilhe",
+    "name": "Souilhe",
+    "postalCodes": [
+      "11400"
+    ]
+  },
+  {
+    "slug": "thezan-des-corbieres",
+    "name": "Thézan-des-Corbières",
+    "postalCodes": [
+      "11200"
+    ]
+  },
+  {
+    "slug": "tournissan",
+    "name": "Tournissan",
+    "postalCodes": [
+      "11220"
+    ]
+  },
+  {
+    "slug": "trebes",
+    "name": "Trèbes",
+    "postalCodes": [
+      "11800"
+    ]
+  },
+  {
+    "slug": "val-de-dagne",
+    "name": "Val-de-Dagne",
+    "postalCodes": [
+      "11220"
+    ]
+  },
+  {
+    "slug": "val-du-faby",
+    "name": "Val-du-Faby",
+    "postalCodes": [
+      "11260"
+    ]
+  },
+  {
+    "slug": "villarzel-du-razes",
+    "name": "Villarzel-du-Razès",
+    "postalCodes": [
+      "11300"
+    ]
+  },
+  {
+    "slug": "villasavary",
+    "name": "Villasavary",
+    "postalCodes": [
+      "11150"
+    ]
+  },
+  {
+    "slug": "villegailhenc",
+    "name": "Villegailhenc",
+    "postalCodes": [
+      "11600"
+    ]
+  },
+  {
+    "slug": "villegly",
+    "name": "Villegly",
+    "postalCodes": [
+      "11600"
+    ]
+  },
+  {
+    "slug": "villemoustaussou",
+    "name": "Villemoustaussou",
+    "postalCodes": [
+      "11620"
+    ]
+  },
+  {
+    "slug": "villeneuve-la-comptal",
+    "name": "Villeneuve-la-Comptal",
+    "postalCodes": [
+      "11400"
+    ]
+  },
+  {
+    "slug": "villeneuve-les-montreal",
+    "name": "Villeneuve-lès-Montréal",
+    "postalCodes": [
+      "11290"
+    ]
+  },
+  {
+    "slug": "villeneuve-minervois",
+    "name": "Villeneuve-Minervois",
+    "postalCodes": [
+      "11160"
+    ]
+  },
+  {
+    "slug": "villepinte",
+    "name": "Villepinte",
+    "postalCodes": [
+      "11150"
+    ]
+  },
+  {
+    "slug": "villespy",
+    "name": "Villespy",
+    "postalCodes": [
+      "11170"
+    ]
+  },
+  {
+    "slug": "vinassan",
+    "name": "Vinassan",
+    "postalCodes": [
+      "11110"
+    ]
+  }
+]

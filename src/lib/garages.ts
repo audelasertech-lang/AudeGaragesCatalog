@@ -18,7 +18,7 @@ function validate(list: Garage[]): Garage[] {
     if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(g.slug)) throw new Error(`${where} : slug invalide`);
     if (!communeBySlug(g.commune)) throw new Error(`${where} : commune inconnue « ${g.commune} »`);
     if (!/^11\d{3}$/.test(g.postalCode)) throw new Error(`${where} : code postal hors Aude (11xxx)`);
-    if (g.services.length === 0) throw new Error(`${where} : au moins un service est requis`);
+    if (g.services.length === 0 && !g.unverified) throw new Error(`${where} : au moins un service est requis`);
     for (const s of g.services) if (!serviceBySlug(s)) throw new Error(`${where} : service inconnu « ${s} »`);
     if (g.phone && !/^0\d{9}$/.test(g.phone)) throw new Error(`${where} : téléphone attendu au format 0XXXXXXXXX`);
     if (g.website && !/^https?:\/\//.test(g.website)) throw new Error(`${where} : site web doit commencer par http(s)://`);
@@ -50,6 +50,8 @@ export const garages: Garage[] = withImages(validate([...rawGarages])).sort(
 );
 
 export const hasDemoData = garages.some((g) => g.isDemo);
+/** Au moins une fiche non vérifiée (aperçu interne) : bandeau d'avertissement + noindex. */
+export const hasUnverified = garages.some((g) => g.unverified);
 
 export const garageBySlug = (slug: string) => garages.find((g) => g.slug === slug);
 export const garagesInCommune = (slug: string) => garages.filter((g) => g.commune === slug);

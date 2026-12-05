@@ -9,7 +9,11 @@ import { readFileSync, writeFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { parseCsv } from './csv.mjs';
 
-const file = process.argv[2] ?? 'data/garages_import.csv';
+const args = process.argv.slice(2);
+// --preview : publie AUSSI les lignes « a_verifier » (données administratives SIRENE), marquées unverified, sans services affichés.
+// Réservé à la prévisualisation interne : le site reste en noindex tant qu'une fiche non vérifiée est présente.
+const PREVIEW = args.includes('--preview');
+const file = args.find((a) => !a.startsWith('--')) ?? 'data/garages_import.csv';
 const SERVICES = ['entretien-revision', 'vidange', 'pneumatiques', 'freinage', 'diagnostic', 'climatisation', 'carrosserie', 'distribution-embrayage', 'batterie-electricite'];
 const SOURCE_LABELS = {
   sirene: 'Annuaire officiel des entreprises (SIRENE)',
@@ -22,6 +26,9 @@ const slugify = (s) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().
 
 const communesSrc = readFileSync('src/data/communes.ts', 'utf8');
 const knownCommunes = new Set([...communesSrc.matchAll(/slug:\s*'([a-z0-9-]+)'/g)].map((m) => m[1]));
+// Référentiel officiel des communes de l'Aude (noms avec accents) : data/communes_aude.json
+const looseKey = (x) => slugify(x).replace(/-/g, '');
+const refCommunes = new Map(JSON.parse(readFileSync('data/communes_aude.json', 'utf8')).map((c) => [looseKey(c.name), c]));
 
 const [header, ...lines] = parseCsv(readFileSync(file, 'utf8'));
 const col = Object.fromEntries(header.map((h, i) => [h.trim(), i]));
@@ -37,9 +44,11 @@ lines.forEach((r, idx) => {
   const status = get('status').toLowerCase();
   if (status === 'exclure') return rejected.push([n, name, 'marquée « exclure » par la collecte']);
   // Seules les lignes au statut vide sont publiables. « a_verifier » reste dans le CSV (base de travail) en attendant une confirmation.
-  if (status === 'a_verifier') return pending.push([n, name]);
-  if (status) return rejected.push([n, name, `statut inconnu « ${status} »`]);
-  const commune = slugify(get('commune_name'));
+  const unverified = status === 'a_verifier';
+  if (unverified && !PREVIEW) return pending.push([n, name]);
+  if (status && !unverified) return rejected.push([n, name, `statut inconnu « ${status} »`]);
+  const ref = refCommunes.get(looseKey(get('commune_name')));
+  const commune = slugify(ref ? ref.name : get('commune_name'));
   if (!commune) errs.push('commune manquante');
   const postalCode = get('postal_code');
   if (!/^11\d{3}$/.test(postalCode)) errs.push('code postal hors Aude');
@@ -49,10 +58,11 @@ lines.forEach((r, idx) => {
   let phone; if (phoneRaw) { if (/^0\d{9}$/.test(phoneRaw)) phone = phoneRaw; else errs.push(`téléphone invalide « ${get('phone')} »`); }
   const website = get('website');
   if (website && !/^https?:\/\//.test(website)) errs.push('site web : http(s):// requis');
-  const services = get('services').split('|').map((s) => s.trim()).filter(Boolean);
-  if (!services.length) errs.push('aucun service');
+  // Fiche non vérifiée : les services déduits du code NAF ne sont pas affichés (rien n'est affirmé sans source).
+  const services = unverified ? [] : get('services').split('|').map((s) => s.trim()).filter(Boolean);
+  if (!services.length && !unverified) errs.push('aucun service');
   for (const s of services) if (!SERVICES.includes(s)) errs.push(`service inconnu « ${s} »`);
-  const st = get('source_type');
+  const st = unverified ? 'sirene' : get('source_type');
   if (!SOURCE_LABELS[st]) errs.push(`source_type inconnu « ${st} »`);
   if (!/^https?:\/\//.test(get('source_url'))) errs.push('source_url manquante');
   const date = get('last_verified_at');
@@ -80,18 +90,22 @@ lines.forEach((r, idx) => {
   const id = siret ? `g-${siret}` : `g-${slug}`;
   if (ids.has(id)) return rejected.push([n, name, 'doublon id']);
   ids.add(id); slugs.add(slug); if (siret) sirets.add(siret);
-  if (!knownCommunes.has(commune)) newCommunes.set(commune, { name: get('commune_name'), postalCode });
+  if (!knownCommunes.has(commune)) newCommunes.set(commune, { name: ref ? ref.name : get('commune_name'), postalCode });
 
   const g = { id, name, slug, commune, address, postalCode, ...(phone && { phone }), ...(website && { website }), services, ...(openingHours && { openingHours }), ...(description && { description }),
-    source: SOURCE_LABELS[st], lastVerifiedAt: date, listingType: 'free', ...(siret && { siret }) };
+    source: SOURCE_LABELS[st], lastVerifiedAt: date, listingType: 'free', ...(siret && { siret }), ...(unverified && { unverified: true }) };
   const pu = get('photo_url');
   if (pu) g.photoCandidate = { url: pu, ...(get('photo_page_url') && { pageUrl: get('photo_page_url') }), ...(get('photo_license') && { license: get('photo_license') }), ...(get('photo_credit') && { credit: get('photo_credit') }), status: ['libre', 'autorisation_a_demander', 'a_verifier'].includes(get('photo_status')) ? get('photo_status') : 'a_verifier' };
   out.push(g);
 });
 
+// Communes absentes de communes.ts : générées (nom officiel + codes postaux), sans texte éditorial inventé.
+const generated = [...newCommunes].map(([slug, c]) => ({ slug, name: c.name, postalCodes: [...new Set(out.filter((g) => g.commune === slug).map((g) => g.postalCode))].sort() }));
+generated.sort((a, b) => a.name.localeCompare(b.name, 'fr'));
+writeFileSync('src/data/communes.generated.json', JSON.stringify(generated, null, 2) + '\n');
 writeFileSync('src/data/garages.real.json', JSON.stringify(out, null, 2) + '\n');
 console.log(`✔ ${out.length} fiches importées → src/data/garages.real.json`);
 if (pending.length) console.log(`⏳ ${pending.length} lignes « a_verifier » NON publiées (à confirmer sur le site officiel / par le garage, puis vider la colonne status), ex. : ${pending.slice(0, 5).map(([, nm]) => nm).join(', ')}…`);
 if (rejected.length) { console.log(`✘ ${rejected.length} lignes rejetées :`); rejected.slice(0, 15).forEach(([n, nm, why]) => console.log(`  ligne ${n} (${nm || '—'}) : ${why}`)); if (rejected.length > 15) console.log(`  … et ${rejected.length - 15} autres`); }
-if (newCommunes.size) { console.log(`⚠ Communes à ajouter dans src/data/communes.ts (le build échouera sinon) :`); for (const [s, c] of newCommunes) console.log(`  ${s} — ${c.name} (${c.postalCode})`); }
+if (newCommunes.size) console.log(`ℹ ${newCommunes.size} communes générées automatiquement → src/data/communes.generated.json (sans texte éditorial ; à enrichir dans communes.ts).`);
 const wp = out.filter((g) => g.photoCandidate).length; console.log(`ℹ ${wp} photos candidates (non publiées : à vérifier / autoriser, puis voir docs/PHOTOS.md)`);

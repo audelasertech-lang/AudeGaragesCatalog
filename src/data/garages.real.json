@@ -659,17 +659,22 @@
   },
   {
     "id": "g-10946881900015",
-    "name": "AUTOCENTER11",
-    "slug": "autocenter11-limoux",
+    "name": "Auto Center 11",
+    "slug": "auto-center-11-limoux",
     "commune": "limoux",
     "address": "5 Rue Lavoisier",
     "postalCode": "11300",
-    "services": [],
-    "source": "Annuaire officiel des entreprises (SIRENE)",
+    "phone": "0622242050",
+    "website": "https://www.autocenter11.fr/",
+    "services": [
+      "entretien-revision",
+      "pneumatiques"
+    ],
+    "description": "Mécanique générale, vente de pneus et de pièces, dépannage, vente de véhicules d'occasion et carte grise.",
+    "source": "Site officiel du garage",
     "lastVerifiedAt": "2026-12-05",
     "listingType": "free",
-    "siret": "10946881900015",
-    "unverified": true
+    "siret": "10946881900015"
   },
   {
     "id": "g-75088502200012",
@@ -771,17 +776,21 @@
   },
   {
     "id": "g-50366171200029",
-    "name": "BARY CARROSSERIE",
-    "slug": "bary-carrosserie-carcassonne",
+    "name": "Carrosserie Bary",
+    "slug": "carrosserie-bary-carcassonne",
     "commune": "carcassonne",
     "address": "18 Rue Jean Monnet",
     "postalCode": "11000",
-    "services": [],
-    "source": "Annuaire officiel des entreprises (SIRENE)",
+    "phone": "0468261556",
+    "website": "https://carrosserie-carcassonne.com/",
+    "services": [
+      "carrosserie"
+    ],
+    "description": "Peinture, réparation de carrosserie après accident, restauration de véhicules anciens, véhicules de prêt.",
+    "source": "Site officiel du garage",
     "lastVerifiedAt": "2026-12-05",
     "listingType": "free",
-    "siret": "50366171200029",
-    "unverified": true
+    "siret": "50366171200029"
   },
   {
     "id": "g-53353997900013",
@@ -2585,17 +2594,28 @@
   },
   {
     "id": "g-99146143500018",
-    "name": "G.T AUTO SERVICE",
+    "name": "G.T Auto Service",
     "slug": "g-t-auto-service-narbonne",
     "commune": "narbonne",
     "address": "Zi Plaisance Avenue du Champ de Mars",
     "postalCode": "11100",
-    "services": [],
-    "source": "Annuaire officiel des entreprises (SIRENE)",
+    "phone": "0468424196",
+    "website": "https://www.gtautoservice.fr/",
+    "services": [
+      "entretien-revision",
+      "vidange",
+      "freinage",
+      "distribution-embrayage",
+      "diagnostic",
+      "climatisation",
+      "pneumatiques",
+      "carrosserie"
+    ],
+    "description": "Mécanique générale, carrosserie et peinture, pneumatiques, vitrage, climatisation et contrôle technique (pré-contrôle).",
+    "source": "Site officiel du garage",
     "lastVerifiedAt": "2026-12-05",
     "listingType": "free",
-    "siret": "99146143500018",
-    "unverified": true
+    "siret": "99146143500018"
   },
   {
     "id": "g-83439935400010",
@@ -2893,17 +2913,22 @@
   },
   {
     "id": "g-40208058400012",
-    "name": "GARAGE DE L'ETANG",
+    "name": "Garage de l'Étang",
     "slug": "garage-de-letang-leucate",
     "commune": "leucate",
     "address": "Za Zone Artisanale",
     "postalCode": "11370",
-    "services": [],
-    "source": "Annuaire officiel des entreprises (SIRENE)",
+    "phone": "0468400077",
+    "website": "https://garage-leucate.fr/",
+    "services": [
+      "entretien-revision",
+      "carrosserie"
+    ],
+    "description": "Mécanique multimarque, carrosserie, dépannage et carte grise. Horaires : voir le site du garage.",
+    "source": "Site officiel du garage",
     "lastVerifiedAt": "2026-12-05",
     "listingType": "free",
-    "siret": "40208058400012",
-    "unverified": true
+    "siret": "40208058400012"
   },
   {
     "id": "g-42999166400013",
@@ -3285,17 +3310,50 @@
   },
   {
     "id": "g-87893817400017",
-    "name": "GARAGE LA TREBEENNE",
+    "name": "Garage La Trébéenne",
     "slug": "garage-la-trebeenne-trebes",
     "commune": "trebes",
     "address": "50 Route de Narbonne",
     "postalCode": "11800",
-    "services": [],
-    "source": "Annuaire officiel des entreprises (SIRENE)",
+    "phone": "0468478332",
+    "website": "https://www.xn--latrbenne-e4ab.com/",
+    "services": [
+      "entretien-revision",
+      "vidange",
+      "pneumatiques",
+      "distribution-embrayage",
+      "freinage",
+      "diagnostic"
+    ],
+    "openingHours": {
+      "lun": [
+        "09:00–12:00",
+        "14:00–18:00"
+      ],
+      "mar": [
+        "09:00–12:00",
+        "14:00–18:00"
+      ],
+      "mer": [
+        "09:00–12:00",
+        "14:00–18:00"
+      ],
+      "jeu": [
+        "09:00–12:00",
+        "14:00–18:00"
+      ],
+      "ven": [
+        "09:00–12:00",
+        "14:00–18:00"
+      ],
+      "sam": "ferme",
+      "dim": "ferme"
+    },
+    "description": "Entretien et révision, pneumatiques, embrayage, distribution, freinage et diagnostic. Anciennement VSP 11.",
+    "source": "Site officiel du garage",
     "lastVerifiedAt": "2026-12-05",
     "listingType": "free",
-    "siret": "87893817400017",
-    "unverified": true
+    "siret": "87893817400017"
   },
   {
     "id": "g-84942208400012",
@@ -3929,17 +3987,23 @@
   },
   {
     "id": "g-34864081400029",
-    "name": "HENRY-GERAL",
-    "slug": "henry-geral-carcassonne",
+    "name": "Carrosserie Henry Géral",
+    "slug": "carrosserie-henry-geral-carcassonne",
     "commune": "carcassonne",
     "address": "Za Salvaza 6 Rue Jean Antoine Chaptal",
     "postalCode": "11000",
-    "services": [],
-    "source": "Annuaire officiel des entreprises (SIRENE)",
+    "phone": "0468119616",
+    "website": "https://www.carrosseriehenrygeral.com/",
+    "services": [
+      "entretien-revision",
+      "pneumatiques",
+      "carrosserie"
+    ],
+    "description": "Mécanique, pneumatiques, vitrage, carrosserie et peinture, restauration de véhicules anciens et entretien de véhicules électriques.",
+    "source": "Site officiel du garage",
     "lastVerifiedAt": "2026-12-05",
     "listingType": "free",
-    "siret": "34864081400029",
-    "unverified": true
+    "siret": "34864081400029"
   },
   {
     "id": "g-82363817600045",
@@ -4475,17 +4539,46 @@
   },
   {
     "id": "g-52973496400024",
-    "name": "LC AUTO SERVICES",
+    "name": "LC Auto Services",
     "slug": "lc-auto-services-couiza",
     "commune": "couiza",
     "address": "Route des Pyrenees",
     "postalCode": "11190",
-    "services": [],
-    "source": "Annuaire officiel des entreprises (SIRENE)",
+    "phone": "0468209137",
+    "website": "https://lcautoservices.fr/",
+    "services": [
+      "entretien-revision",
+      "diagnostic"
+    ],
+    "openingHours": {
+      "lun": [
+        "08:00–12:00",
+        "14:00–19:00"
+      ],
+      "mar": [
+        "08:00–12:00",
+        "14:00–19:00"
+      ],
+      "mer": [
+        "08:00–12:00",
+        "14:00–19:00"
+      ],
+      "jeu": [
+        "08:00–12:00",
+        "14:00–19:00"
+      ],
+      "ven": [
+        "08:00–12:00",
+        "14:00–18:00"
+      ],
+      "sam": "ferme",
+      "dim": "ferme"
+    },
+    "description": "Réparations mécaniques, entretien courant, révision complète, diagnostic électronique et dépannage.",
+    "source": "Site officiel du garage",
     "lastVerifiedAt": "2026-12-05",
     "listingType": "free",
-    "siret": "52973496400024",
-    "unverified": true
+    "siret": "52973496400024"
   },
   {
     "id": "g-88755327900019",
@@ -4923,17 +5016,22 @@
   },
   {
     "id": "g-92283386800024",
-    "name": "MC MECANIQUE",
+    "name": "MC Mécanique",
     "slug": "mc-mecanique-port-la-nouvelle",
     "commune": "port-la-nouvelle",
     "address": "70 Rue Marius Berliet",
     "postalCode": "11210",
-    "services": [],
-    "source": "Annuaire officiel des entreprises (SIRENE)",
+    "phone": "0468448152",
+    "website": "https://www.mcauto11.fr/",
+    "services": [
+      "entretien-revision",
+      "carrosserie"
+    ],
+    "description": "Entretien et réparation toutes marques, carrosserie et peinture, dépannage, vente et location de véhicules.",
+    "source": "Site officiel du garage",
     "lastVerifiedAt": "2026-12-05",
     "listingType": "free",
-    "siret": "92283386800024",
-    "unverified": true
+    "siret": "92283386800024"
   },
   {
     "id": "g-75383084300011",
@@ -5679,17 +5777,44 @@
   },
   {
     "id": "g-84429573300027",
-    "name": "OXYMOTEURS",
+    "name": "Oxymoteurs",
     "slug": "oxymoteurs-lezignan-corbieres",
     "commune": "lezignan-corbieres",
     "address": "Za Caumont 2 2 Impasse Claudius Regaud",
     "postalCode": "11200",
-    "services": [],
-    "source": "Annuaire officiel des entreprises (SIRENE)",
+    "phone": "0468959994",
+    "website": "https://oxymoteurs.fr/",
+    "services": [
+      "entretien-revision",
+      "diagnostic"
+    ],
+    "openingHours": {
+      "lun": [
+        "09:00–12:00",
+        "14:00–18:00"
+      ],
+      "mar": [
+        "09:00–12:00",
+        "14:00–18:00"
+      ],
+      "mer": [
+        "09:00–12:00",
+        "14:00–18:00"
+      ],
+      "jeu": [
+        "09:00–12:00",
+        "14:00–18:00"
+      ],
+      "ven": [
+        "09:00–12:00",
+        "14:00–18:00"
+      ]
+    },
+    "description": "Réparation et entretien de voitures et de boîtes automatiques, diagnostic, reprogrammation moteur.",
+    "source": "Site officiel du garage",
     "lastVerifiedAt": "2026-12-05",
     "listingType": "free",
-    "siret": "84429573300027",
-    "unverified": true
+    "siret": "84429573300027"
   },
   {
     "id": "g-49010760400038",
@@ -6631,17 +6756,25 @@
   },
   {
     "id": "g-98207225800014",
-    "name": "SERVICE AUTO 11",
+    "name": "Service Auto 11",
     "slug": "service-auto-11-narbonne",
     "commune": "narbonne",
     "address": "16 Avenue Carnot",
     "postalCode": "11100",
-    "services": [],
-    "source": "Annuaire officiel des entreprises (SIRENE)",
+    "phone": "0659111431",
+    "website": "https://www.service-auto-11.fr/",
+    "services": [
+      "entretien-revision",
+      "vidange",
+      "freinage",
+      "pneumatiques",
+      "diagnostic"
+    ],
+    "description": "Entretien courant, réparation mécanique, diagnostic, montage et équilibrage de pneus.",
+    "source": "Site officiel du garage",
     "lastVerifiedAt": "2026-12-05",
     "listingType": "free",
-    "siret": "98207225800014",
-    "unverified": true
+    "siret": "98207225800014"
   },
   {
     "id": "g-42064214200038",
@@ -7244,5 +7377,68 @@
     "listingType": "free",
     "siret": "10520361600013",
     "unverified": true
+  },
+  {
+    "id": "g-gti-vo-carcassonne",
+    "name": "GTI VO",
+    "slug": "gti-vo-carcassonne",
+    "commune": "carcassonne",
+    "address": "21 rue CA Coulomb",
+    "postalCode": "11000",
+    "phone": "0607421170",
+    "website": "https://www.gtivo.com/",
+    "services": [
+      "entretien-revision",
+      "carrosserie"
+    ],
+    "openingHours": {
+      "lun": [
+        "09:00–12:00",
+        "14:00–18:30"
+      ],
+      "mar": [
+        "09:00–12:00",
+        "14:00–18:30"
+      ],
+      "mer": [
+        "09:00–12:00",
+        "14:00–18:30"
+      ],
+      "jeu": [
+        "09:00–12:00",
+        "14:00–18:30"
+      ],
+      "ven": [
+        "09:00–12:00",
+        "14:00–18:30"
+      ],
+      "sam": [
+        "09:15–12:00",
+        "14:00–18:00"
+      ],
+      "dim": "ferme"
+    },
+    "description": "Réparation mécanique, carrosserie et peinture, vente de véhicules neufs et d'occasion, dépôt-vente.",
+    "source": "Site officiel du garage",
+    "lastVerifiedAt": "2026-12-05",
+    "listingType": "free"
+  },
+  {
+    "id": "g-pont-rouge-automobiles-carcassonne",
+    "name": "Pont Rouge Automobiles",
+    "slug": "pont-rouge-automobiles-carcassonne",
+    "commune": "carcassonne",
+    "address": "ZI Pont Rouge, rue Vasco de Gama",
+    "postalCode": "11000",
+    "phone": "0468112121",
+    "website": "https://www.pontrougeauto.fr/",
+    "services": [
+      "entretien-revision",
+      "carrosserie"
+    ],
+    "description": "Garage AD Expert et carrosserie agréée ; vente de véhicules neufs et d'occasion toutes marques.",
+    "source": "Site officiel du garage",
+    "lastVerifiedAt": "2026-12-05",
+    "listingType": "free"
   }
 ]

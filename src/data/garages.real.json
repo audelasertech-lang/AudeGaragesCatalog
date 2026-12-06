@@ -2724,20 +2724,6 @@
     "unverified": true
   },
   {
-    "id": "g-94188225000017",
-    "name": "GARAGE AUTO 11",
-    "slug": "garage-auto-11-aigues-vives",
-    "commune": "aigues-vives",
-    "address": "4 Avenue de l'Etang",
-    "postalCode": "11800",
-    "services": [],
-    "source": "Annuaire officiel des entreprises (SIRENE)",
-    "lastVerifiedAt": "2026-12-05",
-    "listingType": "free",
-    "siret": "94188225000017",
-    "unverified": true
-  },
-  {
     "id": "g-75279919700039",
     "name": "GARAGE AUTO 11",
     "slug": "garage-auto-11-sigean",

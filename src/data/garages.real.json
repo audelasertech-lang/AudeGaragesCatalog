@@ -1060,17 +1060,28 @@
   },
   {
     "id": "g-95361666100013",
-    "name": "CARNOT MINUTE",
-    "slug": "carnot-minute-narbonne",
+    "name": "Garage Carnot Minute",
+    "slug": "garage-carnot-minute-narbonne",
     "commune": "narbonne",
     "address": "82 Avenue Carnot",
     "postalCode": "11100",
-    "services": [],
-    "source": "Annuaire officiel des entreprises (SIRENE)",
-    "lastVerifiedAt": "2026-12-05",
+    "phone": "0468327398",
+    "website": "https://www.carnotminute.fr/",
+    "services": [
+      "entretien-revision",
+      "vidange",
+      "freinage",
+      "pneumatiques",
+      "batterie-electricite",
+      "climatisation",
+      "distribution-embrayage",
+      "diagnostic"
+    ],
+    "description": "Entretien et réparation toutes marques (garage du réseau Bosch Car Service), véhicules AIXAM et station-service.",
+    "source": "Site officiel du garage",
+    "lastVerifiedAt": "2026-12-07",
     "listingType": "free",
-    "siret": "95361666100013",
-    "unverified": true
+    "siret": "95361666100013"
   },
   {
     "id": "g-82953531900018",
@@ -1628,17 +1639,22 @@
   },
   {
     "id": "g-50227169500012",
-    "name": "CARROSSERIE SURROQUE",
-    "slug": "carrosserie-surroque-carcassonne",
+    "name": "Surroque Carrosserie Mécanique",
+    "slug": "surroque-carrosserie-mecanique-carcassonne",
     "commune": "carcassonne",
     "address": "4 Rue Michael Faraday",
     "postalCode": "11000",
-    "services": [],
-    "source": "Annuaire officiel des entreprises (SIRENE)",
-    "lastVerifiedAt": "2026-12-05",
+    "phone": "0468726979",
+    "website": "https://www.carrosserie-surroque.fr/",
+    "services": [
+      "entretien-revision",
+      "carrosserie"
+    ],
+    "description": "Mécanique, carrosserie et peinture, toutes marques et toutes assurances, véhicules de courtoisie, réparation de véhicules électriques. Sur rendez-vous.",
+    "source": "Site officiel du garage",
+    "lastVerifiedAt": "2026-12-07",
     "listingType": "free",
-    "siret": "50227169500012",
-    "unverified": true
+    "siret": "50227169500012"
   },
   {
     "id": "g-81823141700028",
@@ -7675,6 +7691,49 @@
       "dim": "ferme"
     },
     "description": "Garage de l'enseigne Delko : pneus, révision, mécanique, batterie, carrosserie et climatisation.",
+    "source": "Site officiel du garage",
+    "lastVerifiedAt": "2026-12-07",
+    "listingType": "free"
+  },
+  {
+    "id": "g-lenny-auto-carcassonne",
+    "name": "Lenny Auto",
+    "slug": "lenny-auto-carcassonne",
+    "commune": "carcassonne",
+    "address": "31 rue Nicolas Copernic, ZI de l'Estagnol",
+    "postalCode": "11000",
+    "phone": "0448230129",
+    "website": "https://lennyauto.fr/",
+    "services": [
+      "diagnostic",
+      "distribution-embrayage",
+      "entretien-revision",
+      "vidange",
+      "pneumatiques"
+    ],
+    "openingHours": {
+      "lun": [
+        "08:00–12:00",
+        "14:00–18:00"
+      ],
+      "mar": [
+        "08:00–12:00",
+        "14:00–18:00"
+      ],
+      "mer": [
+        "08:00–12:00",
+        "14:00–18:00"
+      ],
+      "jeu": [
+        "08:00–12:00",
+        "14:00–18:00"
+      ],
+      "ven": [
+        "08:00–12:00",
+        "14:00–18:00"
+      ]
+    },
+    "description": "Mécanique et entretien toutes marques, diagnostic électronique, distribution, révision, vidange et pneumatiques ; vente de véhicules d'occasion.",
     "source": "Site officiel du garage",
     "lastVerifiedAt": "2026-12-07",
     "listingType": "free"

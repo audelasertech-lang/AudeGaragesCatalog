@@ -3511,17 +3511,47 @@
   },
   {
     "id": "g-38055014500011",
-    "name": "GARAGE PAYCHENQ-RIVALS",
+    "name": "Garage Paychenq-Rivals",
     "slug": "garage-paychenq-rivals-montreal",
     "commune": "montreal",
     "address": "28 Avenue du Lauraguais",
     "postalCode": "11290",
-    "services": [],
-    "source": "Annuaire officiel des entreprises (SIRENE)",
-    "lastVerifiedAt": "2026-12-05",
+    "phone": "0468762178",
+    "website": "https://www.motrio.fr/garage-reparateur/garage-paychenq-rivals-2697",
+    "services": [
+      "entretien-revision",
+      "vidange",
+      "diagnostic",
+      "carrosserie"
+    ],
+    "openingHours": {
+      "lun": [
+        "08:00–12:00",
+        "14:00–18:00"
+      ],
+      "mar": [
+        "08:00–12:00",
+        "14:00–18:00"
+      ],
+      "mer": [
+        "08:00–12:00",
+        "14:00–18:00"
+      ],
+      "jeu": [
+        "08:00–12:00",
+        "14:00–18:00"
+      ],
+      "ven": [
+        "08:00–12:00"
+      ],
+      "sam": "ferme",
+      "dim": "ferme"
+    },
+    "description": "Mécanique, carrosserie, pare-brise et débosselage, toutes marques et toutes assurances (garage du réseau Motrio).",
+    "source": "Site officiel du garage",
+    "lastVerifiedAt": "2026-12-07",
     "listingType": "free",
-    "siret": "38055014500011",
-    "unverified": true
+    "siret": "38055014500011"
   },
   {
     "id": "g-84394368900011",
@@ -7605,6 +7635,46 @@
       "dim": "ferme"
     },
     "description": "Centre de l'enseigne First Stop : pneumatiques, géométrie, vidange, révision constructeur, freinage, climatisation et batteries.",
+    "source": "Site officiel du garage",
+    "lastVerifiedAt": "2026-12-07",
+    "listingType": "free"
+  },
+  {
+    "id": "g-delko-lezignan-corbieres-lezignan-corbieres",
+    "name": "Delko Lézignan-Corbières",
+    "slug": "delko-lezignan-corbieres-lezignan-corbieres",
+    "commune": "lezignan-corbieres",
+    "address": "Rue des Romains",
+    "postalCode": "11200",
+    "phone": "0468270172",
+    "website": "https://www.delko.com/garages/lezignan-corbieres",
+    "services": [
+      "pneumatiques",
+      "entretien-revision",
+      "batterie-electricite",
+      "carrosserie",
+      "climatisation"
+    ],
+    "openingHours": {
+      "lun": [
+        "08:00–18:00"
+      ],
+      "mar": [
+        "08:00–18:00"
+      ],
+      "mer": [
+        "08:00–18:00"
+      ],
+      "jeu": [
+        "08:00–18:00"
+      ],
+      "ven": [
+        "08:00–17:00"
+      ],
+      "sam": "ferme",
+      "dim": "ferme"
+    },
+    "description": "Garage de l'enseigne Delko : pneus, révision, mécanique, batterie, carrosserie et climatisation.",
     "source": "Site officiel du garage",
     "lastVerifiedAt": "2026-12-07",
     "listingType": "free"

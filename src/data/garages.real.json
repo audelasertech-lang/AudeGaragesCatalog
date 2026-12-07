@@ -4582,17 +4582,21 @@
   },
   {
     "id": "g-88755327900019",
-    "name": "LDSA",
-    "slug": "ldsa-castelnaudary",
+    "name": "LDSA Castelnaudary",
+    "slug": "ldsa-castelnaudary-castelnaudary",
     "commune": "castelnaudary",
     "address": "136 Avenue Monseigneur de Langle",
     "postalCode": "11400",
-    "services": [],
-    "source": "Annuaire officiel des entreprises (SIRENE)",
-    "lastVerifiedAt": "2026-12-05",
+    "phone": "0468941904",
+    "website": "https://www.ldsacastel.fr/",
+    "services": [
+      "entretien-revision"
+    ],
+    "description": "Garage AD Expert : mécanique et vente de véhicules neufs et d'occasion toutes marques. Horaires de l'atelier : voir le site.",
+    "source": "Site officiel du garage",
+    "lastVerifiedAt": "2026-12-07",
     "listingType": "free",
-    "siret": "88755327900019",
-    "unverified": true
+    "siret": "88755327900019"
   },
   {
     "id": "g-30218088000122",
@@ -7439,6 +7443,170 @@
     "description": "Garage AD Expert et carrosserie agréée ; vente de véhicules neufs et d'occasion toutes marques.",
     "source": "Site officiel du garage",
     "lastVerifiedAt": "2026-12-05",
+    "listingType": "free"
+  },
+  {
+    "id": "g-adc-garage-castelnaudary",
+    "name": "ADC Garage",
+    "slug": "adc-garage-castelnaudary",
+    "commune": "castelnaudary",
+    "address": "83 avenue Jean Fourastié",
+    "postalCode": "11400",
+    "phone": "0468940296",
+    "website": "https://www.adcgarage.fr/",
+    "services": [
+      "entretien-revision",
+      "freinage",
+      "pneumatiques"
+    ],
+    "description": "Petite mécanique et entretien de voitures et d'utilitaires, montage et réparation de pneus, dépannage et remorquage 24 h/24.",
+    "source": "Site officiel du garage",
+    "lastVerifiedAt": "2026-12-07",
+    "listingType": "free"
+  },
+  {
+    "id": "g-roady-castelnaudary-castelnaudary",
+    "name": "Roady Castelnaudary",
+    "slug": "roady-castelnaudary-castelnaudary",
+    "commune": "castelnaudary",
+    "address": "Lieu-dit Méric",
+    "postalCode": "11400",
+    "phone": "0481689738",
+    "website": "https://www.roady.fr/castelnaudary.html",
+    "services": [
+      "entretien-revision",
+      "vidange",
+      "pneumatiques",
+      "distribution-embrayage",
+      "climatisation",
+      "freinage"
+    ],
+    "openingHours": {
+      "lun": [
+        "08:30–12:30",
+        "14:00–18:30"
+      ],
+      "mar": [
+        "08:30–12:30",
+        "14:00–18:30"
+      ],
+      "mer": [
+        "08:30–12:30",
+        "14:00–18:30"
+      ],
+      "jeu": [
+        "08:30–12:30",
+        "14:00–18:30"
+      ],
+      "ven": [
+        "08:30–12:30",
+        "14:00–18:30"
+      ],
+      "sam": [
+        "09:00–12:00",
+        "14:00–18:00"
+      ],
+      "dim": "ferme"
+    },
+    "description": "Centre auto de l'enseigne Roady : entretien et vidange, pneumatiques, distribution, climatisation et freinage.",
+    "source": "Site officiel du garage",
+    "lastVerifiedAt": "2026-12-07",
+    "listingType": "free"
+  },
+  {
+    "id": "g-roady-lezignan-corbieres-lezignan-corbieres",
+    "name": "Roady Lézignan-Corbières",
+    "slug": "roady-lezignan-corbieres-lezignan-corbieres",
+    "commune": "lezignan-corbieres",
+    "address": "9001 rue Alfred Nobel, ZI de Vitrac",
+    "postalCode": "11200",
+    "phone": "0481689745",
+    "website": "https://www.roady.fr/lezignan-corbieres.html",
+    "services": [
+      "entretien-revision",
+      "vidange",
+      "pneumatiques",
+      "distribution-embrayage",
+      "climatisation",
+      "freinage"
+    ],
+    "openingHours": {
+      "lun": [
+        "09:00–12:00",
+        "14:00–18:00"
+      ],
+      "mar": [
+        "09:00–12:00",
+        "14:00–18:00"
+      ],
+      "mer": [
+        "09:00–12:00",
+        "14:00–18:00"
+      ],
+      "jeu": [
+        "09:00–12:00",
+        "14:00–18:00"
+      ],
+      "ven": [
+        "09:00–12:00",
+        "14:00–18:00"
+      ],
+      "sam": [
+        "09:00–12:00",
+        "14:00–18:00"
+      ],
+      "dim": "ferme"
+    },
+    "description": "Centre auto de l'enseigne Roady : entretien et vidange, pneumatiques, distribution, climatisation et freinage.",
+    "source": "Site officiel du garage",
+    "lastVerifiedAt": "2026-12-07",
+    "listingType": "free"
+  },
+  {
+    "id": "g-first-stop-ctn-auto-coursan",
+    "name": "First Stop CTN Auto",
+    "slug": "first-stop-ctn-auto-coursan",
+    "commune": "coursan",
+    "address": "54 rue Gustave Eiffel",
+    "postalCode": "11110",
+    "phone": "0468465925",
+    "website": "https://ctn-auto-coursan.firststop.fr/",
+    "services": [
+      "entretien-revision",
+      "vidange",
+      "pneumatiques",
+      "freinage",
+      "climatisation",
+      "diagnostic",
+      "batterie-electricite"
+    ],
+    "openingHours": {
+      "lun": [
+        "08:30–12:00",
+        "14:00–17:30"
+      ],
+      "mar": [
+        "08:30–12:00",
+        "14:00–17:30"
+      ],
+      "mer": [
+        "08:30–12:00",
+        "14:00–17:30"
+      ],
+      "jeu": [
+        "08:30–12:00",
+        "14:00–17:30"
+      ],
+      "ven": [
+        "08:30–12:00",
+        "14:00–17:30"
+      ],
+      "sam": "ferme",
+      "dim": "ferme"
+    },
+    "description": "Centre de l'enseigne First Stop : pneumatiques, géométrie, vidange, révision constructeur, freinage, climatisation et batteries.",
+    "source": "Site officiel du garage",
+    "lastVerifiedAt": "2026-12-07",
     "listingType": "free"
   }
 ]

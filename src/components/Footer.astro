@@ -2,8 +2,6 @@
 import { SITE } from '../config/site';
 import { createT } from '../i18n';
 import { localizedPath, type Locale } from '../i18n/config';
-import { activeCommunes, activeServices } from '../lib/garages';
-import { communeLabel, serviceLabel } from '../lib/content';
 
 interface Props { locale: Locale }
 const { locale } = Astro.props;
@@ -13,23 +11,11 @@ const link = 'inline-flex min-h-9 items-center py-1 hover:underline';
 ---
 
 <footer class="mt-16 bg-footer text-ivory">
-  <div class="container-page grid gap-10 py-12 md:grid-cols-4">
+  <div class="container-page grid gap-10 py-12 md:grid-cols-2">
     <div>
       <p class="font-display text-xl font-bold">Garage Aude</p>
       <p class="mt-2 text-sm text-ivory/75">{t('footer.about', { code: SITE.department.code, region: t('common.region') })}</p>
     </div>
-    <nav aria-label={t('navigation.communes')}>
-      <h2 class="font-sans text-sm font-semibold uppercase tracking-wider text-ivory/65">{t('navigation.communes')}</h2>
-      <ul class="mt-3 text-sm">
-        {activeCommunes.map((c) => <li><a class={link} href={p(`/communes/${c.slug}/`)}>{communeLabel(t, c.slug)}</a></li>)}
-      </ul>
-    </nav>
-    <nav aria-label={t('navigation.services')}>
-      <h2 class="font-sans text-sm font-semibold uppercase tracking-wider text-ivory/65">{t('navigation.services')}</h2>
-      <ul class="mt-3 text-sm">
-        {activeServices.map((s) => <li><a class={link} href={p(`/services/${s.slug}/`)}>{serviceLabel(t, s.slug)}</a></li>)}
-      </ul>
-    </nav>
     <nav aria-label={t('footer.info')}>
       <h2 class="font-sans text-sm font-semibold uppercase tracking-wider text-ivory/65">{t('footer.info')}</h2>
       <ul class="mt-3 text-sm">

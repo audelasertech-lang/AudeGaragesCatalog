@@ -140,7 +140,7 @@ photoCredit: 'Foto: {credit}',
   footer: {
     about: "Elenco indipendente delle officine e dei servizi auto del dipartimento dell'Aude ({code}), in {region}.",
     info: 'Informazioni', addFix: "Aggiungere o correggere un'officina", ads: 'Pubblicità e partner', contact: 'Contatti', legal: 'Note legali', privacy: 'Informativa sulla privacy',
-    copyright: '© {year} Garage Aude. Gli spazi «Sponsorizzato» e «In evidenza» sono sempre segnalati; non costituiscono una raccomandazione.',
+    copyright: '© {year} OMD STUDIO — Garage Aude. Gli spazi «Sponsorizzato» e «In evidenza» sono sempre segnalati; non costituiscono una raccomandazione.',
   },
   notFound: { title: 'Pagina non trovata', text: 'Questa pagina non esiste o è stata spostata.' },
   pro: {

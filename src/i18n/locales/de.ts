@@ -140,7 +140,7 @@ photoCredit: 'Foto: {credit}',
   footer: {
     about: 'Unabhängiges Verzeichnis der Werkstätten und Autoservices im Département Aude ({code}), Region {region}.',
     info: 'Informationen', addFix: 'Werkstatt hinzufügen oder korrigieren', ads: 'Werbung und Partner', contact: 'Kontakt', legal: 'Impressum', privacy: 'Datenschutzerklärung',
-    copyright: '© {year} Garage Aude. Platzierungen „Gesponsert“ und „Hervorgehoben“ sind stets gekennzeichnet; sie sind keine Empfehlung.',
+    copyright: '© {year} OMD STUDIO — Garage Aude. Platzierungen „Gesponsert“ und „Hervorgehoben“ sind stets gekennzeichnet; sie sind keine Empfehlung.',
   },
   notFound: { title: 'Seite nicht gefunden', text: 'Diese Seite existiert nicht oder wurde verschoben.' },
   pro: {

@@ -15,9 +15,11 @@ interface Props {
   description?: string;
   /** Force noindex (pages juridiques incomplètes, etc.). */
   noindex?: boolean;
+  /** Page d'accueil : en-tête transparent superposé à la photo (bureau). */
+  overlayHeader?: boolean;
 }
 
-const { locale, path, title, description, noindex = false } = Astro.props;
+const { locale, path, title, description, noindex = false, overlayHeader = false } = Astro.props;
 const t = createT(locale);
 const meta = LOCALE_META[locale];
 const fullTitle = title ? `${title} | ${SITE.name}` : `${SITE.name} — ${t('common.tagline')}`;
@@ -95,7 +97,7 @@ const robots = noindex || hasDemoData || hasUnverified ? 'noindex, nofollow' : '
         </div>
       )
     }
-    <Header locale={locale} path={path} />
+    <Header locale={locale} path={path} overlay={overlayHeader} />
     <main id="contenu" class="flex-1">
       <slot />
     </main>

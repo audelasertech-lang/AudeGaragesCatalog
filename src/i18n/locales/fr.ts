@@ -247,7 +247,7 @@ photoCredit: 'Photo : {credit}',
     contact: 'Contact',
     legal: 'Mentions légales',
     privacy: 'Politique de confidentialité',
-    copyright: '© {year} Garage Aude. Les emplacements « Sponsorisé » et « Mise en avant » sont toujours signalés ; ils ne constituent pas une recommandation.',
+    copyright: '© {year} OMD STUDIO — Garage Aude. Les emplacements « Sponsorisé » et « Mise en avant » sont toujours signalés ; ils ne constituent pas une recommandation.',
   },
   notFound: {
     title: 'Page introuvable',

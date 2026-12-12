@@ -224,7 +224,7 @@ photoCredit: 'Photo: {credit}',
     contact: 'Contact',
     legal: 'Legal notice',
     privacy: 'Privacy policy',
-    copyright: '© {year} Garage Aude. “Sponsored” and “Featured” placements are always labelled; they are not a recommendation.',
+    copyright: '© {year} OMD STUDIO — Garage Aude. “Sponsored” and “Featured” placements are always labelled; they are not a recommendation.',
   },
   notFound: { title: 'Page not found', text: 'This page does not exist or has been moved.' },
   // Contenu éditorial (surcharge des données fr) : services et communes.

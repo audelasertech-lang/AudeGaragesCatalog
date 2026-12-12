@@ -5,15 +5,14 @@ import { localizedPath, type Locale } from '../i18n/config';
 import LangSwitcher from './LangSwitcher.astro';
 import ThemeToggle from './ThemeToggle.astro';
 
-interface Props { locale: Locale; path: string }
-const { locale, path } = Astro.props;
+interface Props { locale: Locale; path: string; overlay?: boolean }
+const { locale, path, overlay = false } = Astro.props;
 const t = createT(locale);
 ---
 
-<header class="sticky top-0 z-40 border-b border-ink/10 bg-paper/95 backdrop-blur" data-header>
+<header class="site-header sticky top-0 z-40 border-b border-ink/10 bg-paper/95 backdrop-blur" data-header data-overlay={overlay ? '' : undefined}>
   <div class="container-page flex flex-wrap items-center gap-x-3 py-2">
     <a href={localizedPath(locale, '/')} class="order-1 flex items-center gap-2 font-display text-lg font-bold sm:text-xl" aria-label={t('navigation.logoLabel')}>
-      <img src="/blason-aude.webp" width="33" height="36" alt="" class="h-9 w-auto" decoding="async" />
       <span class="max-[339px]:sr-only">Garage <span class="text-brand">Aude</span></span>
     </a>
 

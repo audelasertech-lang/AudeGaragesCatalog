@@ -125,3 +125,15 @@ summary::-webkit-details-marker { display: none; }
 .rail > li { flex: 0 0 min(82%, 19rem); scroll-snap-align: start; }
 @media (min-width: 1024px) { .rail > li { flex-basis: calc((100% - 2rem) / 3); } }
 @media (min-width: 1024px) { [dir='rtl'] .hero-img { transform: scaleX(-1); } }
+
+/* Accueil (bureau) : en-tête transparent superposé à la photo ; fond plein dès que la page défile. */
+@media (min-width: 1024px) {
+  .site-header[data-overlay]:not(.is-solid) {
+    background: transparent;
+    border-color: transparent;
+    backdrop-filter: none;
+  }
+}
+
+.hero-top { background: linear-gradient(to bottom, rgb(247 245 240 / 0.8), rgb(247 245 240 / 0)); }
+.dark .hero-top { background: linear-gradient(to bottom, rgb(15 28 38 / 0.8), rgb(15 28 38 / 0)); }

@@ -140,7 +140,7 @@ photoCredit: 'Foto: {credit}',
   footer: {
     about: "Directori independent de tallers i serveis de l'automòbil del departament de l'Aude ({code}), a {region}.",
     info: 'Informació', addFix: 'Afegir o corregir un taller', ads: 'Publicitat i col·laboradors', contact: 'Contacte', legal: 'Avís legal', privacy: 'Política de privadesa',
-    copyright: '© {year} Garage Aude. Els espais «Patrocinat» i «Destacat» sempre estan assenyalats; no constitueixen cap recomanació.',
+    copyright: '© {year} OMD STUDIO — Garage Aude. Els espais «Patrocinat» i «Destacat» sempre estan assenyalats; no constitueixen cap recomanació.',
   },
   notFound: { title: 'Pàgina no trobada', text: "Aquesta pàgina no existeix o s'ha mogut." },
   pro: {

@@ -140,7 +140,7 @@ photoCredit: 'Foto: {credit}',
   footer: {
     about: 'Directorio independiente de talleres y servicios del automóvil del departamento del Aude ({code}), en {region}.',
     info: 'Información', addFix: 'Añadir o corregir un taller', ads: 'Publicidad y colaboradores', contact: 'Contacto', legal: 'Aviso legal', privacy: 'Política de privacidad',
-    copyright: '© {year} Garage Aude. Los espacios «Patrocinado» y «Destacado» siempre están señalados; no constituyen una recomendación.',
+    copyright: '© {year} OMD STUDIO — Garage Aude. Los espacios «Patrocinado» y «Destacado» siempre están señalados; no constituyen una recomendación.',
   },
   notFound: { title: 'Página no encontrada', text: 'Esta página no existe o se ha movido.' },
   pro: {

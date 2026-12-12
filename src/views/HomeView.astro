@@ -17,8 +17,8 @@ const p = (x: string) => localizedPath(locale, x);
 const highlighted = garages.slice(0, 3);
 ---
 
-<BaseLayout locale={locale} path={path} description={t('homepage.subtitle')}>
-  <section class="relative isolate overflow-hidden" aria-labelledby="hero-h">
+<BaseLayout locale={locale} path={path} description={t('homepage.subtitle')} overlayHeader>
+  <section class="relative isolate overflow-hidden lg:-mt-[3.75rem]" aria-labelledby="hero-h">
     <div class="container-page relative z-10 pb-4 pt-10 sm:pt-14 lg:flex lg:min-h-[36rem] lg:items-center lg:py-24">
       <div class="w-full max-w-xl lg:max-w-[40rem]">
         <p class="text-sm font-bold uppercase tracking-widest text-brand">{t('homepage.kicker')}</p>
@@ -29,6 +29,7 @@ const highlighted = garages.slice(0, 3);
     </div>
 
     <!-- Même photo dans les deux thèmes. Mobile : sous le formulaire, fondue vers le fond de page. Bureau : plein cadre, voile lisible. -->
+    <div class="hero-top absolute inset-x-0 top-0 -z-10 hidden h-32 lg:block" aria-hidden="true"></div>
     <div class="hero-shade absolute inset-0 -z-10 hidden lg:block" aria-hidden="true"></div>
     <picture class="relative block lg:absolute lg:inset-0 lg:-z-20">
       <source media="(min-width: 1024px)" type="image/webp" srcset="/img/hero-1280.webp 1280w, /img/hero-1920.webp 1920w" sizes="100vw" />

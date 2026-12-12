@@ -34,6 +34,13 @@ const setMenu = (open: boolean) => {
 };
 navToggle?.addEventListener('click', () => setMenu(!header?.hasAttribute('data-menu-open')));
 
+// Accueil (bureau) : l'en-tête transparent prend un fond plein dès que la page défile.
+if (header?.hasAttribute('data-overlay')) {
+  const solid = () => header.classList.toggle('is-solid', window.scrollY > 8);
+  solid();
+  window.addEventListener('scroll', solid, { passive: true });
+}
+
 // ---- Langue : mémorisation du choix, conservation des filtres (?q=…) et de l'ancre ----
 const langBox = document.querySelector<HTMLDetailsElement>('[data-lang-switcher]');
 const langLinks = Array.from(document.querySelectorAll<HTMLAnchorElement>('[data-lang]'));

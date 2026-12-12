@@ -28,7 +28,7 @@ const todo = (s: string) => `[À compléter : ${s}]`;
         <ul class="list-disc ps-5">
           <li>Le site lui-même ne dépose ni cookie, ni traceur publicitaire, ni outil de mesure d'audience. Si cela change, cette page et un mécanisme de consentement seront mis à jour.</li>
           <li>Vos préférences sont mémorisées uniquement dans votre navigateur (stockage local) : thème clair/sombre, langue choisie et liste des six derniers garages consultés (identifiants seulement). Ces données restent sur votre appareil, ne sont jamais transmises et peuvent être effacées depuis le bloc « Récemment consultés » ou les réglages de votre navigateur.</li>
-          <li>Les formulaires (« Ajouter un garage », « Contact ») recueillent les informations que vous saisissez : coordonnées professionnelles du garage, nom et courriel de la personne qui écrit, message.</li>
+          <li>Les formulaires (« Ajouter un garage », « Contact ») recueillent les informations que vous saisissez : coordonnées professionnelles du garage, nom et courriel de la personne qui écrit, message, et une photo si vous en joignez une. Une photo n'est publiée qu'après vérification et avec votre accord (case à cocher prévue à cet effet).</li>
           <li>L'hébergeur peut conserver des journaux techniques de connexion : {todo("à préciser selon l'hébergeur choisi")}.</li>
         </ul>
         <h2>Finalités et base légale</h2>
@@ -36,7 +36,7 @@ const todo = (s: string) => `[À compléter : ${s}]`;
         <h2>Durée de conservation</h2>
         <p>{todo('durées de conservation')}</p>
         <h2>Destinataires et sous-traitants</h2>
-        <p>Hébergeur : Cloudflare, Inc. {todo('service de formulaire éventuel, avec sa localisation')}</p>
+        <p>Hébergeur : Cloudflare, Inc. Service de formulaire : FormSubmit (formsubmit.co), qui transmet par courriel à l'éditeur le contenu des formulaires, photo jointe comprise ; la photo n'est pas conservée par ce service. {todo("localisation et conditions du service à confirmer avant l'ouverture au public")}</p>
         <h2>Vos droits</h2>
         <p>Vous pouvez demander l'accès, la rectification, l'effacement de vos données, ou vous opposer à leur traitement, en écrivant à {SITE.contactEmail}. Vous pouvez aussi introduire une réclamation auprès de la <a href="https://www.cnil.fr/" rel="noopener">CNIL</a>.</p>
       </div>

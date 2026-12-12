@@ -14,3 +14,7 @@ La fiche et la carte affichent une photo **seulement si un fichier existe** ; si
 - Jamais : Google Maps / Street View, Facebook, Instagram, Pages Jaunes, annuaires concurrents, banques d'images sans licence.
 - Pas de personnes identifiables ni de plaques lisibles ; ne pas laisser croire à un partenariat avec une marque.
 - Les photos « candidates » du fichier de collecte (`photoCandidate`) ne sont **jamais affichées** : elles servent à demander l'autorisation ou à télécharger une image libre.
+
+## Photos reçues par le formulaire « Ajouter un garage »
+Le formulaire envoie la photo en pièce jointe par courriel (service FormSubmit, 4 Mo max, la case « droits » est obligatoire).
+Pour la publier : enregistrer l'image sous `public/garages/<slug>.webp` (ou .jpg), renseigner le crédit (`photoCredit`) et conserver le courriel comme preuve de l'accord.

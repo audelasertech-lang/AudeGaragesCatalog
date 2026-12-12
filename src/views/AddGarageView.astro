@@ -13,7 +13,7 @@ interface Props { locale: Locale; path: string }
 const { locale, path } = Astro.props;
 const t = createT(locale);
 const opt = t('forms.optional');
-const msgs = Object.fromEntries(['errRequired', 'errFormat', 'fixErrors', 'sentOk', 'mailto', 'notConnected', 'failed'].map((k) => [k, t(`forms.${k}`)]));
+const msgs = Object.fromEntries(['errRequired', 'errFormat', 'fixErrors', 'sentOk', 'mailto', 'notConnected', 'failed', 'errPhotoType', 'errPhotoSize', 'errPhotoRights'].map((k) => [k, t(`forms.${k}`)]));
 ---
 
 <BaseLayout locale={locale} path={path} title={t('forms.addTitle')} description={t('forms.addMeta')}>
@@ -56,6 +56,14 @@ const msgs = Object.fromEntries(['errRequired', 'errFormat', 'fixErrors', 'sentO
       </fieldset>
 
       <FormField optional={opt} id="f-msg" name="precisions" label={t('forms.notes')} rows={4} hint={t('forms.notesHint')} />
+
+      <fieldset class="space-y-3">
+        <legend class="label">{t('forms.photo')} <span class="font-normal text-ink-soft">({opt})</span></legend>
+        <input class="field" id="f-photo" name="photo" type="file" accept="image/jpeg,image/png,image/webp" aria-describedby="f-photo-hint f-photo-err" />
+        <p id="f-photo-hint" class="text-sm text-ink-soft">{t('forms.photoHint')}</p>
+        <label class="flex items-start gap-3"><input type="checkbox" id="f-photo-rights" name="photo_droits" value="oui" class="mt-1 size-5 shrink-0 accent-terracotta" /> <span class="text-sm">{t('forms.photoRights')}</span></label>
+        <p id="f-photo-err" class="text-sm font-semibold text-brand" hidden></p>
+      </fieldset>
 
       <fieldset class="space-y-5 rounded-xl bg-sand/50 p-5">
         <legend class="px-1 font-semibold">{t('forms.replyTitle')}</legend>

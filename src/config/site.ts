@@ -14,8 +14,11 @@ export const SITE = {
   contactEmail: (import.meta.env.PUBLIC_CONTACT_EMAIL as string | undefined) || 'audelasertech@gmail.com',
   /** Éditeur du site (fourni par le propriétaire le 2026-11-28). Aucune société immatriculée à ce jour. */
   publisher: { name: 'Maxime Obodovskiy', status: "Personne physique — aucune société immatriculée à ce jour" },
-  /** Endpoint de formulaire optionnel (service tiers). */
-  formEndpoint: (import.meta.env.PUBLIC_FORM_ENDPOINT as string | undefined) ?? '',
+  /**
+   * Service de formulaire tiers gratuit (FormSubmit) : transmet les envois par courriel, photo jointe comprise (10 Mo max au total).
+   * Au premier envoi, FormSubmit écrit au propriétaire pour activer le formulaire. Surchargeable via PUBLIC_FORM_ENDPOINT (chaîne vide = mailto).
+   */
+  formEndpoint: (import.meta.env.PUBLIC_FORM_ENDPOINT as string | undefined) ?? 'https://formsubmit.co/audelasertech@gmail.com',
   department: { name: 'Aude', code: '11', region: 'Occitanie' },
 } as const;
 

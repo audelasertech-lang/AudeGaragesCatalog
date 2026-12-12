@@ -1,8 +1,11 @@
 /**
  * Gestion des formulaires statiques (sans backend dans le MVP).
- * Ordre de priorité : endpoint tiers (PUBLIC_FORM_ENDPOINT) → mailto (PUBLIC_CONTACT_EMAIL) → message « non connecté ».
- * Rien n'est envoyé tant qu'aucune de ces options n'est configurée.
+ * Ordre de priorité : endpoint tiers (FormSubmit, envoi natif multipart pour joindre une photo) → mailto → message « non connecté ».
+ * Après un envoi réussi, FormSubmit redirige vers la même page avec ?envoye=1 (message de confirmation).
  */
+const MAX_PHOTO = 4 * 1024 * 1024; // 4 Mo (FormSubmit : 10 Mo au total par envoi)
+const PHOTO_TYPES = ['image/jpeg', 'image/png', 'image/webp'];
+
 export function initForm(form: HTMLFormElement) {
   const status = form.querySelector<HTMLElement>('[data-status]')!;
   const endpoint = form.dataset.endpoint ?? '';
@@ -18,6 +21,8 @@ export function initForm(form: HTMLFormElement) {
     status.textContent = html; // texte brut : aucune injection possible
     status.focus();
   };
+
+  if (new URLSearchParams(location.search).get('envoye') === '1') show('ok', m.sentOk);
 
   form.addEventListener('submit', async (e) => {
     e.preventDefault();
@@ -42,17 +47,38 @@ export function initForm(form: HTMLFormElement) {
       return;
     }
 
+    // Photo facultative : type, poids et confirmation des droits.
+    const photo = form.querySelector<HTMLInputElement>('input[type="file"][name="photo"]');
+    if (photo?.files?.length) {
+      const f = photo.files[0];
+      const rights = form.querySelector<HTMLInputElement>('#f-photo-rights');
+      const err = form.querySelector<HTMLElement>('#f-photo-err');
+      const msg = !PHOTO_TYPES.includes(f.type) ? m.errPhotoType : f.size > MAX_PHOTO ? m.errPhotoSize : !rights?.checked ? m.errPhotoRights : '';
+      if (err) { err.hidden = !msg; err.textContent = msg; }
+      if (msg) { show('error', msg); photo.focus(); return; }
+    }
+
+    if (endpoint) {
+      // Envoi natif (multipart) : seul moyen d'envoyer la photo en pièce jointe sans backend.
+      const add = (name: string, value: string) => { const i = document.createElement('input'); i.type = 'hidden'; i.name = name; i.value = value; form.append(i); };
+      add('_subject', subject);
+      add('_next', `${location.origin}${location.pathname}?envoye=1`);
+      add('_template', 'table');
+      const reply = (form.elements.namedItem('contact_email') as HTMLInputElement | null)?.value;
+      if (reply) add('_replyto', reply);
+      (form.elements.namedItem('website_hp') as HTMLInputElement | null)?.setAttribute('disabled', '');
+      form.action = endpoint; form.method = 'post'; form.enctype = 'multipart/form-data';
+      HTMLFormElement.prototype.submit.call(form);
+      return;
+    }
+
     const data = new FormData(form);
     data.delete('website_hp');
+    data.delete('photo');
     const lines = [...data.entries()].map(([k, v]) => `${k}: ${v}`);
 
     try {
-      if (endpoint) {
-        const res = await fetch(endpoint, { method: 'POST', body: data, headers: { Accept: 'application/json' } });
-        if (!res.ok) throw new Error(String(res.status));
-        form.reset();
-        show("ok", m.sentOk);
-      } else if (email) {
+      if (email) {
         location.href = `mailto:${email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(lines.join('\n'))}`;
         show('ok', m.mailto);
       } else {

@@ -16,5 +16,5 @@ La fiche et la carte affichent une photo **seulement si un fichier existe** ; si
 - Les photos « candidates » du fichier de collecte (`photoCandidate`) ne sont **jamais affichées** : elles servent à demander l'autorisation ou à télécharger une image libre.
 
 ## Photos reçues par le formulaire « Ajouter un garage »
-Le formulaire envoie la photo en pièce jointe par courriel (service FormSubmit, 4 Mo max, la case « droits » est obligatoire).
+Le garage envoie sa photo par courriel à l'adresse affichée sous le formulaire ; demander dans la réponse la confirmation qu'il détient les droits.
 Pour la publier : enregistrer l'image sous `public/garages/<slug>.webp` (ou .jpg), renseigner le crédit (`photoCredit`) et conserver le courriel comme preuve de l'accord.

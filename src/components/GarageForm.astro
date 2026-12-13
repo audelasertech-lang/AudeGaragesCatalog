@@ -13,7 +13,7 @@ const t = createT(locale);
 const opt = t('forms.optional');
 ---
 
-<form id="add-form" novalidate class="mt-6 max-w-xl space-y-4" data-endpoint={SITE.formEndpoint} data-email={SITE.contactEmail} data-subject={t('forms.subjectAdd')} data-msgs={JSON.stringify(formMessages(t))}>
+<form id="add-form" novalidate class="mt-6 max-w-xl space-y-4" data-email={SITE.contactEmail} data-subject={t('forms.subjectAdd')} data-msgs={JSON.stringify(formMessages(t))}>
   <!-- Préremplis depuis une fiche (« C'est mon garage »). -->
   <input type="hidden" name="demande" value="ajout" />
   <input type="hidden" name="adresse" />
@@ -42,10 +42,7 @@ const opt = t('forms.optional');
   <div class="hidden" aria-hidden="true"><label>{t('forms.honeypot')} <input type="text" name="website_hp" tabindex="-1" autocomplete="off" /></label></div>
 
   <div id="add-status" data-status hidden tabindex="-1" role="status"></div>
-  <div class="grid gap-3 sm:grid-cols-2">
-    <button type="submit" class="btn-primary min-h-14 text-base">{t('quick.send')}</button>
-    <button type="button" class="btn-secondary min-h-14 text-base" data-mail>{t('quick.byEmail')}</button>
-  </div>
+  <button type="submit" class="btn-primary min-h-14 w-full text-base">{t('quick.byEmail')}</button>
   <p class="text-sm text-ink-soft">{t('quick.photo')} <a class="text-brand underline" dir="ltr" href={`mailto:${SITE.contactEmail}`}>{SITE.contactEmail}</a></p>
   <p class="text-xs text-ink-soft">{t('forms.noMarketing')}</p>
 </form>

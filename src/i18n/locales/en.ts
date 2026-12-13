@@ -6,12 +6,8 @@ const en: Dict = {
     mapHint: "Garages on the map",
     contact: "Your phone or email",
     message: "Message (what to add or correct)",
-    send: "Send",
     byEmail: "Send by email",
     photo: "A photo? Send it to",
-    sending: "Sending…",
-    sent: "Thank you, your request has been sent.",
-    failed: "Sending failed. Tap “Send by email”.",
     mailto: "Your mail app is opening: just send the message.",
   },
   tools: {

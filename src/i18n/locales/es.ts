@@ -7,12 +7,8 @@ const es: Dict = {
     mapHint: "Los talleres en el mapa",
     contact: "Su teléfono o correo",
     message: "Mensaje (qué añadir o corregir)",
-    send: "Enviar",
     byEmail: "Enviar por correo",
     photo: "¿Una foto? Envíela a",
-    sending: "Enviando…",
-    sent: "Gracias, su solicitud se ha enviado.",
-    failed: "No se pudo enviar. Pulse «Enviar por correo».",
     mailto: "Se abre su correo: solo falta enviar el mensaje.",
   },
   tools: {

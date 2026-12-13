@@ -2,7 +2,7 @@ import type { Dict } from '../index';
 
 const en: Dict = {
   common: {
-    region: 'Occitania',
+    region: "Occitania, France",
     tagline: 'The directory of garages and car services in the Aude (11)',
     description: 'Find a garage or car service in the Aude: filter by town, service or name, and contact the workshop directly.',
     skip: 'Skip to content',
@@ -51,8 +51,20 @@ const en: Dict = {
     namePh: 'E.g. workshop name',
     submit: 'Search',
   },
+  panels: {
+    aria: "Favourites and most complete listings",
+    favorites: "Favourites",
+    complete: "Most complete",
+    favEmpty: "Tap the heart on a listing to keep it here. Stored only in your browser.",
+    completeEmpty: "No complete verified listing yet.",
+    completeNote: "Verified listings with the most complete information (phone, website, services, photo). This is not a rating or a review.",
+    addFav: "Add {name} to favourites",
+    removeFav: "Remove {name} from favourites",
+    save: "Save",
+    saved: "Saved",
+  },
   homepage: {
-    kicker: 'Aude · Occitanie',
+    kicker: "Aude (11) · Occitanie · France",
     title: 'Find your garage in the Aude.',
     subtitle: 'A local directory of garages and car services to find the right professional near you.',
     communesTitle: 'Browse by town',

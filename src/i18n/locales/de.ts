@@ -3,7 +3,7 @@ import type { Dict } from '../index';
 /** Deutsch — vollständige Oberfläche. Lange redaktionelle Inhalte: standardmäßig Französisch. Prüfung durch Muttersprachler empfohlen. */
 const de: Dict = {
   common: {
-    region: 'Okzitanien',
+    region: "Okzitanien, Frankreich",
     tagline: 'Das Verzeichnis der Werkstätten und Autoservices im Département Aude (11)',
     description: 'Finden Sie eine Werkstatt oder einen Autoservice im Aude: Filtern Sie nach Gemeinde, Leistung oder Name und kontaktieren Sie die Werkstatt direkt.',
     skip: 'Zum Inhalt springen',
@@ -30,7 +30,7 @@ const de: Dict = {
   navigation: { main: 'Hauptnavigation', garages: 'Werkstätten', communes: 'Gemeinden', services: 'Leistungen', professionals: 'Für Profis', addGarage: 'Werkstatt hinzufügen', menu: 'Menü', language: 'Sprache', darkMode: 'Dunkelmodus', logoLabel: 'Garage Aude — Startseite' },
   search: { label: 'Werkstatt suchen', where: 'Gemeinde oder Postleitzahl', wherePh: 'z. B. Carcassonne oder 11000', service: 'Leistung', allServices: 'Alle Leistungen', name: 'Name der Werkstatt', namePh: 'z. B. Name der Werkstatt', submit: 'Suchen' },
   homepage: {
-    kicker: 'Aude · Okzitanien',
+    kicker: "Aude (11) · Okzitanien · Frankreich",
     title: 'Finden Sie Ihre Werkstatt im Aude.',
     subtitle: 'Ein lokales Verzeichnis von Werkstätten und Autoservices, um den passenden Profi in Ihrer Nähe zu finden.',
     communesTitle: 'Nach Gemeinde stöbern',

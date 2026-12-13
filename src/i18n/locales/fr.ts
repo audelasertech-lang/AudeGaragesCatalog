@@ -4,7 +4,7 @@ import type { Dict } from '../index';
 const fr: Dict = {
   common: {
     siteName: 'Garage Aude',
-    region: 'Occitanie',
+    region: "Occitanie, France",
     tagline: "L'annuaire des garages et services auto de l'Aude (11)",
     description:
       "Trouvez un garage ou un service automobile dans l'Aude : filtrez par commune, par service ou par nom, et contactez directement l'atelier.",
@@ -54,8 +54,20 @@ const fr: Dict = {
     namePh: "Ex. nom de l'atelier",
     submit: 'Rechercher',
   },
+  panels: {
+    aria: "Favoris et fiches les plus complètes",
+    favorites: "Favoris",
+    complete: "Fiches complètes",
+    favEmpty: "Touchez le cœur d’une fiche pour la retrouver ici. Enregistré uniquement dans votre navigateur.",
+    completeEmpty: "Aucune fiche vérifiée complète pour le moment.",
+    completeNote: "Fiches vérifiées dont les informations sont les plus complètes (téléphone, site, services, photo). Ce n’est pas une note ni un avis.",
+    addFav: "Ajouter {name} aux favoris",
+    removeFav: "Retirer {name} des favoris",
+    save: "Enregistrer",
+    saved: "Enregistré",
+  },
   homepage: {
-    kicker: 'Aude · Occitanie',
+    kicker: "Aude (11) · Occitanie · France",
     title: "Trouvez votre garage dans l'Aude.",
     subtitle: 'Un annuaire local des garages et services auto pour trouver le bon professionnel près de chez vous.',
     communesTitle: 'Parcourir par commune',

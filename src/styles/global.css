@@ -137,3 +137,9 @@ summary::-webkit-details-marker { display: none; }
 
 .hero-top { background: linear-gradient(to bottom, rgb(247 245 240 / 0.8), rgb(247 245 240 / 0)); }
 .dark .hero-top { background: linear-gradient(to bottom, rgb(15 28 38 / 0.8), rgb(15 28 38 / 0)); }
+
+.hero-bottom { background: linear-gradient(to bottom, rgb(247 245 240 / 0), rgb(247 245 240 / 1)); }
+.dark .hero-bottom { background: linear-gradient(to bottom, rgb(15 28 38 / 0), rgb(15 28 38 / 1)); }
+.fav-btn svg { fill: none; transition: fill .15s, transform .15s; }
+.fav-btn[aria-pressed='true'] { color: var(--color-terracotta, #e76f36); }
+.fav-btn[aria-pressed='true'] svg { fill: currentColor; }

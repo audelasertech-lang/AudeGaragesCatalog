@@ -3,7 +3,7 @@ import type { Dict } from '../index';
 /** Italiano — interfaccia completa. Contenuti editoriali lunghi: francese per impostazione predefinita. Si consiglia la revisione di un madrelingua. */
 const it: Dict = {
   common: {
-    region: 'Occitania',
+    region: "Occitania, Francia",
     tagline: "L'elenco delle officine e dei servizi auto del dipartimento dell'Aude (11)",
     description: "Trova un'officina o un servizio auto nell'Aude: filtra per comune, servizio o nome e contatta direttamente l'officina.",
     skip: 'Vai al contenuto',
@@ -30,7 +30,7 @@ const it: Dict = {
   navigation: { main: 'Navigazione principale', garages: 'Officine', communes: 'Comuni', services: 'Servizi', professionals: 'Per i professionisti', addGarage: "Aggiungi un'officina", menu: 'Menu', language: 'Lingua', darkMode: 'Modalità scura', logoLabel: 'Garage Aude — home' },
   search: { label: "Cerca un'officina", where: 'Comune o codice postale', wherePh: 'Es. Carcassonne o 11000', service: 'Servizio', allServices: 'Tutti i servizi', name: "Nome dell'officina", namePh: "Es. nome dell'officina", submit: 'Cerca' },
   homepage: {
-    kicker: 'Aude · Occitania',
+    kicker: "Aude (11) · Occitania · Francia",
     title: "Trova la tua officina nell'Aude.",
     subtitle: 'Un elenco locale di officine e servizi auto per trovare il professionista giusto vicino a te.',
     communesTitle: 'Sfoglia per comune',

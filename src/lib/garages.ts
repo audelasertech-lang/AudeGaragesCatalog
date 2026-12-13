@@ -76,3 +76,12 @@ export const DAYS: DayKey[] = ['lun', 'mar', 'mer', 'jeu', 'ven', 'sam', 'dim'];
 /** Lien d'itinéraire (ouvre la carte de l'utilisateur, aucune donnée envoyée au chargement). */
 export const directionsHref = (g: Garage, city = communeName(g.commune)) =>
   `https://www.openstreetmap.org/search?query=${encodeURIComponent(`${g.address}, ${g.postalCode} ${city}`)}`;
+
+/**
+ * Score de COMPLÉTUDE des données vérifiées (pas une note de qualité, pas un avis) :
+ * téléphone, site, horaires, services renseignés, photo. Les fiches non vérifiées sont exclues.
+ */
+export const completeness = (g: Garage) =>
+  g.unverified || g.isDemo ? 0 : (g.phone ? 1 : 0) + (g.website ? 1 : 0) + (g.openingHours?.length ? 1 : 0) + Math.min(g.services.length, 3) + (g.image ? 2 : 0);
+export const mostComplete = (n = 5) =>
+  garages.filter((g) => completeness(g) > 0).sort((a, b) => completeness(b) - completeness(a) || a.name.localeCompare(b.name, 'fr')).slice(0, n);

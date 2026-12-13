@@ -26,6 +26,7 @@ const todo = (s: string) => `[À compléter : ${s}]`;
         <ul class="list-disc ps-5">
           <li>Nom ou dénomination sociale : {SITE.publisher.name}</li>
           <li>Statut / forme juridique : {SITE.publisher.status}</li>
+          <li>Nom commercial / marque : {SITE.publisher.brand} — simple nom commercial de l'éditeur, non déposé comme marque à ce jour ; ce n'est pas une société.</li>
           <li>Adresse : {todo("adresse postale, ou mention du seul hébergeur si l'éditeur est un particulier non professionnel — à valider")}</li>
           <li>Courriel de contact : {SITE.contactEmail}</li>
           <li>Numéro d'immatriculation (SIREN/SIRET), le cas échéant : {todo('numéro')}</li>

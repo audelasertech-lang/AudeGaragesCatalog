@@ -3,7 +3,7 @@ import type { Dict } from '../index';
 /** Español — interfaz completa. Contenido editorial largo (servicios, municipios, página de profesionales, textos legales): francés por defecto. Revisión por hablante nativo recomendada. */
 const es: Dict = {
   common: {
-    region: 'Occitania',
+    region: "Occitania, Francia",
     tagline: 'El directorio de talleres y servicios del automóvil del Aude (11)',
     description: 'Encuentre un taller o un servicio del automóvil en el Aude: filtre por localidad, servicio o nombre y contacte directamente con el taller.',
     skip: 'Saltar al contenido',
@@ -30,7 +30,7 @@ const es: Dict = {
   navigation: { main: 'Navegación principal', garages: 'Talleres', communes: 'Localidades', services: 'Servicios', professionals: 'Profesionales', addGarage: 'Añadir un taller', menu: 'Menú', language: 'Idioma', darkMode: 'Modo oscuro', logoLabel: 'Garage Aude — inicio' },
   search: { label: 'Buscar un taller', where: 'Localidad o código postal', wherePh: 'Ej. Carcassonne u 11000', service: 'Servicio', allServices: 'Todos los servicios', name: 'Nombre del taller', namePh: 'Ej. nombre del taller', submit: 'Buscar' },
   homepage: {
-    kicker: 'Aude · Occitania',
+    kicker: "Aude (11) · Occitania · Francia",
     title: 'Encuentre su taller en el Aude.',
     subtitle: 'Un directorio local de talleres y servicios del automóvil para encontrar al profesional adecuado cerca de usted.',
     communesTitle: 'Explorar por localidad',

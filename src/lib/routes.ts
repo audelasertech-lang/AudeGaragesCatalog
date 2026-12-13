@@ -1,7 +1,7 @@
 import { garages, activeCommunes, activeServices } from './garages';
 
 export interface Route {
-  view: 'home' | 'garages' | 'garage' | 'communes' | 'commune' | 'services' | 'service' | 'add' | 'contact' | 'pro' | 'legal' | 'privacy';
+  view: 'home' | 'garages' | 'garage' | 'communes' | 'commune' | 'services' | 'service' | 'add' | 'contact' | 'pro' | 'favorites' | 'legal' | 'privacy';
   /** Chemin neutre (sans langue). */
   path: string;
   props?: Record<string, unknown>;
@@ -16,6 +16,7 @@ export const routes: Route[] = [
   ...activeCommunes.map((c): Route => ({ view: 'commune', path: `/communes/${c.slug}/`, props: { slug: c.slug } })),
   { view: 'services', path: '/services/' },
   ...activeServices.map((s): Route => ({ view: 'service', path: `/services/${s.slug}/`, props: { slug: s.slug } })),
+  { view: 'favorites', path: '/favoris/' },
   { view: 'add', path: '/ajouter-un-garage/' },
   { view: 'contact', path: '/contact/' },
   { view: 'pro', path: '/publicite/' },

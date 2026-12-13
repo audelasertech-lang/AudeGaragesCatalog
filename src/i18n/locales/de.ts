@@ -27,7 +27,7 @@ const de: Dict = {
     imagePlaceholder: 'Foto nicht verfügbar',
     legalFrOnly: 'Diese rechtliche Seite ist nur auf Französisch verfügbar.',
   },
-  navigation: { close: "Menü schließen", main: 'Hauptnavigation', garages: 'Werkstätten', communes: 'Gemeinden', services: 'Leistungen', professionals: 'Für Profis', addGarage: 'Werkstatt hinzufügen', menu: 'Menü', language: 'Sprache', darkMode: 'Dunkelmodus', logoLabel: 'Garage Aude — Startseite' },
+  navigation: { favorites: "Favoriten", close: "Menü schließen", main: 'Hauptnavigation', garages: 'Werkstätten', communes: 'Gemeinden', services: 'Leistungen', professionals: 'Für Profis', addGarage: 'Werkstatt hinzufügen', menu: 'Menü', language: 'Sprache', darkMode: 'Dunkelmodus', logoLabel: 'Garage Aude — Startseite' },
   panels: { complete: "Vollständige Einträge", favTitle: "Favoriten", favHint: "Ihre gespeicherten Einträge", topHint: "Die ausführlichsten Einträge", },
   search: { heroWhere: "Ort, PLZ oder Name", heroService: "Leistung oder Art des Service", heroName: "Name der Werkstatt (optional)", heroWherePh: "z. B. Carcassonne, 11000…", headerPh: "Ort, PLZ oder Name…", label: 'Werkstatt suchen', where: 'Gemeinde oder Postleitzahl', wherePh: 'z. B. Carcassonne oder 11000', service: 'Leistung', allServices: 'Alle Leistungen', name: 'Name der Werkstatt', namePh: 'z. B. Name der Werkstatt', submit: 'Suchen' },
   homepage: {

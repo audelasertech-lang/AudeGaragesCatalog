@@ -1,0 +1,32 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import GarageCard from '../components/GarageCard.astro';
+import { createT } from '../i18n';
+import { localizedPath, type Locale } from '../i18n/config';
+import { garages } from '../lib/garages';
+
+interface Props { locale: Locale; path: string }
+const { locale, path } = Astro.props;
+const t = createT(locale);
+---
+
+<!-- Contenu propre à chaque navigateur : la page n'est pas indexée. -->
+<BaseLayout locale={locale} path={path} title={t('navigation.favorites')} description={t('panels.favEmpty')} noindex>
+  <Breadcrumbs locale={locale} items={[{ label: t('navigation.favorites') }]} />
+  <div class="container-page pb-4 pt-4" data-fav-page>
+    <h1 class="text-4xl font-bold">{t('navigation.favorites')}</h1>
+
+    <div data-fav-page-empty class="card mt-6 p-6">
+      <p class="text-ink-soft">{t('panels.favEmpty')}</p>
+      <a class="btn-primary mt-4" href={localizedPath(locale, '/garages/')}>{t('navigation.garages')}</a>
+    </div>
+
+    <ul class="mt-6 grid gap-5 md:grid-cols-2 lg:grid-cols-3">{garages.map((g) => <GarageCard garage={g} locale={locale} />)}</ul>
+  </div>
+</BaseLayout>
+
+<style is:global>
+  /* Toutes les fiches sont masquées au départ ; le script n'affiche que les favoris. */
+  [data-fav-page] li[data-garage]:not([data-is-fav]) { display: none; }
+</style>

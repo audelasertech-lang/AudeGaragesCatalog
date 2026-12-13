@@ -24,6 +24,7 @@ export const SITE = {
 
 /** Navigation principale : chemin neutre (sans langue) + clé de traduction. */
 export const NAV = [
+  { href: '/favoris/', key: 'navigation.favorites' },
   { href: '/garages/', key: 'navigation.garages' },
   { href: '/communes/', key: 'navigation.communes' },
   { href: '/services/', key: 'navigation.services' },

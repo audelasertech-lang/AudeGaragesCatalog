@@ -17,7 +17,6 @@ const t = createT(locale);
 // Correspondance slug → nom, pour les anciens liens « ?commune=carcassonne ».
 const communeNames = Object.fromEntries(activeCommunes.map((c) => [c.slug, communeLabel(t, c.slug)]));
 const label = hero ? 'flex flex-1 items-center gap-2 pb-2 text-sm font-semibold leading-snug' : 'label';
-const icon = 'size-7 shrink-0';
 ---
 
 <form

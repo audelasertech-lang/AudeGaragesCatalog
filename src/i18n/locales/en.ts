@@ -30,6 +30,7 @@ const en: Dict = {
     legalFrOnly: 'This legal page is only available in French.',
   },
   navigation: {
+    favorites: "Favourite garages",
     close: "Close menu",
     main: 'Main navigation',
     garages: 'Garages',

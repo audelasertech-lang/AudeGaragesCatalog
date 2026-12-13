@@ -33,6 +33,7 @@ const fr: Dict = {
     legalFrOnly: "Cette page juridique n'est disponible qu'en français.",
   },
   navigation: {
+    favorites: "Garages favoris",
     dept: "Aude · 11",
     close: "Fermer le menu",
     main: 'Navigation principale',

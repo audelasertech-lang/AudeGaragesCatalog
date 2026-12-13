@@ -1,0 +1,23 @@
+---
+/** Version réduite du hero de l'accueil, reprise sur toutes les autres pages (même photo, même accroche). */
+import { createT } from '../i18n';
+import { localizedPath, type Locale } from '../i18n/config';
+
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+const t = createT(locale);
+---
+
+<div class="relative isolate overflow-hidden border-b border-ink/10">
+  <picture>
+    <source media="(min-width: 640px)" type="image/webp" srcset="/img/hero-1280.webp 1280w, /img/hero-1920.webp 1920w" sizes="100vw" />
+    <img src="/img/hero-mobile.webp" alt="" decoding="async" class="hero-img absolute inset-0 -z-20 h-full w-full select-none object-cover object-[75%_45%]" />
+  </picture>
+  <div class="hero-shade absolute inset-0 -z-10" aria-hidden="true"></div>
+  <div class="container-page flex min-h-28 flex-col justify-center py-4 lg:min-h-36">
+    <p class="text-xs font-semibold uppercase tracking-widest text-brand">{t('homepage.kicker')}</p>
+    <p class="mt-1 max-w-xl text-2xl font-extrabold leading-tight sm:text-3xl">
+      <a href={localizedPath(locale, '/')} class="hover:underline">{t('homepage.title')}</a>
+    </p>
+  </div>
+</div>

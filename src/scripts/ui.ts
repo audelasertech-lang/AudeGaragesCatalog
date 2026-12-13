@@ -25,7 +25,6 @@ window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', (e)
 });
 
 // ---- Menu mobile ----
-const header = document.querySelector<HTMLElement>('[data-header]');
 const navToggle = document.querySelector<HTMLButtonElement>('[data-nav-toggle]');
 const mobileNav = document.querySelector<HTMLDialogElement>('[data-mobile-nav]');
 // <dialog> modal : Échap, piège à focus et retour du focus sont gérés par le navigateur.

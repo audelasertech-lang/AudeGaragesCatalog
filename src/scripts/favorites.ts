@@ -23,28 +23,26 @@ function paintButtons() {
     const name = b.dataset.name ?? '';
     b.setAttribute('aria-label', (on ? b.dataset.labelOn : b.dataset.labelOff)?.replace('{name}', name) ?? '');
     const txt = b.querySelector('[data-fav-text]');
-    if (txt) txt.textContent = (on ? b.dataset.textOn : b.dataset.textOff) ?? '';
+    const label = (on ? b.dataset.textOn : b.dataset.textOff) ?? '';
+    // N'écrire que si le texte change : sinon le MutationObserver ci-dessous boucle sans fin.
+    if (txt && txt.textContent !== label) txt.textContent = label;
   });
 }
 
+/** Compteur de la carte « Favoris » de l'accueil et liste de la page /favoris/. */
 function paintPanel() {
-  const panel = document.querySelector('[data-hero-panels]');
-  if (!panel) return;
-  const ids = read().filter((id) => index[id]);
-  const list = panel.querySelector('[data-fav-list]')!;
-  list.replaceChildren();
-  for (const id of ids) {
-    const e = index[id];
-    const li = document.createElement('li');
-    const a = document.createElement('a');
-    a.href = e.h;
-    a.className = 'block rounded-lg px-2.5 py-2 hover:bg-sand';
-    const s1 = document.createElement('span'); s1.className = 'block text-sm font-bold leading-tight'; s1.textContent = e.n;
-    const s2 = document.createElement('span'); s2.className = 'block text-xs text-ink-soft'; s2.textContent = e.c;
-    a.append(s1, s2); li.append(a); list.append(li);
-  }
-  panel.querySelector<HTMLElement>('[data-fav-empty]')!.hidden = ids.length > 0;
-  panel.querySelector('[data-fav-count]')!.textContent = `(${ids.length})`;
+  const ids = new Set(read());
+  const count = document.querySelector('[data-hero-panels] [data-fav-count]');
+  if (count) count.textContent = `(${[...ids].filter((id) => index[id]).length})`;
+  const page = document.querySelector('[data-fav-page]');
+  if (!page) return;
+  let shown = 0;
+  page.querySelectorAll<HTMLElement>('li[data-garage]').forEach((li) => {
+    const on = ids.has(li.dataset.id ?? '');
+    li.toggleAttribute('data-is-fav', on);
+    if (on) shown++;
+  });
+  page.querySelector<HTMLElement>('[data-fav-page-empty]')!.hidden = shown > 0;
 }
 
 document.addEventListener('click', (ev) => {

@@ -12,6 +12,8 @@ Règles :
 - Une commune absente de `src/data/communes.ts` doit y être ajoutée (avec une intro factuelle) avant d'être utilisée.
 
 ## Import en masse (CSV) — seules les lignes dont `status` est vide sont publiées ; `a_verifier` et `exclure` restent dans le CSV
+
+Après chaque import, relancer `node scripts/build-coords.mjs` (positions des fiches sur la carte).
 1. Générer le CSV avec le prompt `docs/CHATGPT_DATA_PROMPT.md` ; le placer dans `data/garages_import.csv`.
 2. `node scripts/import-garages.mjs` → écrit `src/data/garages.real.json` et affiche les lignes rejetées (avec la raison) et les communes à ajouter dans `src/data/communes.ts`.
 3. Dès que `garages.real.json` n'est pas vide, les fiches fictives de démonstration disparaissent (et la bannière « démonstration » avec).

@@ -57,5 +57,10 @@ const label = hero ? 'flex flex-1 items-center gap-2 pb-2 text-sm font-semibold 
     </label>
     <input class="field" type="search" id={`${id}-q`} name="q" placeholder={t('search.namePh')} autocomplete="off" />
   </div>
+  {live && (
+    <label class="col-span-full flex min-h-11 items-center gap-3 text-sm font-semibold">
+      <input type="checkbox" name="verified" value="1" class="size-5 accent-terracotta" /> {t('tools.onlyVerified')}
+    </label>
+  )}
   {!live && <button type="submit" class:list={['btn-primary', hero ? 'mt-1 min-h-14 rounded-xl text-[1.2rem] font-bold text-white sm:col-span-3' : 'sm:col-span-2 lg:col-span-1']}>{t('search.submit')}</button>}
 </form>

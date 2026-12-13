@@ -1,6 +1,21 @@
 import type { Dict } from '../index';
 
 const en: Dict = {
+  tools: {
+    claim: "This is my garage / correct",
+    claimIntro: "Check the pre-filled details, complete them and send your request. The basic listing is free.",
+    onlyVerified: "Only verified listings with a phone number",
+    map: "Show map",
+    mapHide: "Hide map",
+    nearMe: "Near me",
+    locating: "Finding your location…",
+    geoDenied: "Location access denied. Allow it in your browser settings.",
+    geoFailed: "Location unavailable for now.",
+    sorted: "Sorted from nearest to farthest (straight-line distance).",
+    km: "≈ {n} km",
+    you: "You are here",
+    mapNote: "Orange: verified with phone. Blue: to be confirmed. Positions from the official register, sometimes approximate.",
+  },
   common: {
     region: "Occitania, France",
     tagline: 'The directory of garages and car services in the Aude (11)',

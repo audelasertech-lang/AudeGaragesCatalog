@@ -97,6 +97,7 @@
   .js .nav-toggle { display: none; }
 }
 body:has(#mobile-nav[open]) { overflow: hidden; }
+html:not(.js) .js-only { display: none; }
 summary::-webkit-details-marker { display: none; }
 
 /* ---------- Hero ---------- */

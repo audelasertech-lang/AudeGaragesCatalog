@@ -2,6 +2,21 @@ import type { Dict } from '../index';
 
 /** Italiano — interfaccia completa. Contenuti editoriali lunghi: francese per impostazione predefinita. Si consiglia la revisione di un madrelingua. */
 const it: Dict = {
+  tools: {
+    claim: "È la mia officina / correggi",
+    claimIntro: "Controllate i dati precompilati, completateli e inviate la richiesta. La scheda base è gratuita.",
+    onlyVerified: "Solo schede verificate con telefono",
+    map: "Mostra mappa",
+    mapHide: "Nascondi mappa",
+    nearMe: "Vicino a me",
+    locating: "Ricerca della posizione…",
+    geoDenied: "Accesso alla posizione negato. Autorizzatelo nel browser.",
+    geoFailed: "Posizione non disponibile al momento.",
+    sorted: "Ordinate dalla più vicina alla più lontana (in linea d'aria).",
+    km: "≈ {n} km",
+    you: "Siete qui",
+    mapNote: "Arancione: verificata con telefono. Blu: da confermare. Posizioni dal registro ufficiale, talvolta approssimative.",
+  },
   common: {
     region: "Occitania, Francia",
     tagline: "L'elenco delle officine e dei servizi auto del dipartimento dell'Aude (11)",

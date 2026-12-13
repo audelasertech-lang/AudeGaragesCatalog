@@ -2,6 +2,21 @@ import type { Dict } from '../index';
 
 /** Català — interfície completa. Contingut editorial llarg: francès per defecte. Es recomana revisió per un parlant nadiu. */
 const ca: Dict = {
+  tools: {
+    claim: "És el meu taller / corregir",
+    claimIntro: "Comproveu les dades ja emplenades, completeu-les i envieu la sol·licitud. La fitxa bàsica és gratuïta.",
+    onlyVerified: "Només fitxes verificades amb telèfon",
+    map: "Mostra el mapa",
+    mapHide: "Amaga el mapa",
+    nearMe: "A prop meu",
+    locating: "S'està cercant la vostra ubicació…",
+    geoDenied: "Accés a la ubicació denegat. Autoritzeu-lo al navegador.",
+    geoFailed: "Ubicació no disponible de moment.",
+    sorted: "Ordenats del més proper al més llunyà (en línia recta).",
+    km: "≈ {n} km",
+    you: "Sou aquí",
+    mapNote: "Taronja: verificat amb telèfon. Blau: per confirmar. Posicions del registre oficial, de vegades aproximades.",
+  },
   common: {
     region: "Occitània, França",
     tagline: "El directori de tallers i serveis de l'automòbil de l'Aude (11)",

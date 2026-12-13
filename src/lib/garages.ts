@@ -46,7 +46,7 @@ const RANK: Record<ListingType, number> = { sponsored: 0, featured: 1, free: 2 }
 
 /** Tri : sponsorisés, mis en avant, puis ordre alphabétique. Le type reste affiché sur chaque carte. */
 export const garages: Garage[] = withImages(validate([...rawGarages])).sort(
-  (a, b) => RANK[a.listingType] - RANK[b.listingType] || a.name.localeCompare(b.name, 'fr'),
+  (a, b) => RANK[a.listingType] - RANK[b.listingType] || Number(!!a.unverified) - Number(!!b.unverified) || a.name.localeCompare(b.name, 'fr'),
 );
 
 export const hasDemoData = garages.some((g) => g.isDemo);

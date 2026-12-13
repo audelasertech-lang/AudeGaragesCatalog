@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import GarageForm from '../components/GarageForm.astro';
 import Breadcrumbs from '../components/Breadcrumbs.astro';
 import { createT } from '../i18n';
 import { localizedPath, type Locale } from '../i18n/config';
@@ -17,6 +18,13 @@ const tiers = [1, 2, 3].map((n) => ({ tag: t(`pro.tier${n}Tag`), name: t(`pro.ti
     <h1 class="text-4xl font-bold">{t('pro.h1')}</h1>
     <p class="prose-fr mt-3">{t('pro.intro')}</p>
     <a class="btn-primary mt-6" href={p('/ajouter-un-garage/')}>{t('navigation.addGarage')}</a>
+
+    <!-- Affiché quand on arrive depuis une fiche (« C'est mon garage ») ou au retour d'un envoi. -->
+    <section id="fiche" class="mt-10 scroll-mt-24" aria-labelledby="fiche-h" hidden>
+      <h2 id="fiche-h" class="text-3xl font-bold">{t('tools.claim')}</h2>
+      <p class="prose-fr mt-3">{t('tools.claimIntro')}</p>
+      <GarageForm locale={locale} />
+    </section>
 
     <ul class="mt-8 grid gap-4 md:grid-cols-3">
       {
@@ -51,3 +59,19 @@ const tiers = [1, 2, 3].map((n) => ({ tag: t(`pro.tier${n}Tag`), name: t(`pro.ti
     </section>
   </div>
 </BaseLayout>
+
+<script>
+  const q = new URLSearchParams(location.search);
+  const section = document.getElementById('fiche')!;
+  if (q.get('garage') || q.get('envoye')) {
+    section.hidden = false;
+    const form = document.getElementById('add-form') as HTMLFormElement;
+    for (const [param, name] of [['garage', 'nom_garage'], ['adresse', 'adresse'], ['cp', 'code_postal'], ['commune', 'commune']]) {
+      const value = q.get(param);
+      const el = form.elements.namedItem(name) as HTMLInputElement | HTMLSelectElement | null;
+      if (value && el) el.value = value;
+    }
+    if (q.get('garage')) form.querySelector<HTMLInputElement>('input[value="correction"]')!.checked = true;
+    section.scrollIntoView();
+  }
+</script>

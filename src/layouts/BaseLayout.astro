@@ -26,7 +26,8 @@ const desc = description ?? t('common.description');
 const abs = (p: string) => new URL(p, SITE.url + '/').href;
 const canonical = abs(localizedPath(locale, path));
 // Tant que l'annuaire contient des données fictives, on empêche l'indexation.
-const robots = noindex || hasDemoData || hasUnverified ? 'noindex, nofollow' : 'index, follow';
+// Tant que des fiches ne sont pas vérifiées, seul l'accueil est indexable.
+const robots = noindex || hasDemoData || (hasUnverified && path !== '/') ? 'noindex, nofollow' : 'index, follow';
 ---
 
 <!doctype html>

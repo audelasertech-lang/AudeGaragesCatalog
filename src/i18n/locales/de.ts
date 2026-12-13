@@ -2,6 +2,21 @@ import type { Dict } from '../index';
 
 /** Deutsch — vollständige Oberfläche. Lange redaktionelle Inhalte: standardmäßig Französisch. Prüfung durch Muttersprachler empfohlen. */
 const de: Dict = {
+  tools: {
+    claim: "Das ist meine Werkstatt / korrigieren",
+    claimIntro: "Prüfen und ergänzen Sie die vorausgefüllten Angaben und senden Sie Ihre Anfrage. Der Basiseintrag ist kostenlos.",
+    onlyVerified: "Nur geprüfte Einträge mit Telefonnummer",
+    map: "Karte anzeigen",
+    mapHide: "Karte ausblenden",
+    nearMe: "In meiner Nähe",
+    locating: "Standort wird ermittelt…",
+    geoDenied: "Standortzugriff abgelehnt. Bitte im Browser erlauben.",
+    geoFailed: "Standort derzeit nicht verfügbar.",
+    sorted: "Von nah nach fern sortiert (Luftlinie).",
+    km: "≈ {n} km",
+    you: "Sie sind hier",
+    mapNote: "Orange: geprüft mit Telefon. Blau: noch zu bestätigen. Positionen aus dem amtlichen Register, teils ungefähr.",
+  },
   common: {
     region: "Okzitanien, Frankreich",
     tagline: 'Das Verzeichnis der Werkstätten und Autoservices im Département Aude (11)',

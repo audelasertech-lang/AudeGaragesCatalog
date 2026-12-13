@@ -2,6 +2,21 @@ import type { Dict } from '../index';
 
 /** Español — interfaz completa. Contenido editorial largo (servicios, municipios, página de profesionales, textos legales): francés por defecto. Revisión por hablante nativo recomendada. */
 const es: Dict = {
+  tools: {
+    claim: "Es mi taller / corregir",
+    claimIntro: "Compruebe los datos ya rellenados, complételos y envíe su solicitud. La ficha básica es gratuita.",
+    onlyVerified: "Solo fichas verificadas con teléfono",
+    map: "Ver mapa",
+    mapHide: "Ocultar mapa",
+    nearMe: "Cerca de mí",
+    locating: "Buscando su ubicación…",
+    geoDenied: "Acceso a la ubicación denegado. Autorícelo en el navegador.",
+    geoFailed: "Ubicación no disponible por ahora.",
+    sorted: "Ordenados del más cercano al más lejano (en línea recta).",
+    km: "≈ {n} km",
+    you: "Usted está aquí",
+    mapNote: "Naranja: verificado con teléfono. Azul: por confirmar. Posiciones del registro oficial, a veces aproximadas.",
+  },
   common: {
     region: "Occitania, Francia",
     tagline: 'El directorio de talleres y servicios del automóvil del Aude (11)',

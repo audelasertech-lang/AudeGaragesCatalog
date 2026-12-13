@@ -2,6 +2,21 @@ import type { Dict } from '../index';
 
 /** Langue source. Toute clé ajoutée ici peut être traduite ailleurs ; une clé absente d'une langue retombe sur ce fichier. */
 const fr: Dict = {
+  tools: {
+    claim: "C'est mon garage / corriger",
+    claimIntro: "Vérifiez les informations préremplies, complétez-les puis envoyez votre demande. La fiche de base est gratuite.",
+    onlyVerified: "Seulement les fiches vérifiées avec téléphone",
+    map: "Afficher la carte",
+    mapHide: "Masquer la carte",
+    nearMe: "Près de moi",
+    locating: "Recherche de votre position…",
+    geoDenied: "Accès à la position refusé. Autorisez-le dans les réglages du navigateur.",
+    geoFailed: "Position indisponible pour le moment.",
+    sorted: "Triés du plus proche au plus éloigné (à vol d'oiseau).",
+    km: "≈ {n} km",
+    you: "Vous êtes ici",
+    mapNote: "Orange : vérifié avec téléphone. Bleu : à confirmer. Positions issues du registre officiel, parfois approximatives.",
+  },
   common: {
     siteName: 'Garage Aude',
     region: "Occitanie, France",

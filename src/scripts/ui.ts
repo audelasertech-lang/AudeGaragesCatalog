@@ -37,13 +37,6 @@ mobileNav?.querySelector('[data-nav-close]')?.addEventListener('click', () => mo
 mobileNav?.addEventListener('close', () => navToggle?.setAttribute('aria-expanded', 'false'));
 window.matchMedia('(min-width: 1024px)').addEventListener('change', (e) => { if (e.matches) mobileNav?.close(); });
 
-// Accueil (bureau) : l'en-tête transparent prend un fond plein dès que la page défile.
-if (header?.hasAttribute('data-overlay')) {
-  const solid = () => header.classList.toggle('is-solid', window.scrollY > 8);
-  solid();
-  window.addEventListener('scroll', solid, { passive: true });
-}
-
 // ---- Langue : mémorisation du choix, conservation des filtres (?q=…) et de l'ancre ----
 const langBox = document.querySelector<HTMLDetailsElement>('[data-lang-switcher]');
 const langLinks = Array.from(document.querySelectorAll<HTMLAnchorElement>('[data-lang]'));
@@ -53,11 +46,14 @@ langBox?.addEventListener('toggle', carryState);
 langLinks.forEach((a) => a.addEventListener('click', () => { carryState(); store('ga:lang', a.dataset.lang ?? 'fr'); }));
 
 // ---- Échap et clic extérieur ----
+const panels = () => document.querySelectorAll<HTMLDetailsElement>('[data-hero-panels] details[open]');
 document.addEventListener('keydown', (e) => {
   if (e.key !== 'Escape') return;
+  panels().forEach((d) => { d.open = false; d.querySelector('summary')?.focus(); });
   if (langBox?.open) { langBox.open = false; langBox.querySelector('summary')?.focus(); }
 });
 document.addEventListener('click', (e) => {
+  panels().forEach((d) => { if (!d.contains(e.target as Node)) d.open = false; });
   if (langBox?.open && !langBox.contains(e.target as Node)) langBox.open = false;
 });
 

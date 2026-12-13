@@ -28,7 +28,8 @@ const es: Dict = {
     legalFrOnly: 'Esta página legal solo está disponible en francés.',
   },
   navigation: { close: "Cerrar menú", main: 'Navegación principal', garages: 'Talleres', communes: 'Localidades', services: 'Servicios', professionals: 'Profesionales', addGarage: 'Añadir un taller', menu: 'Menú', language: 'Idioma', darkMode: 'Modo oscuro', logoLabel: 'Garage Aude — inicio' },
-  search: { headerPh: "Municipio, código postal o nombre…", label: 'Buscar un taller', where: 'Localidad o código postal', wherePh: 'Ej. Carcassonne u 11000', service: 'Servicio', allServices: 'Todos los servicios', name: 'Nombre del taller', namePh: 'Ej. nombre del taller', submit: 'Buscar' },
+  panels: { complete: "Fichas completas", favTitle: "Talleres favoritos", favHint: "Sus fichas guardadas", topHint: "Las fichas más completas", },
+  search: { heroWhere: "Municipio, código postal o nombre", heroService: "Servicio o tipo de trabajo", heroName: "Nombre del taller (opcional)", heroWherePh: "Ej. Carcassonne, 11000…", headerPh: "Municipio, código postal o nombre…", label: 'Buscar un taller', where: 'Localidad o código postal', wherePh: 'Ej. Carcassonne u 11000', service: 'Servicio', allServices: 'Todos los servicios', name: 'Nombre del taller', namePh: 'Ej. nombre del taller', submit: 'Buscar' },
   homepage: {
     kicker: "Aude (11) · Occitania · Francia",
     title: 'Encuentre su taller en el Aude.',

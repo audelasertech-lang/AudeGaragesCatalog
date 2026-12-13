@@ -5,11 +5,10 @@ import { localizedPath, type Locale } from '../i18n/config';
 import LangSwitcher from './LangSwitcher.astro';
 import ThemeToggle from './ThemeToggle.astro';
 
-interface Props { locale: Locale; path: string; overlay?: boolean }
-const { locale, path, overlay = false } = Astro.props;
+interface Props { locale: Locale; path: string }
+const { locale, path } = Astro.props;
 const t = createT(locale);
 const home = localizedPath(locale, '/');
-const garagesHref = localizedPath(locale, '/garages/');
 const links = NAV.map((item) => ({
   href: localizedPath(locale, item.href),
   label: t(item.key),
@@ -17,42 +16,24 @@ const links = NAV.map((item) => ({
 }));
 ---
 
-<header class="site-header sticky top-0 z-40 border-b border-ink/10 bg-paper/95 backdrop-blur supports-[backdrop-filter]:bg-paper/80" data-header data-overlay={overlay ? '' : undefined}>
+<header class="site-header sticky top-0 z-40 border-b border-ink/10 bg-paper/95 backdrop-blur supports-[backdrop-filter]:bg-paper/80" data-header>
   <div class="container-page flex h-16 items-center gap-3">
-    <a href={home} class="flex shrink-0 items-center gap-2 font-display text-lg font-bold tracking-tight sm:text-xl" aria-label={t('navigation.logoLabel')}>
-      <span>Garage <span class="text-brand">Aude</span></span>
-      <span class="hidden whitespace-nowrap font-sans text-xs font-normal tracking-normal text-ink/60 xl:inline">{t('navigation.dept')}</span>
+    <a href={home} class="flex shrink-0 flex-col justify-center font-sans leading-tight" aria-label={t('navigation.logoLabel')}>
+      <span class="text-xl font-extrabold tracking-tight sm:text-2xl">Garage <span class="text-brand">Aude</span></span>
+      <span class="whitespace-nowrap text-xs text-ink-soft">{t('navigation.dept')}</span>
     </a>
 
-    <form action={garagesHref} method="get" class="relative hidden min-w-0 max-w-md flex-1 lg:block" role="search">
-      <label for="header-search" class="sr-only">{t('search.label')}</label>
-      <span class="pointer-events-none absolute inset-y-0 start-3 flex items-center text-ink/60">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" /></svg>
-      </span>
-      <input
-        id="header-search"
-        type="search"
-        name="q"
-        placeholder={t('search.headerPh')}
-        class="h-10 w-full rounded-full border border-ink/10 bg-sand/40 pe-4 ps-10 text-sm text-ink transition placeholder:text-ink/60 focus:border-brand/40 focus:bg-paper focus:outline-none focus:ring-2 focus:ring-brand/20"
-        autocomplete="off"
-      />
-    </form>
-
-    <nav class="hidden shrink-0 items-center lg:flex" aria-label={t('navigation.main')}>
+    <nav class="ms-auto hidden shrink-0 items-center gap-1 pe-6 lg:flex" aria-label={t('navigation.main')}>
       {
         links.map((l) => (
-          <a href={l.href} aria-current={l.current} class="whitespace-nowrap rounded-full px-2 py-2 text-sm font-medium text-ink/80 transition hover:bg-sand hover:text-ink aria-[current=page]:bg-sand aria-[current=page]:font-semibold aria-[current=page]:text-ink">
+          <a href={l.href} aria-current={l.current} class="whitespace-nowrap rounded-full px-3 py-2 text-base font-medium text-ink/80 transition hover:bg-sand hover:text-ink aria-[current=page]:bg-sand aria-[current=page]:font-semibold aria-[current=page]:text-ink">
             {l.label}
           </a>
         ))
       }
     </nav>
 
-    <div class="ms-auto flex shrink-0 items-center gap-1.5 sm:gap-2">
-      <a href={garagesHref} class="tool-btn size-10 min-h-10 min-w-10 px-0 max-[359px]:hidden lg:hidden" aria-label={t('search.label')}>
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" /></svg>
-      </a>
+    <div class="ms-auto flex shrink-0 items-center gap-1.5 sm:gap-2 lg:ms-0">
       <LangSwitcher locale={locale} path={path} />
       <ThemeToggle locale={locale} />
       <button type="button" class="nav-toggle tool-btn size-10 min-h-10 min-w-10 px-0 lg:hidden" aria-expanded="false" aria-controls="mobile-nav" aria-haspopup="dialog" data-nav-toggle>

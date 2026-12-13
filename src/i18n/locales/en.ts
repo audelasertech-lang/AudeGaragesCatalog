@@ -43,6 +43,10 @@ const en: Dict = {
     logoLabel: 'Garage Aude — home',
   },
   search: {
+    heroWhere: "Town, postcode or name",
+    heroService: "Service or type of work",
+    heroName: "Garage name (optional)",
+    heroWherePh: "E.g. Carcassonne, 11000…",
     headerPh: "Town, postcode or name…",
     label: 'Search for a garage',
     where: 'Town or postcode',
@@ -54,6 +58,9 @@ const en: Dict = {
     submit: 'Search',
   },
   panels: {
+    favTitle: "Favourite garages",
+    favHint: "Your saved listings",
+    topHint: "The most detailed listings",
     aria: "Favourites and most complete listings",
     favorites: "Favourites",
     complete: "Most complete",

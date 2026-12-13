@@ -13,37 +13,49 @@ const href = (g: Garage) => localizedPath(locale, `/garages/${g.slug}/`);
 const index = Object.fromEntries(garages.map((g) => [g.id, { n: g.name, c: `${communeLabel(t, g.commune)} · ${g.postalCode}`, h: href(g) }]));
 ---
 
-<aside class="relative z-10 mt-6 w-full lg:mt-0 lg:w-[22rem] lg:shrink-0" aria-label={t('panels.aria')} data-hero-panels>
-  <div class="rounded-2xl border border-line bg-paper/95 p-4 shadow-lg backdrop-blur lg:bg-paper/90">
-    <div role="tablist" aria-label={t('panels.aria')} class="flex gap-1 rounded-full bg-sand p-1 text-sm font-semibold">
-      <button type="button" role="tab" id="tab-fav" aria-controls="panel-fav" aria-selected="true" class="flex-1 rounded-full px-3 py-2 aria-selected:bg-brand aria-selected:text-white">
-        {t('panels.favorites')} <span data-fav-count class="opacity-80">(0)</span>
-      </button>
-      <button type="button" role="tab" id="tab-top" aria-controls="panel-top" aria-selected="false" class="flex-1 rounded-full px-3 py-2 aria-selected:bg-brand aria-selected:text-white">
-        {t('panels.complete')}
-      </button>
-    </div>
-
-    <div role="tabpanel" id="panel-fav" aria-labelledby="tab-fav" class="mt-3">
-      <ul data-fav-list class="space-y-1.5"></ul>
-      <p data-fav-empty class="text-sm text-ink-soft">{t('panels.favEmpty')}</p>
-    </div>
-
-    <div role="tabpanel" id="panel-top" aria-labelledby="tab-top" class="mt-3" hidden>
-      {top.length > 0 ? (
-        <ol class="space-y-1.5">
-          {top.map((g) => (
-            <li>
-              <a href={href(g)} class="block rounded-lg px-2.5 py-2 hover:bg-sand">
-                <span class="block text-sm font-bold leading-tight">{g.name}</span>
-                <span class="block text-xs text-ink-soft">{communeLabel(t, g.commune)} · {g.postalCode}</span>
-              </a>
-            </li>
-          ))}
-        </ol>
-      ) : <p class="text-sm text-ink-soft">{t('panels.completeEmpty')}</p>}
-      <p class="mt-2 text-xs text-ink-soft">{t('panels.completeNote')}</p>
-    </div>
-  </div>
+<aside class="grid auto-rows-fr gap-3" aria-label={t('panels.aria')} data-hero-panels>
+  {
+    (['fav', 'top'] as const).map((kind) => (
+      <details name="hero-panel" class="group relative open:z-30">
+        <summary class="card flex h-full min-h-24 cursor-pointer list-none items-center gap-4 rounded-2xl p-4 shadow-xl transition hover:ring-azur/50">
+          <span class="flex size-14 shrink-0 items-center justify-center rounded-full bg-sand/60 text-brand">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1-5.4-2.9-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z" /></svg>
+          </span>
+          <span class="min-w-0 flex-1">
+            <span class="block text-lg font-bold leading-tight">
+              {t(kind === 'fav' ? 'panels.favTitle' : 'panels.complete')}
+              {kind === 'fav' && <span data-fav-count class="font-normal text-ink-soft">(0)</span>}
+            </span>
+            <span class="mt-1 block text-sm leading-snug text-ink-soft">{t(kind === 'fav' ? 'panels.favHint' : 'panels.topHint')}</span>
+          </span>
+          <svg class="shrink-0 transition group-open:rotate-90 rtl:-scale-x-100" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m9 5 7 7-7 7" /></svg>
+        </summary>
+        <div class="absolute inset-x-0 top-full mt-1 max-h-80 overflow-y-auto rounded-2xl bg-white p-3 shadow-2xl ring-1 ring-ink/15">
+          {kind === 'fav' ? (
+            <>
+              <ul data-fav-list class="space-y-1.5" />
+              <p data-fav-empty class="text-sm text-ink-soft">{t('panels.favEmpty')}</p>
+            </>
+          ) : (
+            <>
+              {top.length > 0 ? (
+                <ol class="space-y-1.5">
+                  {top.map((g) => (
+                    <li>
+                      <a href={href(g)} class="block rounded-lg px-2.5 py-2 hover:bg-sand">
+                        <span class="block text-sm font-bold leading-tight">{g.name}</span>
+                        <span class="block text-xs text-ink-soft">{communeLabel(t, g.commune)} · {g.postalCode}</span>
+                      </a>
+                    </li>
+                  ))}
+                </ol>
+              ) : <p class="text-sm text-ink-soft">{t('panels.completeEmpty')}</p>}
+              <p class="mt-2 text-xs text-ink-soft">{t('panels.completeNote')}</p>
+            </>
+          )}
+        </div>
+      </details>
+    ))
+  }
   <script type="application/json" id="fav-index" set:html={JSON.stringify(index)} />
 </aside>

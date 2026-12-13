@@ -49,7 +49,12 @@ const ar: Dict = {
     "darkMode": "الوضع الداكن",
     "logoLabel": "Garage Aude — الرئيسية"
   },
+  panels: { complete: "الأكثر اكتمالاً", favTitle: "الورشات المفضلة", favHint: "بطاقاتك المحفوظة", topHint: "البطاقات الأكثر اكتمالاً", },
   "search": {
+    heroWhere: "البلدية أو الرمز البريدي أو الاسم",
+    heroService: "الخدمة أو نوعها",
+    heroName: "اسم الورشة (اختياري)",
+    heroWherePh: "مثال: Carcassonne، 11000…",
     headerPh: "البلدية أو الرمز البريدي أو الاسم…",
     "label": "البحث عن ورشة",
     "where": "البلدية أو الرمز البريدي",

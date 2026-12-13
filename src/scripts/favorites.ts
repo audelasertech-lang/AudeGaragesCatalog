@@ -57,12 +57,6 @@ document.addEventListener('click', (ev) => {
     paintButtons(); paintPanel();
     return;
   }
-  const tab = (ev.target as HTMLElement).closest<HTMLButtonElement>('[data-hero-panels] [role=tab]');
-  if (tab) {
-    const root = tab.closest('[data-hero-panels]')!;
-    root.querySelectorAll<HTMLElement>('[role=tab]').forEach((x) => x.setAttribute('aria-selected', String(x === tab)));
-    root.querySelectorAll<HTMLElement>('[role=tabpanel]').forEach((p) => (p.hidden = p.id !== tab.getAttribute('aria-controls')));
-  }
 });
 paintButtons(); paintPanel();
 // Les cartes « Récemment consultés » sont clonées après coup : on repeint.

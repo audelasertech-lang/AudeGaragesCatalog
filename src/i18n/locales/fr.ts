@@ -47,6 +47,10 @@ const fr: Dict = {
     logoLabel: 'Garage Aude — accueil',
   },
   search: {
+    heroWhere: "Commune, code postal ou nom",
+    heroService: "Service ou type de prestation",
+    heroName: "Nom du garage (facultatif)",
+    heroWherePh: "Ex. Carcassonne, 11000…",
     headerPh: "Commune, code postal ou nom…",
     label: 'Rechercher un garage',
     where: 'Commune ou code postal',
@@ -58,6 +62,9 @@ const fr: Dict = {
     submit: 'Rechercher',
   },
   panels: {
+    favTitle: "Garages favoris",
+    favHint: "Vos fiches enregistrées",
+    topHint: "Les fiches les plus renseignées",
     aria: "Favoris et fiches les plus complètes",
     favorites: "Favoris",
     complete: "Fiches complètes",

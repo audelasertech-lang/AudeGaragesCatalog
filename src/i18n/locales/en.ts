@@ -1,6 +1,19 @@
 import type { Dict } from '../index';
 
 const en: Dict = {
+  quick: {
+    mapTitle: "Map",
+    mapHint: "Garages on the map",
+    contact: "Your phone or email",
+    message: "Message (what to add or correct)",
+    send: "Send",
+    byEmail: "Send by email",
+    photo: "A photo? Send it to",
+    sending: "Sending…",
+    sent: "Thank you, your request has been sent.",
+    failed: "Sending failed. Tap “Send by email”.",
+    mailto: "Your mail app is opening: just send the message.",
+  },
   tools: {
     claim: "This is my garage / correct",
     claimIntro: "Check the pre-filled details, complete them and send your request. The basic listing is free.",

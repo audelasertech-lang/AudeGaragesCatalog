@@ -27,7 +27,7 @@ const topCommunes = [...activeCommunes].sort((a, b) => garagesInCommune(b.slug).
         <h1 id="hero-h" class="mt-3 font-sans text-4xl font-extrabold leading-[1.08] sm:text-5xl lg:text-6xl">{t('homepage.title')}</h1>
         <p class="mt-5 max-w-lg text-lg text-ink-soft">{t('homepage.subtitle')}</p>
       </div>
-      <div class="mt-8 grid gap-4 lg:grid-cols-[minmax(0,1fr)_21rem]">
+      <div class="mt-8 grid gap-4 lg:grid-cols-[minmax(0,1fr)_22rem]">
         <SearchForm locale={locale} id="home-search" hero />
         <HeroPanels locale={locale} top={mostComplete(5)} />
       </div>

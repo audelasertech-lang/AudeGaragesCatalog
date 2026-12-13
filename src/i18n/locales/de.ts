@@ -2,6 +2,19 @@ import type { Dict } from '../index';
 
 /** Deutsch — vollständige Oberfläche. Lange redaktionelle Inhalte: standardmäßig Französisch. Prüfung durch Muttersprachler empfohlen. */
 const de: Dict = {
+  quick: {
+    mapTitle: "Karte",
+    mapHint: "Werkstätten auf der Karte",
+    contact: "Ihre Telefonnummer oder E-Mail",
+    message: "Nachricht (was ergänzt oder korrigiert werden soll)",
+    send: "Senden",
+    byEmail: "Per E-Mail senden",
+    photo: "Ein Foto? Senden Sie es an",
+    sending: "Wird gesendet…",
+    sent: "Danke, Ihre Anfrage wurde gesendet.",
+    failed: "Senden fehlgeschlagen. Tippen Sie auf „Per E-Mail senden“.",
+    mailto: "Ihr E-Mail-Programm öffnet sich: nur noch absenden.",
+  },
   tools: {
     claim: "Das ist meine Werkstatt / korrigieren",
     claimIntro: "Prüfen und ergänzen Sie die vorausgefüllten Angaben und senden Sie Ihre Anfrage. Der Basiseintrag ist kostenlos.",

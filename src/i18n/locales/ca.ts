@@ -2,6 +2,19 @@ import type { Dict } from '../index';
 
 /** Català — interfície completa. Contingut editorial llarg: francès per defecte. Es recomana revisió per un parlant nadiu. */
 const ca: Dict = {
+  quick: {
+    mapTitle: "Mapa",
+    mapHint: "Els tallers al mapa",
+    contact: "El vostre telèfon o correu",
+    message: "Missatge (què cal afegir o corregir)",
+    send: "Envia",
+    byEmail: "Envia per correu",
+    photo: "Una foto? Envieu-la a",
+    sending: "S'està enviant…",
+    sent: "Gràcies, la sol·licitud s'ha enviat.",
+    failed: "No s'ha pogut enviar. Premeu «Envia per correu».",
+    mailto: "S'obre el correu: només cal enviar el missatge.",
+  },
   tools: {
     claim: "És el meu taller / corregir",
     claimIntro: "Comproveu les dades ja emplenades, completeu-les i envieu la sol·licitud. La fitxa bàsica és gratuïta.",

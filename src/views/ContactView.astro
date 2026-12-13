@@ -2,6 +2,7 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Breadcrumbs from '../components/Breadcrumbs.astro';
 import FormField from '../components/FormField.astro';
+import { formMessages } from '../lib/form-messages';
 import { SITE } from '../config/site';
 import { createT } from '../i18n';
 import { localizedPath, type Locale } from '../i18n/config';
@@ -10,7 +11,6 @@ interface Props { locale: Locale; path: string }
 const { locale, path } = Astro.props;
 const t = createT(locale);
 const opt = t('forms.optional');
-const msgs = Object.fromEntries(['errRequired', 'errFormat', 'fixErrors', 'sentOk', 'mailto', 'notConnected', 'failed'].map((k) => [k, t(`forms.${k}`)]));
 ---
 
 <BaseLayout locale={locale} path={path} title={t('forms.contactTitle')} description={t('forms.contactMeta')}>
@@ -20,7 +20,7 @@ const msgs = Object.fromEntries(['errRequired', 'errFormat', 'fixErrors', 'sentO
     <p class="prose-fr mt-3" set:html={t.rich('forms.contactIntro', {}, [localizedPath(locale, '/ajouter-un-garage/')])} />
     {SITE.contactEmail && <p class="mt-3">{t('forms.emailLabel')} <a class="text-brand underline" dir="ltr" href={`mailto:${SITE.contactEmail}`}>{SITE.contactEmail}</a></p>}
 
-    <form id="contact-form" novalidate class="mt-8 max-w-2xl space-y-5" data-endpoint={SITE.formEndpoint} data-email={SITE.contactEmail} data-subject={t('forms.subjectContact')} data-msgs={JSON.stringify(msgs)}>
+    <form id="contact-form" novalidate class="mt-8 max-w-2xl space-y-5" data-endpoint={SITE.formEndpoint} data-email={SITE.contactEmail} data-subject={t('forms.subjectContact')} data-msgs={JSON.stringify(formMessages(t))}>
       <FormField optional={opt} id="c-nom" name="nom" label={t('forms.yourName')} autocomplete="name" required />
       <FormField optional={opt} id="c-mail" name="email" label={t('forms.yourEmail')} type="email" autocomplete="email" inputmode="email" required />
       <FormField optional={opt} id="c-msg" name="message" label={t('forms.message')} rows={6} required />
@@ -32,7 +32,10 @@ const msgs = Object.fromEntries(['errRequired', 'errFormat', 'fixErrors', 'sentO
       </div>
       <div class="hidden" aria-hidden="true"><label>{t('forms.honeypot')} <input type="text" name="website_hp" tabindex="-1" autocomplete="off" /></label></div>
       <div id="contact-status" data-status hidden tabindex="-1" role="status"></div>
-      <button type="submit" class="btn-primary">{t('forms.submitContact')}</button>
+      <div class="grid gap-3 sm:grid-cols-2">
+        <button type="submit" class="btn-primary min-h-14 text-base">{t('quick.send')}</button>
+        <button type="button" class="btn-secondary min-h-14 text-base" data-mail>{t('quick.byEmail')}</button>
+      </div>
       <p class="text-sm text-ink-soft">{t('forms.requiredNote')}</p>
     </form>
   </div>

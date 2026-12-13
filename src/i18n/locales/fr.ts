@@ -2,6 +2,19 @@ import type { Dict } from '../index';
 
 /** Langue source. Toute clé ajoutée ici peut être traduite ailleurs ; une clé absente d'une langue retombe sur ce fichier. */
 const fr: Dict = {
+  quick: {
+    mapTitle: "Carte",
+    mapHint: "Les garages sur la carte",
+    contact: "Votre téléphone ou e-mail",
+    message: "Message (ce qu'il faut ajouter ou corriger)",
+    send: "Envoyer",
+    byEmail: "Envoyer par e-mail",
+    photo: "Une photo ? Envoyez-la à",
+    sending: "Envoi en cours…",
+    sent: "Merci, votre demande est envoyée.",
+    failed: "L'envoi n'a pas abouti. Touchez « Envoyer par e-mail ».",
+    mailto: "Votre messagerie s'ouvre : il reste à envoyer le message.",
+  },
   tools: {
     claim: "C'est mon garage / corriger",
     claimIntro: "Vérifiez les informations préremplies, complétez-les puis envoyez votre demande. La fiche de base est gratuite.",

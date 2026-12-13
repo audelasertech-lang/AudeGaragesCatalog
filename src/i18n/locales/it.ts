@@ -2,6 +2,19 @@ import type { Dict } from '../index';
 
 /** Italiano — interfaccia completa. Contenuti editoriali lunghi: francese per impostazione predefinita. Si consiglia la revisione di un madrelingua. */
 const it: Dict = {
+  quick: {
+    mapTitle: "Mappa",
+    mapHint: "Le officine sulla mappa",
+    contact: "Il vostro telefono o e-mail",
+    message: "Messaggio (cosa aggiungere o correggere)",
+    send: "Invia",
+    byEmail: "Invia per e-mail",
+    photo: "Una foto? Inviatela a",
+    sending: "Invio in corso…",
+    sent: "Grazie, la richiesta è stata inviata.",
+    failed: "Invio non riuscito. Toccate «Invia per e-mail».",
+    mailto: "Si apre la posta: resta solo da inviare il messaggio.",
+  },
   tools: {
     claim: "È la mia officina / correggi",
     claimIntro: "Controllate i dati precompilati, completateli e inviate la richiesta. La scheda base è gratuita.",

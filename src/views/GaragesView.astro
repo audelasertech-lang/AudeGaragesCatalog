@@ -23,7 +23,7 @@ const clientCfg = { tag: LOCALE_META[locale].tag, countAll: t.raw('catalog.count
     <p class="mt-3 max-w-2xl text-ink-soft">{t('catalog.intro')}</p>
     <div class="mt-6"><SearchForm locale={locale} live id="filter" /></div>
 
-    <div class="js-only mt-4 flex flex-wrap items-center gap-3" data-map-tools data-msgs={JSON.stringify(mapMsgs)}>
+    <div id="carte" class="js-only scroll-mt-24 mt-4 flex flex-wrap items-center gap-3" data-map-tools data-msgs={JSON.stringify(mapMsgs)}>
       <button type="button" class="btn-primary" data-near>{t('tools.nearMe')}</button>
       <button type="button" class="btn-secondary" aria-expanded="false" aria-controls="map-box" data-map-toggle>{t('tools.map')}</button>
       <p class="text-sm text-ink-soft" role="status" data-near-status></p>

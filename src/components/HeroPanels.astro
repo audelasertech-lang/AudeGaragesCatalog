@@ -13,25 +13,35 @@ const href = (g: Garage) => localizedPath(locale, `/garages/${g.slug}/`);
 const index = Object.fromEntries(garages.map((g) => [g.id, { n: g.name, c: `${communeLabel(t, g.commune)} · ${g.postalCode}`, h: href(g) }]));
 ---
 
-<aside class="grid auto-rows-fr gap-3" aria-label={t('panels.aria')} data-hero-panels>
-  <a href={localizedPath(locale, '/favoris/')} class="card flex h-full min-h-24 items-center gap-4 rounded-2xl p-4 shadow-xl transition hover:ring-azur/50">
-          <span class="flex size-14 shrink-0 items-center justify-center rounded-full bg-sand/60 text-brand">
-            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1-5.4-2.9-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z" /></svg>
+<aside class="grid auto-rows-fr gap-2" aria-label={t('panels.aria')} data-hero-panels>
+  <a href={localizedPath(locale, '/favoris/')} class="card flex h-full items-center gap-3 rounded-2xl px-4 py-3 shadow-xl transition hover:ring-azur/50">
+          <span class="flex size-11 shrink-0 items-center justify-center rounded-full bg-sand/60 text-brand">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1-5.4-2.9-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z" /></svg>
           </span>
           <span class="min-w-0 flex-1">
-            <span class="block text-lg font-bold leading-tight">{t('navigation.favorites')} <span data-fav-count class="font-normal text-ink-soft">(0)</span></span>
-            <span class="mt-1 block text-sm leading-snug text-ink-soft">{t('panels.favHint')}</span>
+            <span class="block text-base font-bold leading-tight">{t('navigation.favorites')} <span data-fav-count class="font-normal text-ink-soft">(0)</span></span>
+            <span class="mt-0.5 block text-xs leading-snug text-ink-soft">{t('panels.favHint')}</span>
+          </span>
+          <svg class="shrink-0 rtl:-scale-x-100" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m9 5 7 7-7 7" /></svg>
+  </a>
+  <a href={`${localizedPath(locale, '/garages/')}?map=1#carte`} class="card flex h-full items-center gap-3 rounded-2xl px-4 py-3 shadow-xl transition hover:ring-azur/50">
+          <span class="flex size-11 shrink-0 items-center justify-center rounded-full bg-sand/60 text-brand">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2zM9 4v14M15 6v14" /></svg>
+          </span>
+          <span class="min-w-0 flex-1">
+            <span class="block text-base font-bold leading-tight">{t('quick.mapTitle')}</span>
+            <span class="mt-0.5 block text-xs leading-snug text-ink-soft">{t('quick.mapHint')}</span>
           </span>
           <svg class="shrink-0 rtl:-scale-x-100" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m9 5 7 7-7 7" /></svg>
   </a>
   <details class="group relative open:z-30">
-    <summary class="card flex h-full min-h-24 items-center gap-4 rounded-2xl p-4 shadow-xl transition hover:ring-azur/50 cursor-pointer list-none">
-          <span class="flex size-14 shrink-0 items-center justify-center rounded-full bg-sand/60 text-brand">
-            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1-5.4-2.9-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z" /></svg>
+    <summary class="card flex h-full items-center gap-3 rounded-2xl px-4 py-3 shadow-xl transition hover:ring-azur/50 cursor-pointer list-none">
+          <span class="flex size-11 shrink-0 items-center justify-center rounded-full bg-sand/60 text-brand">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1-5.4-2.9-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z" /></svg>
           </span>
           <span class="min-w-0 flex-1">
-            <span class="block text-lg font-bold leading-tight">{t('panels.complete')}</span>
-            <span class="mt-1 block text-sm leading-snug text-ink-soft">{t('panels.topHint')}</span>
+            <span class="block text-base font-bold leading-tight">{t('panels.complete')}</span>
+            <span class="mt-0.5 block text-xs leading-snug text-ink-soft">{t('panels.topHint')}</span>
           </span>
           <svg class="shrink-0 transition group-open:rotate-90 rtl:-scale-x-100" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m9 5 7 7-7 7" /></svg>
     </summary>

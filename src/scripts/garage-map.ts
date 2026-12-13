@@ -119,4 +119,6 @@ if (tools) {
     );
   });
   document.addEventListener('garages:filtered', draw);
+  // Depuis la carte « Carte » de l'accueil : ouvrir directement.
+  if (new URLSearchParams(location.search).get('map') === '1') void open().then(() => tools.scrollIntoView());
 }

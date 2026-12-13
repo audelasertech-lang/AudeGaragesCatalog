@@ -63,7 +63,7 @@ const tiers = [1, 2, 3].map((n) => ({ tag: t(`pro.tier${n}Tag`), name: t(`pro.ti
 <script>
   const q = new URLSearchParams(location.search);
   const section = document.getElementById('fiche')!;
-  if (q.get('garage') || q.get('envoye')) {
+  if (q.get('garage')) {
     section.hidden = false;
     const form = document.getElementById('add-form') as HTMLFormElement;
     for (const [param, name] of [['garage', 'nom_garage'], ['adresse', 'adresse'], ['cp', 'code_postal'], ['commune', 'commune']]) {
@@ -71,7 +71,7 @@ const tiers = [1, 2, 3].map((n) => ({ tag: t(`pro.tier${n}Tag`), name: t(`pro.ti
       const el = form.elements.namedItem(name) as HTMLInputElement | HTMLSelectElement | null;
       if (value && el) el.value = value;
     }
-    if (q.get('garage')) form.querySelector<HTMLInputElement>('input[value="correction"]')!.checked = true;
+    if (q.get('garage')) (form.elements.namedItem('demande') as HTMLInputElement).value = 'correction';
     section.scrollIntoView();
   }
 </script>

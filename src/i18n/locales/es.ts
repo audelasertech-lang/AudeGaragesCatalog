@@ -2,6 +2,19 @@ import type { Dict } from '../index';
 
 /** Español — interfaz completa. Contenido editorial largo (servicios, municipios, página de profesionales, textos legales): francés por defecto. Revisión por hablante nativo recomendada. */
 const es: Dict = {
+  quick: {
+    mapTitle: "Mapa",
+    mapHint: "Los talleres en el mapa",
+    contact: "Su teléfono o correo",
+    message: "Mensaje (qué añadir o corregir)",
+    send: "Enviar",
+    byEmail: "Enviar por correo",
+    photo: "¿Una foto? Envíela a",
+    sending: "Enviando…",
+    sent: "Gracias, su solicitud se ha enviado.",
+    failed: "No se pudo enviar. Pulse «Enviar por correo».",
+    mailto: "Se abre su correo: solo falta enviar el mensaje.",
+  },
   tools: {
     claim: "Es mi taller / corregir",
     claimIntro: "Compruebe los datos ya rellenados, complételos y envíe su solicitud. La ficha básica es gratuita.",

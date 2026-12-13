@@ -20,7 +20,7 @@ const topCommunes = [...activeCommunes].sort((a, b) => garagesInCommune(b.slug).
 ---
 
 <BaseLayout locale={locale} path={path} description={t('homepage.subtitle')} overlayHeader>
-  <section class="relative isolate overflow-hidden lg:-mt-[3.75rem]" aria-labelledby="hero-h">
+  <section class="relative isolate overflow-hidden lg:-mt-[calc(4rem+1px)]" aria-labelledby="hero-h">
     <div class="container-page relative z-10 pb-4 pt-10 sm:pt-14 lg:flex lg:min-h-[34rem] lg:items-center lg:justify-between lg:gap-10 lg:py-24">
       <div class="w-full max-w-xl lg:max-w-[40rem]">
         <p class="text-sm font-bold uppercase tracking-widest text-brand">{t('homepage.kicker')}</p>

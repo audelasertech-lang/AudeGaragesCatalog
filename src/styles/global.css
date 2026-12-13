@@ -93,13 +93,10 @@
 .js .nav-toggle { display: inline-flex; }
 [data-theme-toggle] { display: none; }
 .js [data-theme-toggle] { display: inline-flex; }
-#site-nav { display: none; }
-[data-menu-open] #site-nav { display: block; }
-html:not(.js) #site-nav { display: block; }
 @media (min-width: 1024px) {
-  #site-nav { display: block; }
   .js .nav-toggle { display: none; }
 }
+body:has(#mobile-nav[open]) { overflow: hidden; }
 summary::-webkit-details-marker { display: none; }
 
 /* ---------- Hero ---------- */

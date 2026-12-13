@@ -30,6 +30,7 @@ const en: Dict = {
     legalFrOnly: 'This legal page is only available in French.',
   },
   navigation: {
+    close: "Close menu",
     main: 'Main navigation',
     garages: 'Garages',
     communes: 'Towns',
@@ -42,6 +43,7 @@ const en: Dict = {
     logoLabel: 'Garage Aude — home',
   },
   search: {
+    headerPh: "Town, postcode or name…",
     label: 'Search for a garage',
     where: 'Town or postcode',
     wherePh: 'E.g. Carcassonne or 11000',

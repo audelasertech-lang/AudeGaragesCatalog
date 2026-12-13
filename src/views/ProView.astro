@@ -16,6 +16,7 @@ const tiers = [1, 2, 3].map((n) => ({ tag: t(`pro.tier${n}Tag`), name: t(`pro.ti
   <div class="container-page pb-4 pt-4">
     <h1 class="text-4xl font-bold">{t('pro.h1')}</h1>
     <p class="prose-fr mt-3">{t('pro.intro')}</p>
+    <a class="btn-primary mt-6" href={p('/ajouter-un-garage/')}>{t('navigation.addGarage')}</a>
 
     <ul class="mt-8 grid gap-4 md:grid-cols-3">
       {

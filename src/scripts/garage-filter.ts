@@ -27,7 +27,7 @@ if (form) {
     for (const el of cards) {
       const ok =
         (!place || (el.dataset.place ?? '').includes(place)) &&
-        (!name || (el.dataset.name ?? '').includes(name)) &&
+        (!name || (el.dataset.name ?? '').includes(name) || (el.dataset.place ?? '').includes(name)) &&
         (!service.value || (el.dataset.services ?? '').split(' ').includes(service.value));
       el.hidden = !ok;
       if (ok) n++;

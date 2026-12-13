@@ -27,8 +27,8 @@ const it: Dict = {
     imagePlaceholder: 'Foto non disponibile',
     legalFrOnly: 'Questa pagina legale è disponibile solo in francese.',
   },
-  navigation: { main: 'Navigazione principale', garages: 'Officine', communes: 'Comuni', services: 'Servizi', professionals: 'Per i professionisti', addGarage: "Aggiungi un'officina", menu: 'Menu', language: 'Lingua', darkMode: 'Modalità scura', logoLabel: 'Garage Aude — home' },
-  search: { label: "Cerca un'officina", where: 'Comune o codice postale', wherePh: 'Es. Carcassonne o 11000', service: 'Servizio', allServices: 'Tutti i servizi', name: "Nome dell'officina", namePh: "Es. nome dell'officina", submit: 'Cerca' },
+  navigation: { close: "Chiudi menu", main: 'Navigazione principale', garages: 'Officine', communes: 'Comuni', services: 'Servizi', professionals: 'Per i professionisti', addGarage: "Aggiungi un'officina", menu: 'Menu', language: 'Lingua', darkMode: 'Modalità scura', logoLabel: 'Garage Aude — home' },
+  search: { headerPh: "Comune, CAP o nome…", label: "Cerca un'officina", where: 'Comune o codice postale', wherePh: 'Es. Carcassonne o 11000', service: 'Servizio', allServices: 'Tutti i servizi', name: "Nome dell'officina", namePh: "Es. nome dell'officina", submit: 'Cerca' },
   homepage: {
     kicker: "Aude (11) · Occitania · Francia",
     title: "Trova la tua officina nell'Aude.",

@@ -36,6 +36,8 @@ const ar: Dict = {
     "legalFrOnly": "هذه الصفحة القانونية متاحة بالفرنسية فقط."
   },
   "navigation": {
+    dept: "أود · 11",
+    close: "إغلاق القائمة",
     "main": "التنقل الرئيسي",
     "garages": "الورش",
     "communes": "البلديات",
@@ -48,6 +50,7 @@ const ar: Dict = {
     "logoLabel": "Garage Aude — الرئيسية"
   },
   "search": {
+    headerPh: "البلدية أو الرمز البريدي أو الاسم…",
     "label": "البحث عن ورشة",
     "where": "البلدية أو الرمز البريدي",
     "wherePh": "مثال: كاركاسون أو 11000",

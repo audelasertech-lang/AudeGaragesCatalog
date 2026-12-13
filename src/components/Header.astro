@@ -8,42 +8,82 @@ import ThemeToggle from './ThemeToggle.astro';
 interface Props { locale: Locale; path: string; overlay?: boolean }
 const { locale, path, overlay = false } = Astro.props;
 const t = createT(locale);
+const home = localizedPath(locale, '/');
+const garagesHref = localizedPath(locale, '/garages/');
+const links = NAV.map((item) => ({
+  href: localizedPath(locale, item.href),
+  label: t(item.key),
+  current: path.startsWith(item.href) ? ('page' as const) : undefined,
+}));
 ---
 
-<header class="site-header sticky top-0 z-40 border-b border-ink/10 bg-paper/95 backdrop-blur" data-header data-overlay={overlay ? '' : undefined}>
-  <div class="container-page flex flex-wrap items-center gap-x-3 py-2">
-    <a href={localizedPath(locale, '/')} class="order-1 flex items-center gap-2 font-display text-lg font-bold sm:text-xl" aria-label={t('navigation.logoLabel')}>
-      <span class="max-[339px]:sr-only">Garage <span class="text-brand">Aude</span></span>
+<header class="site-header sticky top-0 z-40 border-b border-ink/10 bg-paper/95 backdrop-blur supports-[backdrop-filter]:bg-paper/80" data-header data-overlay={overlay ? '' : undefined}>
+  <div class="container-page flex h-16 items-center gap-3">
+    <a href={home} class="flex shrink-0 items-center gap-2 font-display text-lg font-bold tracking-tight sm:text-xl" aria-label={t('navigation.logoLabel')}>
+      <span>Garage <span class="text-brand">Aude</span></span>
+      <span class="hidden whitespace-nowrap font-sans text-xs font-normal tracking-normal text-ink/60 xl:inline">{t('navigation.dept')}</span>
     </a>
 
-    <nav id="site-nav" aria-label={t('navigation.main')} class="order-4 w-full pb-3 lg:order-2 lg:w-auto lg:flex-1 lg:pb-0 lg:ps-6">
-      <ul class="flex flex-col gap-1 text-sm font-medium lg:flex-row lg:items-center">
-        {
-          NAV.map((item) => (
-            <li>
-              <a
-                href={localizedPath(locale, item.href)}
-                aria-current={path.startsWith(item.href) ? 'page' : undefined}
-                class="flex min-h-11 items-center rounded-full px-3 hover:bg-sand aria-[current=page]:bg-sand aria-[current=page]:font-semibold"
-              >
-                {t(item.key)}
-              </a>
-            </li>
-          ))
-        }
-        <li class="mt-1 lg:ms-auto lg:mt-0">
-          <a href={localizedPath(locale, '/ajouter-un-garage/')} class="btn-primary w-full lg:w-auto">{t('navigation.addGarage')}</a>
-        </li>
-      </ul>
+    <form action={garagesHref} method="get" class="relative hidden min-w-0 max-w-md flex-1 lg:block" role="search">
+      <label for="header-search" class="sr-only">{t('search.label')}</label>
+      <span class="pointer-events-none absolute inset-y-0 start-3 flex items-center text-ink/60">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" /></svg>
+      </span>
+      <input
+        id="header-search"
+        type="search"
+        name="q"
+        placeholder={t('search.headerPh')}
+        class="h-10 w-full rounded-full border border-ink/10 bg-sand/40 pe-4 ps-10 text-sm text-ink transition placeholder:text-ink/60 focus:border-brand/40 focus:bg-paper focus:outline-none focus:ring-2 focus:ring-brand/20"
+        autocomplete="off"
+      />
+    </form>
+
+    <nav class="hidden shrink-0 items-center lg:flex" aria-label={t('navigation.main')}>
+      {
+        links.map((l) => (
+          <a href={l.href} aria-current={l.current} class="whitespace-nowrap rounded-full px-2 py-2 text-sm font-medium text-ink/80 transition hover:bg-sand hover:text-ink aria-[current=page]:bg-sand aria-[current=page]:font-semibold aria-[current=page]:text-ink">
+            {l.label}
+          </a>
+        ))
+      }
     </nav>
 
-    <div class="order-2 ms-auto flex items-center gap-1.5 sm:gap-2 lg:order-3 lg:ms-0">
+    <div class="ms-auto flex shrink-0 items-center gap-1.5 sm:gap-2">
+      <a href={garagesHref} class="tool-btn size-10 min-h-10 min-w-10 px-0 max-[359px]:hidden lg:hidden" aria-label={t('search.label')}>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" /></svg>
+      </a>
       <LangSwitcher locale={locale} path={path} />
       <ThemeToggle locale={locale} />
+      <button type="button" class="nav-toggle tool-btn size-10 min-h-10 min-w-10 px-0 lg:hidden" aria-expanded="false" aria-controls="mobile-nav" aria-haspopup="dialog" data-nav-toggle>
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" /></svg>
+        <span class="sr-only">{t('navigation.menu')}</span>
+      </button>
     </div>
-    <button type="button" class="nav-toggle tool-btn order-3 ms-1.5 sm:ms-2 lg:hidden" aria-expanded="false" aria-controls="site-nav" data-nav-toggle>
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" /></svg>
-      <span class="sr-only">{t('navigation.menu')}</span>
-    </button>
   </div>
 </header>
+
+{/* Hors de <header> : son backdrop-filter enfermerait un élément en position fixe. */}
+<dialog id="mobile-nav" class="m-0 h-dvh max-h-none w-full max-w-none overflow-y-auto bg-paper p-0 text-ink lg:hidden" aria-label={t('navigation.menu')} data-mobile-nav>
+  <div class="flex h-16 items-center justify-between border-b border-ink/10 px-4 sm:px-6">
+    <span class="font-display text-lg font-bold sm:text-xl">Garage <span class="text-brand">Aude</span></span>
+    <button type="button" class="tool-btn size-10 min-h-10 min-w-10 px-0" data-nav-close aria-label={t('navigation.close')}>✕</button>
+  </div>
+  <nav class="flex flex-col gap-1 p-4 sm:px-6" aria-label={t('navigation.main')}>
+    {
+      links.map((l) => (
+        <a href={l.href} aria-current={l.current} class="rounded-xl px-4 py-3 text-base font-medium hover:bg-sand aria-[current=page]:bg-sand aria-[current=page]:font-semibold">
+          {l.label}
+        </a>
+      ))
+    }
+  </nav>
+</dialog>
+
+<noscript>
+  <nav class="border-b border-ink/10 lg:hidden" aria-label={t('navigation.main')}>
+    <div class="container-page flex flex-wrap gap-x-4 py-2 text-sm font-medium">
+      {links.map((l) => <a href={l.href} class="py-2">{l.label}</a>)}
+    </div>
+  </nav>
+</noscript>

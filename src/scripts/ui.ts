@@ -27,12 +27,15 @@ window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', (e)
 // ---- Menu mobile ----
 const header = document.querySelector<HTMLElement>('[data-header]');
 const navToggle = document.querySelector<HTMLButtonElement>('[data-nav-toggle]');
-const setMenu = (open: boolean) => {
-  if (!header || !navToggle) return;
-  header.toggleAttribute('data-menu-open', open);
-  navToggle.setAttribute('aria-expanded', String(open));
-};
-navToggle?.addEventListener('click', () => setMenu(!header?.hasAttribute('data-menu-open')));
+const mobileNav = document.querySelector<HTMLDialogElement>('[data-mobile-nav]');
+// <dialog> modal : Échap, piège à focus et retour du focus sont gérés par le navigateur.
+navToggle?.addEventListener('click', () => {
+  mobileNav?.showModal();
+  navToggle.setAttribute('aria-expanded', 'true');
+});
+mobileNav?.querySelector('[data-nav-close]')?.addEventListener('click', () => mobileNav.close());
+mobileNav?.addEventListener('close', () => navToggle?.setAttribute('aria-expanded', 'false'));
+window.matchMedia('(min-width: 1024px)').addEventListener('change', (e) => { if (e.matches) mobileNav?.close(); });
 
 // Accueil (bureau) : l'en-tête transparent prend un fond plein dès que la page défile.
 if (header?.hasAttribute('data-overlay')) {
@@ -53,7 +56,6 @@ langLinks.forEach((a) => a.addEventListener('click', () => { carryState(); store
 document.addEventListener('keydown', (e) => {
   if (e.key !== 'Escape') return;
   if (langBox?.open) { langBox.open = false; langBox.querySelector('summary')?.focus(); }
-  if (header?.hasAttribute('data-menu-open')) { setMenu(false); navToggle?.focus(); }
 });
 document.addEventListener('click', (e) => {
   if (langBox?.open && !langBox.contains(e.target as Node)) langBox.open = false;

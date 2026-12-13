@@ -33,6 +33,8 @@ const fr: Dict = {
     legalFrOnly: "Cette page juridique n'est disponible qu'en français.",
   },
   navigation: {
+    dept: "Aude · 11",
+    close: "Fermer le menu",
     main: 'Navigation principale',
     garages: 'Garages',
     communes: 'Communes',
@@ -45,6 +47,7 @@ const fr: Dict = {
     logoLabel: 'Garage Aude — accueil',
   },
   search: {
+    headerPh: "Commune, code postal ou nom…",
     label: 'Rechercher un garage',
     where: 'Commune ou code postal',
     wherePh: 'Ex. Carcassonne ou 11000',

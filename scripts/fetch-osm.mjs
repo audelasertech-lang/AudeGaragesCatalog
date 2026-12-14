@@ -1,55 +1,54 @@
 #!/usr/bin/env node
 /**
- * Exporte les garages de l'Aude depuis OpenStreetMap (extrait Geofabrik + osmium) et les rapproche des fiches existantes.
+ * Exporte les garages de l'Aude depuis OpenStreetMap (extrait publié sur data.gouv.fr) et les rapproche des fiches existantes.
  * Ne modifie NI data/garages_import.csv NI le site : les résultats sont à relire dans data/osm/.
  *   raw.json        objets « garage » extraits
  *   candidats.csv   objets OSM rapprochés d'une fiche (match = sur | probable | meme_lieu)
  *   sans_fiche.csv  objets OSM sans fiche correspondante
  *   rapport.md      bilan chiffré
  * Données © les contributeurs d'OpenStreetMap, licence ODbL : attribution obligatoire si publiées.
- * Usage : node scripts/fetch-osm.mjs   (nécessite osmium-tool et curl ; OSM_PBF, OSM_FILE, OSM_OUT pour les tests)
+ * Usage : node scripts/fetch-osm.mjs   (OSM_CSV=fichier.csv et OSM_OUT=dossier pour les tests)
  */
-import { readFileSync, writeFileSync, mkdirSync, mkdtempSync, rmSync } from 'node:fs';
-import { execFileSync } from 'node:child_process';
-import { tmpdir } from 'node:os';
-import { join } from 'node:path';
+import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import { parseCsv, toObjects, stringifyCsv } from './csv.mjs';
 
 const OUT = process.env.OSM_OUT ?? 'data/osm';
-// Extrait quotidien de Geofabrik (les serveurs publics Overpass refusent souvent les requêtes venant de GitHub Actions).
-const PBF_URL = 'https://download.geofabrik.de/europe/france/languedoc-roussillon-latest.osm.pbf';
-const osmium = (...args) => execFileSync('osmium', args, { stdio: ['ignore', 'inherit', 'inherit'] });
+// Extrait « magasins » d'OpenStreetMap publié sur data.gouv.fr (France entière, CSV, points en Web Mercator).
+const CSV_URL = 'https://www.data.gouv.fr/api/1/datasets/r/e13a005c-81e8-427d-a31e-d15b0db6eb57';
+// Colonnes reprises ; le reste (dont les e-mails) n'est pas conservé.
+const KEEP = { shop: 'shop', name: 'name', short_name: 'short_name', alt_name: 'alt_name', operator: 'operator', brand: 'brand', opening_hours: 'opening_hours', 'ref-FR-SIRET': 'ref:FR:SIRET', website: 'website', 'contact-website': 'contact:website', phone: 'phone', 'contact-phone': 'contact:phone', 'addr-housenumber': 'addr:housenumber', 'addr-street': 'addr:street', 'addr-city': 'addr:city', 'addr-postcode': 'addr:postcode' };
+const R = 6378137, DEG = 180 / Math.PI;
 
-/** Télécharge la région, découpe le département 11 et renvoie les objets « garage » avec leur centre. */
-async function download() {
-  if (process.env.OSM_FILE) return JSON.parse(readFileSync(process.env.OSM_FILE, 'utf8'));
-  const tmp = mkdtempSync(join(tmpdir(), 'osm-'));
-  const at = (name) => join(tmp, name);
-  let pbf = process.env.OSM_PBF;
-  if (!pbf) {
-    pbf = at('region.osm.pbf');
-    execFileSync('curl', ['-fL', '--retry', '4', '--retry-delay', '20', '--retry-all-errors', '-A', 'garage-aude-data/1.0', '-o', pbf, PBF_URL], { stdio: 'inherit' });
-  }
-  // Limite officielle du département (relation admin_level=6, ref:INSEE=11).
-  osmium('tags-filter', pbf, 'r/ref:INSEE=11', '-o', at('insee.osm.pbf'));
-  osmium('tags-filter', at('insee.osm.pbf'), 'r/admin_level=6', '-o', at('limite.osm'));
-  osmium('extract', '-s', 'smart', '-p', at('limite.osm'), pbf, '-o', at('aude.osm.pbf'));
-  osmium('tags-filter', at('aude.osm.pbf'), 'nwr/shop=car_repair,tyres,car', '-o', at('garages.osm.pbf'));
-  osmium('export', '-a', 'type,id', at('garages.osm.pbf'), '-o', at('garages.geojson'));
+async function fetchText() {
+  if (process.env.OSM_CSV) return readFileSync(process.env.OSM_CSV, 'utf8');
+  const res = await fetch(CSV_URL, { headers: { 'user-agent': 'garage-aude-data/1.0' }, signal: AbortSignal.timeout(600_000) });
+  if (!res.ok) throw new Error(`HTTP ${res.status} pour ${CSV_URL}`);
+  return res.text();
+}
 
-  const elements = new Map();
-  for (const { geometry, properties } of JSON.parse(readFileSync(at('garages.geojson'), 'utf8')).features) {
-    const { '@type': type, '@id': id, ...tags } = properties;
-    const wanted = ['car_repair', 'tyres'].includes(tags.shop) || (tags.shop === 'car' && tags['service:vehicle:car_repair'] === 'yes');
-    if (!wanted) continue;
-    const points = [geometry.coordinates].flat(Infinity);
-    const xs = points.filter((_, i) => i % 2 === 0), ys = points.filter((_, i) => i % 2 === 1);
-    const mid = (v) => (Math.min(...v) + Math.max(...v)) / 2;
-    elements.set(`${type}/${id}`, { type, id, lat: +mid(ys).toFixed(6), lon: +mid(xs).toFixed(6), tags });
+/**
+ * Garages du département 11. Le fichier n'a pas de colonne département : on garde les codes postaux 11xxx et,
+ * à défaut de code postal, les points à moins de 3 km d'une fiche connue.
+ */
+async function download(known) {
+  const { header, items } = toObjects(parseCsv(await fetchText()));
+  for (const c of ['osm_id', 'osm_type', 'shop', 'name', 'the_geom', 'addr-postcode'])
+    if (!header.includes(c)) throw new Error(`Colonne absente du fichier : ${c}`);
+  const elements = [];
+  let newest = '';
+  for (const r of items) {
+    if (!/(^|;)\s*(car_repair|tyres)\s*(;|$)/.test(r.shop)) continue;
+    const m = /^POINT \((-?[\d.]+) (-?[\d.]+)\)$/.exec(r.the_geom);
+    if (!m) continue;
+    const lon = +((m[1] / R) * DEG).toFixed(6), lat = +((2 * Math.atan(Math.exp(m[2] / R)) - Math.PI / 2) * DEG).toFixed(6);
+    const cp = r['addr-postcode'];
+    if (cp ? !/^11\d{3}$/.test(cp) : !known.some((p) => metres(p, [lat, lon]) <= 3000)) continue;
+    const tags = Object.fromEntries(Object.entries(KEEP).filter(([k]) => r[k]).map(([k, t]) => [t, r[k]]));
+    if (r.osm_timestamp > newest) newest = r.osm_timestamp;
+    elements.push({ type: r.osm_type, id: Math.abs(Number(r.osm_id)), lat, lon, tags });
   }
-  rmSync(tmp, { recursive: true, force: true });
-  if (!elements.size) throw new Error('Aucun garage trouvé : limite du département ou fichier à vérifier.');
-  return { source: PBF_URL, elements: [...elements.values()] };
+  if (!elements.length) throw new Error('Aucun garage trouvé dans le fichier.');
+  return { source: CSV_URL, newest, elements };
 }
 
 // Mots trop courants pour identifier un garage à eux seuls.
@@ -73,11 +72,11 @@ const phone = (t) => {
   return /^0\d{9}$/.test(p) ? p : '';
 };
 
-const data = await download();
+const coords = JSON.parse(readFileSync('src/data/coords.json', 'utf8'));
+const data = await download(Object.values(coords).filter((c) => c[2] === 0).map((c) => [c[0], c[1]]));
 mkdirSync(OUT, { recursive: true });
 writeFileSync(`${OUT}/raw.json`, JSON.stringify(data, null, 1) + '\n');
 
-const coords = JSON.parse(readFileSync('src/data/coords.json', 'utf8'));
 // Les lignes « exclure » (dont les noms de personnes) ne sont jamais rapprochées.
 const fiches = toObjects(parseCsv(readFileSync('data/garages_import.csv', 'utf8'))).items
   .filter((r) => r.status !== 'exclure')
@@ -132,7 +131,7 @@ const by = (m) => rows.filter((r) => r.match === m);
 const fresh = rows.filter((r) => !r.deja_verifiee && r.match !== 'meme_lieu');
 const report = `# Export OpenStreetMap, Aude (${new Date().toISOString().slice(0, 10)})
 
-Données © les contributeurs d'OpenStreetMap (ODbL). Rien n'a été publié.
+Données © les contributeurs d'OpenStreetMap (ODbL), extrait publié sur data.gouv.fr. Modification OSM la plus récente : ${data.newest.slice(0, 10)}. Rien n'a été publié.
 
 | Ensemble | Objets | Téléphone | Site | Horaires |
 |---|---|---|---|---|

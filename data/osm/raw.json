@@ -1,0 +1,780 @@
+{
+ "source": "https://www.data.gouv.fr/api/1/datasets/r/e13a005c-81e8-427d-a31e-d15b0db6eb57",
+ "newest": "2026-09-23T03:52:48Z",
+ "elements": [
+  {
+   "type": "way",
+   "id": 65539706,
+   "lat": 43.073471,
+   "lon": 2.219769,
+   "tags": {
+    "shop": "tyres",
+    "name": "Point S",
+    "operator": "Belotti Pneus",
+    "opening_hours": "Mo-Fr 08:00-12:00, 14:00-18:00; Sa 08:30-12:00",
+    "website": "https://www.points.fr/centre/belotti-pneus-limoux/",
+    "phone": "+33 4 68 11 62 81"
+   }
+  },
+  {
+   "type": "way",
+   "id": 65543468,
+   "lat": 43.045503,
+   "lon": 2.226311,
+   "tags": {
+    "shop": "car_repair",
+    "name": "Concessionnaire Citroën",
+    "operator": "Citroën"
+   }
+  },
+  {
+   "type": "way",
+   "id": 68351041,
+   "lat": 43.203539,
+   "lon": 2.312081,
+   "tags": {
+    "shop": "car_repair",
+    "name": "Feu Vert",
+    "brand": "Feu Vert",
+    "opening_hours": "Mo-Fr 09:00-18:30; Sa 09:00-18:00",
+    "ref:FR:SIRET": "34487046400023",
+    "website": "https://www.feuvert.fr/centres-auto/carcassonne/feu-vert-carcassonne-2/270.html?setcenter=270",
+    "contact:phone": "+33 4 68 47 42 51"
+   }
+  },
+  {
+   "type": "way",
+   "id": 68354303,
+   "lat": 43.230498,
+   "lon": 2.323883,
+   "tags": {
+    "shop": "car_repair",
+    "name": "Scania"
+   }
+  },
+  {
+   "type": "way",
+   "id": 68373337,
+   "lat": 43.234976,
+   "lon": 2.369553,
+   "tags": {
+    "shop": "car_repair",
+    "name": "AD Expert",
+    "operator": "Aldi",
+    "brand": "AD",
+    "opening_hours": "Mo-Fr 08:00-12:00,14:00-18:00",
+    "website": "https://www.ad.fr/garage/garage-pontrougeauto",
+    "phone": "+33 4 68 11 21 21"
+   }
+  },
+  {
+   "type": "way",
+   "id": 68378206,
+   "lat": 43.207412,
+   "lon": 2.385892,
+   "tags": {
+    "shop": "car_repair",
+    "name": "Renault",
+    "brand": "Renault",
+    "phone": "+33 4 68 77 77 68"
+   }
+  },
+  {
+   "type": "way",
+   "id": 91477773,
+   "lat": 43.311633,
+   "lon": 1.967774,
+   "tags": {
+    "shop": "car_repair",
+    "name": "Euromaster",
+    "brand": "Euromaster",
+    "opening_hours": "Mo-Fr 07:45-12:15,13:45-18:00; Sa 08:00-11:30",
+    "website": "https://www.euromaster.fr/centres/occitanie/castelnaudary/euromaster-castelnaudary",
+    "phone": "+33 4 68 94 55 40"
+   }
+  },
+  {
+   "type": "way",
+   "id": 92043230,
+   "lat": 43.162304,
+   "lon": 2.983193,
+   "tags": {
+    "shop": "car_repair",
+    "name": "Feu Vert",
+    "brand": "Feu Vert",
+    "opening_hours": "Mo-Fr 08:30-12:00,14:00-18:00; Sa 09:00-12:00,14:00-18:00",
+    "ref:FR:SIRET": "34040596800017",
+    "contact:website": "https://www.feuvert.fr/centres-auto/narbonne/feu-vert-narbonne/100.html?setcenter=100",
+    "contact:phone": "+33 4 68 41 35 55"
+   }
+  },
+  {
+   "type": "way",
+   "id": 92046664,
+   "lat": 43.162863,
+   "lon": 2.985312,
+   "tags": {
+    "shop": "car_repair",
+    "name": "BMW",
+    "brand": "BMW"
+   }
+  },
+  {
+   "type": "way",
+   "id": 92047505,
+   "lat": 43.161757,
+   "lon": 2.984317,
+   "tags": {
+    "shop": "car_repair",
+    "name": "Citroën",
+    "brand": "Citroën"
+   }
+  },
+  {
+   "type": "way",
+   "id": 92047522,
+   "lat": 43.184001,
+   "lon": 2.996295,
+   "tags": {
+    "shop": "car_repair",
+    "name": "Caballero",
+    "ref:FR:SIRET": "41340022700026",
+    "addr:housenumber": "2 bis",
+    "addr:street": "Rue Bara"
+   }
+  },
+  {
+   "type": "way",
+   "id": 92060302,
+   "lat": 43.162361,
+   "lon": 2.987015,
+   "tags": {
+    "shop": "car_repair",
+    "name": "Mercedes-Benz LG Narbonne",
+    "brand": "Mercedes-Benz"
+   }
+  },
+  {
+   "type": "way",
+   "id": 92087711,
+   "lat": 43.182471,
+   "lon": 2.995351,
+   "tags": {
+    "shop": "tyres",
+    "name": "Narbonne Pneus",
+    "opening_hours": "Mo-Fr 08:00-12:00,14:00-18:00"
+   }
+  },
+  {
+   "type": "way",
+   "id": 92089283,
+   "lat": 43.158346,
+   "lon": 2.985592,
+   "tags": {
+    "shop": "tyres",
+    "name": "Euromaster",
+    "brand": "Euromaster",
+    "opening_hours": "Mo-Fr 08:00-12:00,14:00-18:15; Sa 08:00-12:00",
+    "ref:FR:SIRET": "39252740404100",
+    "website": "https://www.euromaster.fr/centres/occitanie/narbonne/euromaster-narbonne-vehicules-industriels",
+    "phone": "+33 4 68 42 59 80"
+   }
+  },
+  {
+   "type": "way",
+   "id": 92092288,
+   "lat": 43.192638,
+   "lon": 3.015899,
+   "tags": {
+    "shop": "car_repair",
+    "name": "Peugeot",
+    "brand": "Peugeot",
+    "website": "https://concessions.peugeot.fr/narbonne/",
+    "phone": "+33 4 68 32 18 69"
+   }
+  },
+  {
+   "type": "way",
+   "id": 92093522,
+   "lat": 43.168434,
+   "lon": 2.992724,
+   "tags": {
+    "shop": "car_repair",
+    "name": "Garage du Grand Quatourze"
+   }
+  },
+  {
+   "type": "way",
+   "id": 92104354,
+   "lat": 43.184311,
+   "lon": 2.998355,
+   "tags": {
+    "shop": "tyres",
+    "name": "Technic Pneus",
+    "opening_hours": "Mo-Sa 08:30-12:00, Mo-Fr 14:00-18:00",
+    "ref:FR:SIRET": "89849458800020",
+    "addr:housenumber": "18",
+    "addr:street": "Avenue des Pyrenees"
+   }
+  },
+  {
+   "type": "way",
+   "id": 92106588,
+   "lat": 43.155506,
+   "lon": 2.983222,
+   "tags": {
+    "shop": "tyres",
+    "name": "Point S",
+    "opening_hours": "Mo-Fr 08:00-12:00,14:00-18:00",
+    "website": "https://www.points.fr/centre/gastou-pneus-et-fils-narbonne/",
+    "phone": "+33 4 68 11 62 82"
+   }
+  },
+  {
+   "type": "way",
+   "id": 92111273,
+   "lat": 43.1769,
+   "lon": 2.994586,
+   "tags": {
+    "shop": "car_repair",
+    "name": "Midas",
+    "operator": "Midas",
+    "brand": "Midas",
+    "ref:FR:SIRET": "89879785700015",
+    "website": "https://www.midas.fr/",
+    "phone": "+33 4 68 41 42 54",
+    "addr:housenumber": "89",
+    "addr:street": "Avenue du Général Leclerc",
+    "addr:city": "Narbonne",
+    "addr:postcode": "11100"
+   }
+  },
+  {
+   "type": "way",
+   "id": 129328152,
+   "lat": 43.032099,
+   "lon": 2.962698,
+   "tags": {
+    "shop": "car_repair",
+    "name": "Peugeot",
+    "brand": "Peugeot",
+    "website": "https://concessions.peugeot.fr/sigean/",
+    "phone": "+33 4 68 48 20 07"
+   }
+  },
+  {
+   "type": "way",
+   "id": 129335216,
+   "lat": 43.030852,
+   "lon": 2.963463,
+   "tags": {
+    "shop": "car_repair",
+    "name": "Renault",
+    "brand": "Renault",
+    "phone": "+33 4 68 48 21 70"
+   }
+  },
+  {
+   "type": "way",
+   "id": 129335283,
+   "lat": 43.029638,
+   "lon": 2.966618,
+   "tags": {
+    "shop": "car_repair",
+    "name": "Auto Concept"
+   }
+  },
+  {
+   "type": "way",
+   "id": 145045996,
+   "lat": 43.088317,
+   "lon": 2.704253,
+   "tags": {
+    "shop": "car_repair",
+    "name": "Saint-Laurent Auto-Agri",
+    "opening_hours": "Mo-Fr 08:00-12:00,14:00-18:00; Sa 08:00-12:00",
+    "ref:FR:SIRET": "34896472700039",
+    "website": "https://saint-laurent-auto.com/",
+    "phone": "+33 4 68 44 00 36",
+    "addr:housenumber": "69",
+    "addr:street": "Avenue de Narbonne",
+    "addr:city": "Saint-Laurent-de-la-Cabrerisse",
+    "addr:postcode": "11220"
+   }
+  },
+  {
+   "type": "way",
+   "id": 149151237,
+   "lat": 43.227244,
+   "lon": 3.048086,
+   "tags": {
+    "shop": "car_repair",
+    "name": "Centre auto Coursan",
+    "ref:FR:SIRET": "93930776500015",
+    "addr:housenumber": "54",
+    "addr:street": "Rue Gustave Eiffel"
+   }
+  },
+  {
+   "type": "way",
+   "id": 199977259,
+   "lat": 43.229991,
+   "lon": 2.924425,
+   "tags": {
+    "shop": "tyres",
+    "name": "Sanz Pneus",
+    "opening_hours": "Mo-Tu 08:00-19:00, Sa 09:00-12:00",
+    "phone": "+33 468 33 77 42"
+   }
+  },
+  {
+   "type": "way",
+   "id": 204986843,
+   "lat": 43.21457,
+   "lon": 2.857988,
+   "tags": {
+    "shop": "car_repair",
+    "brand": "Renault"
+   }
+  },
+  {
+   "type": "way",
+   "id": 217592310,
+   "lat": 43.155891,
+   "lon": 2.982143,
+   "tags": {
+    "shop": "car_repair",
+    "name": "Renault Occasion",
+    "operator": "Languedoc Automobile",
+    "brand": "Renault"
+   }
+  },
+  {
+   "type": "way",
+   "id": 217668460,
+   "lat": 43.159799,
+   "lon": 2.972977,
+   "tags": {
+    "shop": "car_repair",
+    "name": "Renault Trucks",
+    "operator": "Aude Poids Lourd",
+    "brand": "Renault Trucks"
+   }
+  },
+  {
+   "type": "way",
+   "id": 217957863,
+   "lat": 43.18655,
+   "lon": 2.991473,
+   "tags": {
+    "shop": "car_repair",
+    "name": "Garage Tondello et Garcia",
+    "opening_hours": "Mo-Sa 08:00-12:00,14:00-18:00"
+   }
+  },
+  {
+   "type": "way",
+   "id": 221481843,
+   "lat": 43.280102,
+   "lon": 2.591984,
+   "tags": {
+    "shop": "car_repair",
+    "name": "Garage Alexandre",
+    "brand": "Renault"
+   }
+  },
+  {
+   "type": "way",
+   "id": 235835465,
+   "lat": 43.218187,
+   "lon": 2.848183,
+   "tags": {
+    "shop": "car_repair",
+    "name": "Garage MM",
+    "opening_hours": "Mo-Fr 08:00-12:00,14:00-18:00",
+    "ref:FR:SIRET": "50490180200018",
+    "phone": "+33 4 68 91 37 50"
+   }
+  },
+  {
+   "type": "way",
+   "id": 235836376,
+   "lat": 43.218402,
+   "lon": 2.847492,
+   "tags": {
+    "shop": "car_repair",
+    "name": "Le Pneu Futé",
+    "ref:FR:SIRET": "49266007100019",
+    "phone": "+33 4 68 90 43 88"
+   }
+  },
+  {
+   "type": "way",
+   "id": 236703787,
+   "lat": 42.932659,
+   "lon": 2.989918,
+   "tags": {
+    "shop": "car_repair",
+    "name": "Garage Pascal frères",
+    "brand": "Renault",
+    "phone": "+33 4 68 45 78 10"
+   }
+  },
+  {
+   "type": "way",
+   "id": 237198873,
+   "lat": 43.269501,
+   "lon": 2.395156,
+   "tags": {
+    "shop": "car_repair",
+    "name": "Peugeot",
+    "operator": "SARL Rodriguez",
+    "brand": "Peugeot",
+    "opening_hours": "Mo-Fr 07:30-12:00,14:00-19:00",
+    "website": "https://concessions.peugeot.fr/conques-sur-orbiel",
+    "phone": "+33 4 68 77 07 89",
+    "addr:street": "Rue Franc Desplas",
+    "addr:city": "Conques-sur-Orbiel",
+    "addr:postcode": "11600"
+   }
+  },
+  {
+   "type": "way",
+   "id": 238851743,
+   "lat": 42.936364,
+   "lon": 2.234792,
+   "tags": {
+    "shop": "car_repair",
+    "name": "First Stop, Haute Vallée Pneus",
+    "brand": "First Stop"
+   }
+  },
+  {
+   "type": "way",
+   "id": 239476599,
+   "lat": 42.933574,
+   "lon": 2.205654,
+   "tags": {
+    "shop": "car_repair",
+    "name": "Garage Bruneton"
+   }
+  },
+  {
+   "type": "way",
+   "id": 254922348,
+   "lat": 42.903171,
+   "lon": 3.037152,
+   "tags": {
+    "shop": "car_repair",
+    "name": "Garage de l'Étang",
+    "ref:FR:SIRET": "40208058400012"
+   }
+  },
+  {
+   "type": "way",
+   "id": 270284878,
+   "lat": 42.920555,
+   "lon": 2.21311,
+   "tags": {
+    "shop": "car_repair",
+    "name": "Carrosserie"
+   }
+  },
+  {
+   "type": "way",
+   "id": 275649132,
+   "lat": 43.124043,
+   "lon": 2.294416,
+   "tags": {
+    "shop": "car_repair",
+    "name": "Auto Primo",
+    "brand": "AUTOPRIMO",
+    "opening_hours": "Mo-Fr 08:00-12:00,14:00-17:00",
+    "phone": "+33 6 04 44 93 40",
+    "addr:housenumber": "100",
+    "addr:street": "Avenue des Carrassiers",
+    "addr:city": "Rouffiac-d'Aude",
+    "addr:postcode": "11250"
+   }
+  },
+  {
+   "type": "way",
+   "id": 278163737,
+   "lat": 42.99477,
+   "lon": 2.969826,
+   "tags": {
+    "shop": "car_repair"
+   }
+  },
+  {
+   "type": "way",
+   "id": 279449019,
+   "lat": 43.271553,
+   "lon": 2.361191,
+   "tags": {
+    "shop": "car_repair",
+    "name": "Garage du Cabardes",
+    "opening_hours": "Mo-Fr 08:00-12:00,14:00-18:00",
+    "phone": "+33 4 68 10 07 75",
+    "addr:housenumber": "5"
+   }
+  },
+  {
+   "type": "way",
+   "id": 361243006,
+   "lat": 43.360765,
+   "lon": 2.302138,
+   "tags": {
+    "shop": "car_repair",
+    "name": "Garage Meric"
+   }
+  },
+  {
+   "type": "way",
+   "id": 535162505,
+   "lat": 43.0743,
+   "lon": 2.225135,
+   "tags": {
+    "shop": "car_repair",
+    "name": "Etape Auto"
+   }
+  },
+  {
+   "type": "node",
+   "id": 611074082,
+   "lat": 42.939013,
+   "lon": 2.244163,
+   "tags": {
+    "shop": "car_repair",
+    "name": "LC Auto Services"
+   }
+  },
+  {
+   "type": "way",
+   "id": 683699413,
+   "lat": 43.028066,
+   "lon": 2.992877,
+   "tags": {
+    "shop": "car_repair",
+    "name": "Garage Quillet Dimitri",
+    "opening_hours": "Mo-Th 08:00-12:00,14:00-18:00; Fr 08:00-12:00,14:00-17:00; PH closed"
+   }
+  },
+  {
+   "type": "way",
+   "id": 832323493,
+   "lat": 43.312039,
+   "lon": 2.871717,
+   "tags": {
+    "shop": "car_repair",
+    "name": "Garage automobile Montagné",
+    "opening_hours": "Mo-Fr 08:00-12:00,14:00-18:30",
+    "ref:FR:SIRET": "50396830700028",
+    "website": "https://www.garage-montagne.fr/",
+    "phone": "+33 4 68 46 10 01",
+    "addr:housenumber": "2",
+    "addr:street": "ZA de la Gare",
+    "addr:city": "Bize-Minervois",
+    "addr:postcode": "11120"
+   }
+  },
+  {
+   "type": "node",
+   "id": 941300889,
+   "lat": 43.357415,
+   "lon": 1.81913,
+   "tags": {
+    "shop": "car_repair",
+    "name": "Agri-Auto Sarl",
+    "brand": "Citroën",
+    "ref:FR:SIRET": "38411062300012",
+    "addr:housenumber": "399",
+    "addr:street": "Voie d'Aquitaine"
+   }
+  },
+  {
+   "type": "way",
+   "id": 976004996,
+   "lat": 43.301408,
+   "lon": 1.954599,
+   "tags": {
+    "shop": "car_repair",
+    "name": "Roady",
+    "brand": "Roady",
+    "opening_hours": "Mo-Fr 08:30-12:30,14:00-18:30; Sa 09:00-12:00,14:00-18:00",
+    "website": "https://www.roady.fr/castelnaudary.html",
+    "phone": "+33 4 81 68 97 38"
+   }
+  },
+  {
+   "type": "node",
+   "id": 1051341537,
+   "lat": 42.894042,
+   "lon": 2.193322,
+   "tags": {
+    "shop": "tyres",
+    "name": "Alliance Tire Company",
+    "brand": "Alliance",
+    "addr:street": "ZA Plage Sud",
+    "addr:city": "Quillan",
+    "addr:postcode": "11500"
+   }
+  },
+  {
+   "type": "node",
+   "id": 1051341591,
+   "lat": 42.877525,
+   "lon": 2.183187,
+   "tags": {
+    "shop": "car_repair",
+    "name": "Peugeot",
+    "operator": "Garage Roosli",
+    "brand": "Peugeot",
+    "website": "https://concessions.peugeot.fr/quillan/",
+    "phone": "+33 4 68 20 01 01",
+    "addr:housenumber": "4",
+    "addr:street": "Boulevard Charles de Gaulle",
+    "addr:city": "Quillan",
+    "addr:postcode": "11500"
+   }
+  },
+  {
+   "type": "node",
+   "id": 1051460570,
+   "lat": 42.879384,
+   "lon": 2.178705,
+   "tags": {
+    "shop": "car_repair",
+    "name": "Garage Bordas",
+    "addr:street": "Route de Foix",
+    "addr:city": "Quillan",
+    "addr:postcode": "11500"
+   }
+  },
+  {
+   "type": "node",
+   "id": 1051672184,
+   "lat": 42.887324,
+   "lon": 2.19306,
+   "tags": {
+    "shop": "car_repair",
+    "name": "Renault",
+    "operator": "Garage de la Haute Vallée",
+    "brand": "Renault",
+    "phone": "+33 4 68 20 06 66",
+    "addr:street": "Route de Carcassonne",
+    "addr:city": "Quillan",
+    "addr:postcode": "11500"
+   }
+  },
+  {
+   "type": "node",
+   "id": 1051672228,
+   "lat": 42.887822,
+   "lon": 2.193495,
+   "tags": {
+    "shop": "car_repair",
+    "name": "Carrosserie des 3 Quilles",
+    "addr:housenumber": "1",
+    "addr:street": "Impasse de la Résidence du Stade",
+    "addr:city": "Quillan",
+    "addr:postcode": "11500"
+   }
+  },
+  {
+   "type": "node",
+   "id": 1114781593,
+   "lat": 43.336534,
+   "lon": 1.834684,
+   "tags": {
+    "shop": "car_repair",
+    "name": "Carrosserie Granier"
+   }
+  },
+  {
+   "type": "node",
+   "id": 1182913539,
+   "lat": 42.987812,
+   "lon": 2.974863,
+   "tags": {
+    "shop": "car_repair",
+    "name": "Agri Auto"
+   }
+  },
+  {
+   "type": "node",
+   "id": 1395157946,
+   "lat": 43.048891,
+   "lon": 2.219939,
+   "tags": {
+    "shop": "car_repair",
+    "name": "Générale Automobile"
+   }
+  },
+  {
+   "type": "node",
+   "id": 1395159966,
+   "lat": 43.048797,
+   "lon": 2.220395,
+   "tags": {
+    "shop": "car_repair",
+    "name": "Midi Pneu"
+   }
+  },
+  {
+   "type": "node",
+   "id": 1396127550,
+   "lat": 43.044744,
+   "lon": 2.225543,
+   "tags": {
+    "shop": "car_repair",
+    "name": "avatacar",
+    "brand": "Peugeot",
+    "website": "https://concessions.peugeot.fr/limoux",
+    "phone": "+33 4 68 31 06 00"
+   }
+  },
+  {
+   "type": "node",
+   "id": 1466673234,
+   "lat": 43.226345,
+   "lon": 2.625939,
+   "tags": {
+    "shop": "car_repair"
+   }
+  },
+  {
+   "type": "node",
+   "id": 1482563993,
+   "lat": 43.235427,
+   "lon": 2.368708,
+   "tags": {
+    "shop": "car_repair",
+    "name": "Roady",
+    "brand": "Roady",
+    "opening_hours": "Mo-Sa 09:00-19:00",
+    "website": "https://www.roady.fr/carcassonne.html",
+    "phone": "+33 4 81 68 97 52"
+   }
+  },
+  {
+   "type": "node",
+   "id": 1550370864,
+   "lat": 43.25364,
+   "lon": 2.176479,
+   "tags": {
+    "shop": "car_repair",
+    "name": "garage Salles"
+   }
+  },
+  {
+   "type": "node",
+   "id": 1877447720,
+   "lat": 43.199135,
+   "lon": 1.742387,
+   "tags": {
+    "shop": "car_repair"
+   }
+  }
+ ]
+}

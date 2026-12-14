@@ -1,0 +1,26 @@
+match,distance_m,deja_verifiee,siret,fiche_name,osm_name,commune_name,address,osm_address,phone,website,opening_hours_osm,osm_url
+sur,1,,83994205900016,CARROSSERIE DES 3 QUILLES,Carrosserie des 3 Quilles,Quillan,Za du Stade Av Francois Mitterrand,1 Impasse de la Résidence du Stade,,,,https://www.openstreetmap.org/node/1051672228
+sur,6,,89879785700015,MIDAS,Midas,Narbonne,89 Avenue du General Leclerc,89 Avenue du Général Leclerc,0468414254,https://www.midas.fr/,,https://www.openstreetmap.org/way/92111273
+sur,6,oui,40208058400012,Garage de l'Étang,Garage de l'Étang,Leucate,Za Zone Artisanale,,,,,https://www.openstreetmap.org/way/254922348
+sur,8,,51198197900012,GARAGE ROOSLI,Peugeot,Quillan,4 Bd Charles de Gaulle,4 Boulevard Charles de Gaulle,0468200101,https://concessions.peugeot.fr/quillan/,,https://www.openstreetmap.org/node/1051341591
+sur,12,,93930776500015,CENTRE AUTO COURSAN,Centre auto Coursan,Coursan,54 Rue Gustave Eiffel,54 Rue Gustave Eiffel,,,,https://www.openstreetmap.org/way/149151237
+sur,13,,44266931300011,GARAGE RODRIGUEZ,Peugeot,Conques-sur-Orbiel,Rte de Salsigne,Rue Franc Desplas,0468770789,https://concessions.peugeot.fr/conques-sur-orbiel,"Mo-Fr 07:30-12:00,14:00-19:00",https://www.openstreetmap.org/way/237198873
+sur,16,,84985719800014,GARAGE DU CABARDES,Garage du Cabardes,Villegailhenc,5 Chemin de la Castellanie,5,0468100775,,"Mo-Fr 08:00-12:00,14:00-18:00",https://www.openstreetmap.org/way/279449019
+sur,18,,99472750100011,LE PNEU FUTE,Le Pneu Futé,Canet,7 Rue des Artisans,,0468904388,,,https://www.openstreetmap.org/way/235836376
+sur,21,,34896472700039,SAINT LAURENT AUTO-AGRI,Saint-Laurent Auto-Agri,Saint-Laurent-de-la-Cabrerisse,69 Avenue de Narbonne,69 Avenue de Narbonne,0468440036,https://saint-laurent-auto.com/,"Mo-Fr 08:00-12:00,14:00-18:00; Sa 08:00-12:00",https://www.openstreetmap.org/way/145045996
+sur,23,,42859445100026,ROADY,Roady,Carcassonne,Zone Industrielle du Pont Rouge,,0481689752,https://www.roady.fr/carcassonne.html,Mo-Sa 09:00-19:00,https://www.openstreetmap.org/node/1482563993
+sur,53,,38411062300012,SARL AGRI AUTO,Agri-Auto Sarl,Montferrand,399 Voie d'Aquitaine,399 Voie d'Aquitaine,,,,https://www.openstreetmap.org/node/941300889
+sur,467,,50396830700028,GARAGE MONTAGNE,Garage automobile Montagné,Bize-Minervois,Lieudit la Teyre Haute 2 Za de la Gare,2 ZA de la Gare,0468461001,https://www.garage-montagne.fr/,"Mo-Fr 08:00-12:00,14:00-18:30",https://www.openstreetmap.org/way/832323493
+sur,315,,50490180200018,CARROSSERIE M.M.,Garage MM,Canet,Zone Artisanale de Canet Avenue de Lezignan,,0468913750,,"Mo-Fr 08:00-12:00,14:00-18:00",https://www.openstreetmap.org/way/235835465
+probable,1095,oui,52973496400024,LC Auto Services,LC Auto Services,Couiza,Route des Pyrenees,,,,,https://www.openstreetmap.org/node/611074082
+probable,304,,43816879100012,SOCIETE D EXPLOITATION DE LA CARROSSERIE GRANIER,Carrosserie Granier,Labastide-d'Anjou,L'Aubit,,,,,https://www.openstreetmap.org/node/1114781593
+probable,1413,,79846486300025,S.AUTO,Point S,Limoux,11 Avenue Camille Bouche,,0468116281,https://www.points.fr/centre/belotti-pneus-limoux/,"Mo-Fr 08:00-12:00, 14:00-18:00; Sa 08:30-12:00",https://www.openstreetmap.org/way/65539706
+meme_lieu,11,,75279919700039,GARAGE AUTO 11,Auto Concept,Sigean,28 Route de Fraisse,,,,,https://www.openstreetmap.org/way/129335283
+meme_lieu,11,,39931478000012,ELECTRO-DIESEL QUILLANAIS,Garage Bordas,Quillan,Rte de Foix,Route de Foix,,,,https://www.openstreetmap.org/node/1051460570
+meme_lieu,16,,75321389100017,GARAGE DE CATALOGNE,avatacar,Limoux,Avenue de Catalogne,,0468310600,https://concessions.peugeot.fr/limoux,,https://www.openstreetmap.org/node/1396127550
+meme_lieu,19,,94454476600016,GARAGE ROSIERES ANTHONY,Garage Quillet Dimitri,Sigean,6 Rue Jean Cocteau,,,,"Mo-Th 08:00-12:00,14:00-18:00; Fr 08:00-12:00,14:00-17:00; PH closed",https://www.openstreetmap.org/way/683699413
+meme_lieu,21,,44945634200012,CACCIA AUTOMOBILES,Peugeot,Sigean,Z.a.c le Peyrou 21 Rue du Peyrou,,0468482007,https://concessions.peugeot.fr/sigean/,,https://www.openstreetmap.org/way/129328152
+meme_lieu,25,,51413167100018,GARAGE JANSANA,Peugeot,Narbonne,Angle Rue d'Aoste 1 Rue Laglere,,0468321869,https://concessions.peugeot.fr/narbonne/,,https://www.openstreetmap.org/way/92092288
+meme_lieu,26,,84480054000016,BELPECH AUTOMOBILE,,Belpech,602 Avenue du Pont de l'Hers,,,,,https://www.openstreetmap.org/node/1877447720
+meme_lieu,38,,10359452900010,GARAGE DES CORBIERES,,Roquefort-des-Corbieres,1 Deferrecaval,,,,,https://www.openstreetmap.org/way/278163737
+meme_lieu,39,,88521394200018,LOC'CITAN,Euromaster,Castelnaudary,94 Avenue Monseigneur de Langle,,0468945540,https://www.euromaster.fr/centres/occitanie/castelnaudary/euromaster-castelnaudary,"Mo-Fr 07:45-12:15,13:45-18:00; Sa 08:00-11:30",https://www.openstreetmap.org/way/91477773

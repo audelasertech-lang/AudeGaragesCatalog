@@ -1,53 +1,55 @@
 #!/usr/bin/env node
 /**
- * Exporte les garages de l'Aude depuis OpenStreetMap (API Overpass) et les rapproche des fiches existantes.
+ * Exporte les garages de l'Aude depuis OpenStreetMap (extrait Geofabrik + osmium) et les rapproche des fiches existantes.
  * Ne modifie NI data/garages_import.csv NI le site : les résultats sont à relire dans data/osm/.
- *   raw.json        réponse brute d'Overpass
+ *   raw.json        objets « garage » extraits
  *   candidats.csv   objets OSM rapprochés d'une fiche (match = sur | probable | meme_lieu)
  *   sans_fiche.csv  objets OSM sans fiche correspondante
  *   rapport.md      bilan chiffré
  * Données © les contributeurs d'OpenStreetMap, licence ODbL : attribution obligatoire si publiées.
- * Usage : node scripts/fetch-osm.mjs   (OSM_FILE=fichier.json et OSM_OUT=dossier pour les tests)
+ * Usage : node scripts/fetch-osm.mjs   (nécessite osmium-tool et curl ; OSM_PBF, OSM_FILE, OSM_OUT pour les tests)
  */
-import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
+import { readFileSync, writeFileSync, mkdirSync, mkdtempSync, rmSync } from 'node:fs';
+import { execFileSync } from 'node:child_process';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
 import { parseCsv, toObjects, stringifyCsv } from './csv.mjs';
 
 const OUT = process.env.OSM_OUT ?? 'data/osm';
-const ENDPOINTS = ['https://overpass-api.de/api/interpreter', 'https://overpass.private.coffee/api/interpreter'];
-const QUERY = `[out:json][timeout:180];
-area["ISO3166-2"="FR-11"]["admin_level"="6"]->.aude;
-(
-  nwr["shop"="car_repair"](area.aude);
-  nwr["shop"="tyres"](area.aude);
-  nwr["shop"="car"]["service:vehicle:car_repair"="yes"](area.aude);
-);
-out center tags;`;
-const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+// Extrait quotidien de Geofabrik (les serveurs publics Overpass refusent souvent les requêtes venant de GitHub Actions).
+const PBF_URL = 'https://download.geofabrik.de/europe/france/languedoc-roussillon-latest.osm.pbf';
+const osmium = (...args) => execFileSync('osmium', args, { stdio: ['ignore', 'inherit', 'inherit'] });
 
+/** Télécharge la région, découpe le département 11 et renvoie les objets « garage » avec leur centre. */
 async function download() {
   if (process.env.OSM_FILE) return JSON.parse(readFileSync(process.env.OSM_FILE, 'utf8'));
-  let last;
-  for (let attempt = 0; attempt < 6; attempt++) {
-    const url = ENDPOINTS[attempt % ENDPOINTS.length];
-    try {
-      const res = await fetch(url, {
-        method: 'POST',
-        headers: { 'user-agent': 'garage-aude-data/1.0 (+https://github.com/audelasertech-lang/AudeGaragesCatalog)' },
-        body: new URLSearchParams({ data: QUERY }),
-        signal: AbortSignal.timeout(240_000),
-      });
-      if (!res.ok) throw new Error(`HTTP ${res.status}`);
-      const json = await res.json();
-      // Overpass répond 200 avec un champ « remark » quand la requête a été interrompue.
-      if (json.remark || !json.elements?.length) throw new Error(json.remark ?? 'réponse vide');
-      return json;
-    } catch (e) {
-      last = `${url} : ${e.message}`;
-      console.error(`Échec (${last}), nouvel essai…`);
-      await sleep(15_000 * (attempt + 1));
-    }
+  const tmp = mkdtempSync(join(tmpdir(), 'osm-'));
+  const at = (name) => join(tmp, name);
+  let pbf = process.env.OSM_PBF;
+  if (!pbf) {
+    pbf = at('region.osm.pbf');
+    execFileSync('curl', ['-fL', '--retry', '4', '--retry-delay', '20', '--retry-all-errors', '-A', 'garage-aude-data/1.0', '-o', pbf, PBF_URL], { stdio: 'inherit' });
   }
-  throw new Error(`Overpass indisponible. Dernière erreur : ${last}`);
+  // Limite officielle du département (relation admin_level=6, ref:INSEE=11).
+  osmium('tags-filter', pbf, 'r/ref:INSEE=11', '-o', at('insee.osm.pbf'));
+  osmium('tags-filter', at('insee.osm.pbf'), 'r/admin_level=6', '-o', at('limite.osm'));
+  osmium('extract', '-s', 'smart', '-p', at('limite.osm'), pbf, '-o', at('aude.osm.pbf'));
+  osmium('tags-filter', at('aude.osm.pbf'), 'nwr/shop=car_repair,tyres,car', '-o', at('garages.osm.pbf'));
+  osmium('export', '-a', 'type,id', at('garages.osm.pbf'), '-o', at('garages.geojson'));
+
+  const elements = new Map();
+  for (const { geometry, properties } of JSON.parse(readFileSync(at('garages.geojson'), 'utf8')).features) {
+    const { '@type': type, '@id': id, ...tags } = properties;
+    const wanted = ['car_repair', 'tyres'].includes(tags.shop) || (tags.shop === 'car' && tags['service:vehicle:car_repair'] === 'yes');
+    if (!wanted) continue;
+    const points = [geometry.coordinates].flat(Infinity);
+    const xs = points.filter((_, i) => i % 2 === 0), ys = points.filter((_, i) => i % 2 === 1);
+    const mid = (v) => (Math.min(...v) + Math.max(...v)) / 2;
+    elements.set(`${type}/${id}`, { type, id, lat: +mid(ys).toFixed(6), lon: +mid(xs).toFixed(6), tags });
+  }
+  rmSync(tmp, { recursive: true, force: true });
+  if (!elements.size) throw new Error('Aucun garage trouvé : limite du département ou fichier à vérifier.');
+  return { source: PBF_URL, elements: [...elements.values()] };
 }
 
 // Mots trop courants pour identifier un garage à eux seuls.

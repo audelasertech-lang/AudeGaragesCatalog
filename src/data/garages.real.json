@@ -1345,17 +1345,23 @@
   },
   {
     "id": "g-84874950300019",
-    "name": "CARROSSERIE DES PYRENEES",
-    "slug": "carrosserie-des-pyrenees-narbonne",
+    "name": "Carrosserie AD des Pyrénées",
+    "slug": "carrosserie-ad-des-pyrenees-narbonne",
     "commune": "narbonne",
     "address": "25 Avenue du Champ de Mars",
     "postalCode": "11100",
-    "services": [],
-    "source": "Annuaire officiel des entreprises (SIRENE)",
-    "lastVerifiedAt": "2026-12-05",
+    "website": "https://www.ad.fr/garage/ad-carrosserie-des-pyrenees",
+    "services": [
+      "carrosserie",
+      "freinage",
+      "pneumatiques",
+      "diagnostic"
+    ],
+    "description": "Carrosserie du réseau AD : carrosserie et peinture, vitrage, freinage, pneus et diagnostic.",
+    "source": "Site officiel du garage",
+    "lastVerifiedAt": "2026-12-14",
     "listingType": "free",
-    "siret": "84874950300019",
-    "unverified": true
+    "siret": "84874950300019"
   },
   {
     "id": "g-93000722400015",
@@ -7736,6 +7742,164 @@
     "description": "Mécanique et entretien toutes marques, diagnostic électronique, distribution, révision, vidange et pneumatiques ; vente de véhicules d'occasion.",
     "source": "Site officiel du garage",
     "lastVerifiedAt": "2026-12-07",
+    "listingType": "free"
+  },
+  {
+    "id": "g-point-s-gastou-pneus-et-fils-narbonne-narbonne",
+    "name": "Point S Gastou Pneus et Fils Narbonne",
+    "slug": "point-s-gastou-pneus-et-fils-narbonne-narbonne",
+    "commune": "narbonne",
+    "address": "Rue Delamare Bouteville",
+    "postalCode": "11100",
+    "phone": "0468116282",
+    "website": "https://www.points.fr/centre/gastou-pneus-et-fils-narbonne/",
+    "services": [
+      "entretien-revision",
+      "vidange",
+      "pneumatiques",
+      "freinage"
+    ],
+    "openingHours": {
+      "lun": [
+        "08:00–12:00",
+        "14:00–18:00"
+      ],
+      "mar": [
+        "08:00–12:00",
+        "14:00–18:00"
+      ],
+      "mer": [
+        "08:00–12:00",
+        "14:00–18:00"
+      ],
+      "jeu": [
+        "08:00–12:00",
+        "14:00–18:00"
+      ],
+      "ven": [
+        "08:00–12:00",
+        "14:00–18:00"
+      ],
+      "sam": "ferme",
+      "dim": "ferme"
+    },
+    "description": "Centre Point S : pneus, révision, vidange et mécanique pour véhicules légers, industriels, agricoles et poids lourds.",
+    "source": "Site officiel du garage",
+    "lastVerifiedAt": "2026-12-14",
+    "listingType": "free"
+  },
+  {
+    "id": "g-point-s-belotti-pneus-limoux",
+    "name": "Point S Belotti Pneus",
+    "slug": "point-s-belotti-pneus-limoux",
+    "commune": "limoux",
+    "address": "Route de Carcassonne",
+    "postalCode": "11300",
+    "phone": "0468116281",
+    "website": "https://www.points.fr/?p=2610",
+    "services": [
+      "entretien-revision",
+      "vidange",
+      "pneumatiques"
+    ],
+    "openingHours": {
+      "lun": [
+        "08:00–12:00",
+        "14:00–18:00"
+      ],
+      "mar": [
+        "08:00–12:00",
+        "14:00–18:00"
+      ],
+      "mer": [
+        "08:00–12:00",
+        "14:00–18:00"
+      ],
+      "jeu": [
+        "08:00–12:00",
+        "14:00–18:00"
+      ],
+      "ven": [
+        "08:00–12:00",
+        "14:00–18:00"
+      ],
+      "sam": [
+        "08:30–12:00"
+      ],
+      "dim": "ferme"
+    },
+    "description": "Centre Point S : pneus, révision, vidange et mécanique pour véhicules légers, industriels, agricoles et poids lourds.",
+    "source": "Site officiel du garage",
+    "lastVerifiedAt": "2026-12-14",
+    "listingType": "free"
+  },
+  {
+    "id": "g-point-s-gastou-pneus-et-fils-carcassonne-carcassonne",
+    "name": "Point S Gastou Pneus et Fils Carcassonne",
+    "slug": "point-s-gastou-pneus-et-fils-carcassonne-carcassonne",
+    "commune": "carcassonne",
+    "address": "4 rue Nicéphore Niépce",
+    "postalCode": "11000",
+    "phone": "0468253542",
+    "website": "https://www.points.fr/?p=2640",
+    "services": [
+      "entretien-revision",
+      "vidange",
+      "pneumatiques",
+      "freinage",
+      "climatisation",
+      "distribution-embrayage"
+    ],
+    "openingHours": {
+      "lun": [
+        "08:00–12:00",
+        "14:00–18:30"
+      ],
+      "mar": [
+        "08:00–12:00",
+        "14:00–18:30"
+      ],
+      "mer": [
+        "08:00–12:00",
+        "14:00–18:30"
+      ],
+      "jeu": [
+        "08:00–12:00",
+        "14:00–18:30"
+      ],
+      "ven": [
+        "08:00–12:00",
+        "14:00–18:30"
+      ],
+      "sam": [
+        "08:30–12:00"
+      ],
+      "dim": "ferme"
+    },
+    "description": "Centre Point S : entretien, pneus, freinage, climatisation, distribution et embrayage.",
+    "source": "Site officiel du garage",
+    "lastVerifiedAt": "2026-12-14",
+    "listingType": "free"
+  },
+  {
+    "id": "g-point-s-salvaza-location-carcassonne",
+    "name": "Point S Salvaza Location",
+    "slug": "point-s-salvaza-location-carcassonne",
+    "commune": "carcassonne",
+    "address": "Rue Gustave Eiffel",
+    "postalCode": "11000",
+    "phone": "0468477122",
+    "website": "https://www.points.fr/centre/salvaza-location-carcassonne",
+    "services": [
+      "entretien-revision",
+      "vidange",
+      "pneumatiques",
+      "freinage",
+      "distribution-embrayage"
+    ],
+    "description": "Centre Point S : révision, vidange, pneus, freinage, embrayage et vitrage.",
+    "source": "Site officiel du garage",
+    "lastVerifiedAt": "2026-12-14",
     "listingType": "free"
   }
 ]

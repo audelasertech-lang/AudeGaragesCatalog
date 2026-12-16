@@ -26,7 +26,7 @@ for (const b of batch.items) {
   m.phone = (m.phone || '').replace(/[\s.\-]/g, '').replace(/^\+33/, '0');
   if (b.status === '' || b.status === undefined) {
     // le lot revendique « publiable » : contrôle
-    const officialSource = ['site_officiel', 'declaration_garage'].includes(m.source_type);
+    const officialSource = ['site_officiel', 'page_reseau', 'declaration_garage'].includes(m.source_type);
     if (!(officialSource && (m.phone || m.website) && m.services)) { m.status = 'a_verifier'; m.notes = `${m.notes}; fusion: non publiable (source officielle du garage + téléphone ou site + services requis)`; stats.downgraded.push(m.name); }
     else m.status = '';
   }

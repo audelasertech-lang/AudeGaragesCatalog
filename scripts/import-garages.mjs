@@ -18,9 +18,11 @@ const SERVICES = ['entretien-revision', 'vidange', 'pneumatiques', 'freinage', '
 const SOURCE_LABELS = {
   sirene: 'Annuaire officiel des entreprises (SIRENE)',
   site_officiel: 'Site officiel du garage',
+  page_reseau: 'Page officielle du réseau',
   declaration_garage: 'Déclaré par le garage',
   autre_officielle: 'Source officielle publique',
 };
+const AGGREGATORS = /(pagesjaunes|118000|118712|mappy|idgarages|vroomly|allopneus|autoscout24|justacote|bottin|bonial|tiendeo|leboncoin|pappers|societe\.com|facebook|google\.[a-z.]+\/maps|goo\.gl|trouver-ouvert|au-magasin|promocatalogues|avis-verifies|custplace|groupon|michelin\.[a-z]+\/auto\/dealer|yelp|tripadvisor)/i;
 const DAYS = ['lun', 'mar', 'mer', 'jeu', 'ven', 'sam', 'dim'];
 const slugify = (s) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/['’]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
 
@@ -58,6 +60,8 @@ lines.forEach((r, idx) => {
   let phone; if (phoneRaw) { if (/^0\d{9}$/.test(phoneRaw)) phone = phoneRaw; else errs.push(`téléphone invalide « ${get('phone')} »`); }
   const website = get('website');
   if (website && !/^https?:\/\//.test(website)) errs.push('site web : http(s):// requis');
+  // Politique : jamais de lien vers un annuaire ou comparateur de garages (uniquement site du garage ou de son réseau).
+  if (website && AGGREGATORS.test(website)) errs.push('site web : annuaire/agrégateur interdit');
   // Fiche non vérifiée : les services déduits du code NAF ne sont pas affichés (rien n'est affirmé sans source).
   const services = unverified ? [] : get('services').split('|').map((s) => s.trim()).filter(Boolean);
   if (!services.length && !unverified) errs.push('aucun service');

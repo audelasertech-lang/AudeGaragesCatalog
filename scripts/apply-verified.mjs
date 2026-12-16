@@ -24,7 +24,7 @@ for (const v of JSON.parse(readFileSync(file, 'utf8'))) {
   if (bad.length) throw new Error(`${v.name} : services inconnus ${bad}`);
   if (!v.website || !v.phone && !v.website) throw new Error(`${v.name} : site officiel requis`);
   const patch = { name: v.name, phone: v.phone ?? '', website: v.website, services: services.join('|'), opening_hours: v.opening_hours ?? '', description: v.description ?? '',
-    source_type: 'site_officiel', source_url: v.website, last_verified_at: today, confidence: 'high', status: '' };
+    source_type: v.source_type ?? 'site_officiel', source_url: v.website, last_verified_at: today, confidence: 'high', status: '' };
   const row = v.siret && m.items.find((r) => r.siret === v.siret);
   if (row) { Object.assign(row, patch, { notes: `Vérifié sur le site officiel le ${today} (adresse identique à SIRENE).` }); upd++; }
   else {

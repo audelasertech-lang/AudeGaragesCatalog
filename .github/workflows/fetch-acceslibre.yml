@@ -1,0 +1,27 @@
+name: Exporter ACCESLIBRE (garages Aude)
+
+# Lancement manuel : onglet Actions → « Exporter ACCESLIBRE (garages Aude) » → Run workflow.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Exporter et rapprocher
+        run: |
+          node scripts/fetch-acceslibre.mjs
+          cat data/acceslibre/rapport.md >> "$GITHUB_STEP_SUMMARY"
+      - name: Enregistrer le résultat
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/acceslibre
+          if git diff --cached --quiet; then echo "Aucun changement"; else git commit -m "Export ACCESLIBRE : garages de l'Aude" && git pull --rebase && git push; fi

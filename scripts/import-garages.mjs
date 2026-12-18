@@ -19,6 +19,7 @@ const SOURCE_LABELS = {
   sirene: 'Annuaire officiel des entreprises (SIRENE)',
   site_officiel: 'Site officiel du garage',
   page_reseau: 'Page officielle du réseau',
+  acceslibre: 'ACCESLIBRE (données ouvertes, non vérifiées)',
   declaration_garage: 'Déclaré par le garage',
   autre_officielle: 'Source officielle publique',
 };
@@ -66,7 +67,7 @@ lines.forEach((r, idx) => {
   const services = unverified ? [] : get('services').split('|').map((s) => s.trim()).filter(Boolean);
   if (!services.length && !unverified) errs.push('aucun service');
   for (const s of services) if (!SERVICES.includes(s)) errs.push(`service inconnu « ${s} »`);
-  const st = unverified ? 'sirene' : get('source_type');
+  const st = unverified ? (get('source_type') === 'acceslibre' ? 'acceslibre' : 'sirene') : get('source_type');
   if (!SOURCE_LABELS[st]) errs.push(`source_type inconnu « ${st} »`);
   if (!/^https?:\/\//.test(get('source_url'))) errs.push('source_url manquante');
   const date = get('last_verified_at');

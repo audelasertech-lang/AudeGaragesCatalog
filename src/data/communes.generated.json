@@ -21,6 +21,13 @@
     ]
   },
   {
+    "slug": "antugnac",
+    "name": "Antugnac",
+    "postalCodes": [
+      "11190"
+    ]
+  },
+  {
     "slug": "aragon",
     "name": "Aragon",
     "postalCodes": [
@@ -361,6 +368,13 @@
     "name": "La Cassaigne",
     "postalCodes": [
       "11270"
+    ]
+  },
+  {
+    "slug": "la-digne-damont",
+    "name": "La Digne-d'Amont",
+    "postalCodes": [
+      "11300"
     ]
   },
   {
@@ -718,6 +732,13 @@
     "name": "Saint-Hilaire",
     "postalCodes": [
       "11250"
+    ]
+  },
+  {
+    "slug": "saint-jean-de-barrou",
+    "name": "Saint-Jean-de-Barrou",
+    "postalCodes": [
+      "11360"
     ]
   },
   {
